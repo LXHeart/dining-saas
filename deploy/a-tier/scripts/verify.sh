@@ -19,7 +19,7 @@ if [ -z "$SEED_SQL" ]; then
     if [ -f "$cand" ]; then SEED_SQL="$cand"; break; fi
   done
 fi
-BASE_URL="${BASE_URL:-http://111.170.6.15:8090}"
+BASE_URL="${BASE_URL:-http://127.0.0.1:8080}"
 APP_ID="${APP_ID:-}"
 QR_TOKEN="${QR_TOKEN:-}"
 DISH_ID="${DISH_ID:-}"

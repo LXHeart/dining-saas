@@ -20,4 +20,4 @@
 - 小程序接入准备：`https://pay.wechatpay.cn/doc/v3/partner/4012076731`
 - 小程序绑定限制：`https://pay.wechatpay.cn/doc/v3/partner/4013352071`
 
-完整查证过程在[历史研究](../../history/20261208-before-unified/docs/requirements/saas-overview/wechatpay-service-provider-research-20261208.md)。真实扣款、进件、账户申请未在本轮执行。
+完整查证过程在[历史研究](../../history/README.md)。真实扣款、进件、账户申请未在本轮执行。

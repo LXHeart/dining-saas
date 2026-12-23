@@ -43,6 +43,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+!.env.demo.example
+.env.demo
 # 该文件只有公开生产模式开关，无凭据，构建必须保留
 !dining-admin/.env.production
 project.private.config.json

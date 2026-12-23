@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 本机打包 A 档部署包（jar + 建库 DDL + 播种 SQL + env 模板 + 部署/验收脚本）
 # 用法：./package.sh   → 产出 deploy/a-tier/dist/dining-a-tier.tar.gz
-#      scp deploy/a-tier/dist/dining-a-tier.tar.gz root@111.170.6.15:/opt/
+#      scp deploy/a-tier/dist/dining-a-tier.tar.gz root@<your-server>:/opt/
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/../../.." && pwd)"
@@ -29,5 +29,5 @@ chmod +x "$STAGE/scripts/deploy.sh" "$STAGE/scripts/verify.sh"
 export COPYFILE_DISABLE=1
 tar -czf "$OUT/dining-a-tier.tar.gz" --exclude='._*' -C "$OUT" dining-a-tier
 log "已产出：$OUT/dining-a-tier.tar.gz"
-log "上传：scp $OUT/dining-a-tier.tar.gz root@111.170.6.15:/opt/"
+log "上传：scp $OUT/dining-a-tier.tar.gz root@<your-server>:/opt/"
 log "服务器上：tar -xzf /opt/dining-a-tier.tar.gz -C /opt && cd /opt/dining-a-tier && ./scripts/deploy.sh start"

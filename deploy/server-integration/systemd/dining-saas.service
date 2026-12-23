@@ -1,0 +1,27 @@
+[Unit]
+Description=Dining SaaS integration environment
+After=network.target mysql.service redis-server.service
+Requires=mysql.service redis-server.service
+
+[Service]
+Type=simple
+User=dining-app
+Group=dining-app
+WorkingDirectory=/opt/dining/current
+EnvironmentFile=/etc/dining/dining.env
+ExecStart=/usr/bin/java -Xms256m -Xmx1024m -Duser.timezone=Asia/Shanghai -jar /opt/dining/current/backend/dining-saas.jar --server.address=127.0.0.1 --server.port=18090
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+SuccessExitStatus=143
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+StateDirectory=dining
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
