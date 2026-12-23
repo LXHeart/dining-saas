@@ -1,0 +1,54 @@
+# 本地演示栈：MySQL 8（自动导入 DDL + A 档 seed）+ Spring Boot 后端。
+# 使用 scripts/demo-up.sh（或 make demo-up）启动：会生成 .env.demo（随机密钥，不入库）并创建演示账号。
+# 仅绑定 127.0.0.1；网关为 stub，只用于本机演示，禁止映射到公网。
+name: dining-saas-demo
+
+services:
+  mysql:
+    image: mysql:8.0
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DEMO_DB_PASSWORD:?请通过 scripts/demo-up.sh 启动，或显式提供 DEMO_DB_PASSWORD}
+      MYSQL_DATABASE: dining_saas
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:${DEMO_MYSQL_PORT:-13306}:3306"
+    volumes:
+      - ./docs/db/点餐SaaS系统-DDL-v4.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./deploy/a-tier/sql/01-seed-a-tier.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - demo-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  backend:
+    build:
+      context: ./dining-saas
+    environment:
+      SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/dining_saas?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai"
+      DB_USERNAME: root
+      DB_PASSWORD: ${DEMO_DB_PASSWORD}
+      JWT_SECRET: ${DEMO_JWT_SECRET:?缺少 DEMO_JWT_SECRET（请用 scripts/demo-up.sh）}
+      DINING_MASTER_KEY: ${DEMO_MASTER_KEY:?缺少 DEMO_MASTER_KEY（请用 scripts/demo-up.sh）}
+      DINING_ORDER_QUOTE_SIGNING_KEY: ${DEMO_QUOTE_SIGNING_KEY:-}
+      DINING_MINI_GATEWAY: stub
+      DINING_PAY_GATEWAY: stub
+      DINING_PAY_REQUIRE_CONFIG_ON_ORDER: "false"
+      DINING_PUBLIC_BASE_URL: ${DEMO_PUBLIC_BASE_URL:-http://127.0.0.1:8080}
+      DINING_PLATFORM_APPID: wxf4ae013f03f2847c
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:${DEMO_API_PORT:-8080}:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "(echo > /dev/tcp/127.0.0.1/8080) 2>/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 90
+
+volumes:
+  demo-mysql-data:
