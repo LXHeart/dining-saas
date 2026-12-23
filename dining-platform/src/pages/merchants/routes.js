@@ -5,6 +5,12 @@
  */
 export default [
   {
+    path: '/merchants/:id/pay-materials',
+    name: 'merchant-pay-materials',
+    component: () => import('./PayMaterialsPage.vue'),
+    meta: { title: '收款审核截图', code: 'merchant:view' },
+  },
+  {
     path: '/merchants',
     name: 'merchants',
     component: () => import('./index.vue'),

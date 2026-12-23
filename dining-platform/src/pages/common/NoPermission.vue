@@ -8,6 +8,7 @@ import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth.js'
 import { PERMISSION_LABEL } from '@/constants/menu.js'
+import { safeReturnPath } from '@/router/returnPath.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -18,7 +19,7 @@ async function retry() {
   retrying.value = true
   try {
     if (await auth.ensureRestored()) {
-      const target = from.value.startsWith('/') && !from.value.startsWith('//') && !['/session-unavailable','/login'].includes(from.value.split('?')[0]) ? from.value : auth.home
+      const target = safeReturnPath(from.value, auth.home)
       await router.replace(target)
     } else if (!auth.loggedIn) await router.replace('/login')
     else if (auth.restoreState === 'forbidden') await router.replace('/no-permission')

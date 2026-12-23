@@ -1576,9 +1576,9 @@ export const api = {
   settlement: {
     // T13 日结报表（复用 table.settlement 同一端点）
     summary: async () => api.table.settlement(),
-    // 后端无班次字典端点：早/午/晚班是展示选项（R1 残留）
+    // 后端无班次字典端点：真实模式不再返回 Mock 常量，直接提示暂未开放。
     shifts: async () => {
-      if (!USE_MOCK) return mock.shifts
+      if (!USE_MOCK) throw new ApiError(3013, '班次字典暂未开放：后端无班次端点，页面不应展示 Mock 数据')
       return unwrap(await request('/admin/shift/handover', { mockFn: () => mock.shifts }))
     },
     // The legacy operator-wide cutoff cannot represent a shop shift. Keep old receipts; no new writes.

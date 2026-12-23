@@ -12,6 +12,7 @@ import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ApiError } from '@/api/client.js'
 import { useAuthStore } from '@/stores/auth.js'
+import { safeReturnPath } from '@/router/returnPath.js'
 
 const router = useRouter()
 const route = useRoute()
@@ -29,7 +30,7 @@ async function submit() {
   try {
     if (!await auth.login(username.value, password.value)) return
     const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
-    router.replace(redirect && redirect.startsWith('/') && !redirect.startsWith('//') && redirect !== '/login' ? redirect : auth.home)
+    await router.replace(safeReturnPath(redirect, auth.home))
   } catch (e) {
     error.value = e instanceof ApiError ? e.message : '网络异常，请稍后再试'
   } finally {

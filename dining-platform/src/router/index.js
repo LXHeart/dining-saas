@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { getToken } from '@/api/client.js'
 import { useAuthStore } from '@/stores/auth.js'
+import { safeReturnPath } from './returnPath.js'
 
 /**
  * 路由表 = 骨架路由 + 各功能域路由模块聚合（CONVENTIONS.md §路由模块）。
@@ -25,15 +26,6 @@ const domainRoutes = [
   ...exceptionRoutes,
 ]
 
-/** 落地页：第一个有权限的菜单项（F-01 规则 2）；store 未就绪时退回 /dashboard */
-function homePath() {
-  try {
-    return useAuthStore().home
-  } catch (e) {
-    return '/dashboard'
-  }
-}
-
 /**
  * meta 约定：
  *   title     顶栏标题
@@ -41,7 +33,8 @@ function homePath() {
  *   noLayout  不套 MainLayout（登录页）
  */
 const routes = [
-  { path: '/', redirect: () => homePath() },
+  // A route redirect runs before beforeEach; home must wait for session restore.
+  { path: '/', name: 'root', component: { render: () => null }, meta: { resolveHome: true } },
   {
     path: '/login',
     name: 'login',
@@ -61,7 +54,7 @@ const routes = [
     meta: { title: '无访问权限' },
   },
   ...domainRoutes,
-  { path: '/:pathMatch(.*)*', redirect: () => homePath() },
+  { path: '/:pathMatch(.*)*', component: { render: () => null }, meta: { resolveHome: true } },
 ]
 
 const router = createRouter({
@@ -97,6 +90,16 @@ router.beforeEach(async (to) => {
 
   if (!restored && auth.restoreState !== 'forbidden') {
     return { name: 'session-unavailable', query: { from: to.fullPath }, replace: true }
+  }
+  if (!restored && auth.restoreState === 'forbidden') {
+    return to.name === 'no-permission' ? true : { name: 'no-permission', query: { from: to.fullPath }, replace: true }
+  }
+  if (to.meta.resolveHome) return { path: auth.home, replace: true }
+  // Recover bookmarks/login returns to a previous denial only when its target is allowed.
+  if (to.name === 'no-permission' && auth.home !== '/no-permission') {
+    const target = safeReturnPath(to.query.from, auth.home)
+    const resolved = router.resolve(target)
+    if (!resolved.meta.code || auth.can(resolved.meta.code)) return { path: target, replace: true }
   }
 
   // 4. 按 permissions 裁剪：无权限 URL 直达 → 无权限空态（不白屏，F-01 验收 / prd §3）

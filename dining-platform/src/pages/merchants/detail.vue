@@ -313,6 +313,7 @@ function backToList() {
           </div>
         </div>
         <div class="d-head__actions">
+          <RouterLink :to="`/merchants/${merchantId}/pay-materials`" class="btn btn--secondary ui-focusable">收款审核截图</RouterLink>
           <button
             v-if="auth.can('merchant:impersonate') && m.status === 1"
             type="button"
