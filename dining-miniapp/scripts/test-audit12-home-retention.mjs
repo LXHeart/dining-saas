@@ -3,13 +3,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
 import * as Vue from 'vue'
 import { createPinia, defineStore } from 'pinia'
 import { parse } from '@vue/compiler-sfc'
 import { compile } from '@vue/compiler-dom'
 import { shopSales, shopSalesMessage, shopSalesRefreshDelay } from '../src/common/shop-sales.mjs'
-const sourceRoot = process.env.AD009_SOURCE_ROOT || new URL('../src/', import.meta.url).pathname
+const sourceRoot = process.env.AD009_SOURCE_ROOT || fileURLToPath(new URL('../src/', import.meta.url))
 const read = name => fs.readFileSync(path.join(sourceRoot, name), 'utf8')
 const strip = text => text.replace(/^import .*$/gm, '').replace(/export (?=(?:async )?(?:const|let|function|class)\b)/g, '')
 const copy = value => JSON.parse(JSON.stringify(value))

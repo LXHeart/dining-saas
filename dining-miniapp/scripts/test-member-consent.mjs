@@ -1,13 +1,14 @@
 import fs from 'node:fs'
 import vm from 'node:vm'
 import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
 const path=new URL('../src/pages/member/index.vue',import.meta.url)
 const source=fs.readFileSync(path,'utf8').match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','globalThis.component =')
 function harness(api={}) {
   const storage=new Map(),messages=[],calls=[]
   const store={identity:{customerId:'A',identityType:'GUEST',membershipAvailable:true,consentVersion:'v1',consentText:'Fixture only',consentHash:'hash1'},isGuest:true,load:async()=>{calls.push('load')}}
   const context={api,AssetResource:{},FEATURES:{order:true},fmtFen:v=>v,openPrivacyContract(){},mapStores:()=>({}),useMemberStore(){},uni:{getStorageSync:k=>storage.get(k),setStorageSync:(k,v)=>storage.set(k,v),removeStorageSync:k=>storage.delete(k),showToast:v=>messages.push(v.title)}}
-  vm.createContext(context);vm.runInContext(source,context,{filename:path.pathname})
+  vm.createContext(context);vm.runInContext(source,context,{filename:fileURLToPath(path)})
   const component=context.component,page={...component.data(),memberStore:store}
   for(const [key,fn] of Object.entries(component.methods))page[key]=fn.bind(page)
   for(const [key,fn] of Object.entries(component.computed))Object.defineProperty(page,key,{get:fn.bind(page)})

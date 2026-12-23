@@ -3,11 +3,11 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import path from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as Vue from 'vue'
 import { parse } from '@vue/compiler-sfc'
 import { compile } from '@vue/compiler-dom'
-const sourceRoot=process.env.AD022_SOURCE_ROOT||new URL('../src/',import.meta.url).pathname
+const sourceRoot=process.env.AD022_SOURCE_ROOT||fileURLToPath(new URL('../src/',import.meta.url))
 const flows=await import(pathToFileURL(path.join(sourceRoot,'common/asset-flow.mjs')))
 const read=name=>fs.readFileSync(path.join(sourceRoot,name),'utf8')
 const strip=source=>source.replace(/^import .*$/gm,'').replace(/export (?=(?:async )?(?:const|let|function|class)\b)/g,'')

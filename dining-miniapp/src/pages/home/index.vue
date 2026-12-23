@@ -176,7 +176,7 @@
       </view>
 
       <!-- F6：区块为空时的空态（此前主体直接白屏） -->
-      <view v-if="loaded && !blocks.length" class="blocks-empty">
+      <view v-if="loaded && !shopStore.design?.design && !blocks.length" class="blocks-empty">
         <text class="blocks-empty-emoji">🍽️</text>
         <text class="blocks-empty-title">今日暂无推荐</text>
         <text class="muted">完整菜单都在这里</text>

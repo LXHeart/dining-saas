@@ -191,7 +191,7 @@ export function request({ url, method = 'GET', data = {}, idemKey = '', silent =
       fail: (err) => {
         if (!isCurrentMiniIdentity(identity)) { reject({code:4090,msg:'身份已变化，请重新进入页面'}); return }
         if (!silent) uni.showToast({ title: '网络异常，请重试', icon: 'none' })
-        reject({ code: -1, msg: 'network error', raw: err })
+        reject({ code: -1, msg: '网络连接失败，请检查网络后重试', raw: err })
       }
     })
   })

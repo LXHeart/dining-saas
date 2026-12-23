@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 import {shopSales,shopSalesMessage,shopSalesRefreshDelay} from '../src/common/shop-sales.mjs'
 import assert from 'node:assert/strict'
+import { fileURLToPath } from 'node:url'
 
 // Execute real Pinia actions. Only API transport, Pinia wiring and uni storage are replaced.
 const path = new URL('../src/store/shop.js', import.meta.url)
@@ -11,7 +12,7 @@ function harness(api = {}, storage = new Map()) {
   const context = { ...entryFixture(), DEFAULT_SHOP_ID: '1001', shopSales,shopSalesMessage,shopSalesRefreshDelay,setTimeout:()=>null,clearTimeout(){},onMiniIdentityChange:()=>()=>{},captureMiniIdentity:()=>({epoch:1}),isCurrentMiniIdentity:()=>true,api, useCartStore: () => ({ clear() {} }), uni: {
     getStorageSync: k => storage.get(k), setStorageSync: (k,v) => storage.set(k, structuredClone(v)), removeStorageSync: k => storage.delete(k),
   }, defineStore: (_, spec) => () => { const store = spec.state(); for (const [name, fn] of Object.entries(spec.actions)) if (typeof fn === 'function') store[name] = fn.bind(store); return store } }
-  vm.createContext(context); vm.runInContext(source, context, { filename: path.pathname })
+  vm.createContext(context); vm.runInContext(source, context, { filename: fileURLToPath(path) })
   const store = context.factory(); if (!store.sessionNo) Object.assign(store, { sessionNo: 'S1', shopId: 'A', tableNo: 'T1', peopleCount: 2, peopleVersion: 0 })
   return { store, storage, context }
 }

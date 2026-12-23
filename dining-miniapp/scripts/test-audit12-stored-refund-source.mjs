@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import path from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as Vue from 'vue'
 import { parse } from '@vue/compiler-sfc'
 import { compile } from '@vue/compiler-dom'
 
-const sourceRoot = process.env.AD011_SOURCE_ROOT || new URL('../src/', import.meta.url).pathname
+const sourceRoot = process.env.AD011_SOURCE_ROOT || fileURLToPath(new URL('../src/', import.meta.url))
 const flows = await import(pathToFileURL(path.join(sourceRoot, 'common/asset-flow.mjs')))
 const capture = JSON.parse(fs.readFileSync(new URL('./fixtures/audit12-stored-refund-source.json', import.meta.url), 'utf8'))
 const read = name => fs.readFileSync(path.join(sourceRoot, name), 'utf8')
