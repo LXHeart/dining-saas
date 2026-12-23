@@ -113,3 +113,6 @@ storage-state.json
 
 # 本地前端运行产物
 /dining-admin/test-results/
+
+# QA 浏览器脚本/截图只保留本地，不入库
+dining-admin/_qa/
