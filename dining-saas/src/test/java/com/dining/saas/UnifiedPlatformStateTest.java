@@ -8,6 +8,7 @@ import com.dining.saas.module.pay.entity.*;
 import com.dining.saas.module.pay.gateway.*;
 import com.dining.saas.module.pay.service.*;
 import com.dining.saas.module.store.service.*;
+import com.dining.saas.module.platform.service.*;
 import com.dining.saas.security.*;
 import com.dining.saas.tenant.TenantContext;
 import com.fasterxml.jackson.databind.*;
@@ -48,6 +49,43 @@ class UnifiedPlatformStateTest {
         var view=mock(ShopViewService.class);design=new ShopDesignService(db,scopes,catalog,new CatalogCommandStore(db,ids),view,json,java.time.Clock.systemUTC());user(1);
     }
     @AfterEach void clear(){TenantContext.clear();UserContext.clear();}
+    PlatformPayMaterialService platformMaterials(){
+        var access=mock(PlatformActionAccess.class);when(access.lock(anyString())).thenReturn(mock(PlatformActionAccess.Locked.class));
+        var logs=mock(PlatformLogService.class);when(logs.json(any())).thenAnswer(i->json.writeValueAsString(i.getArgument(0)));
+        return new PlatformPayMaterialService(db,access,settings,new PlatformMiniapp(settings.getAppid(),"fixture-secret",cipher),client,cipher,json,ids,logs,manager);
+    }
+    @Test void platformScreenshotsPreservePrivateFormAndShareOptimisticVersion(){
+        onboarding.save(new PartnerOnboardingService.Draft(0,json.createObjectNode().put("merchantName","private-name").put("accountNumber","12345678")));
+        var materials=platformMaterials();when(client.upload(any(),any())).thenReturn("media-A");
+        var result=materials.upload(1,new PlatformPayMaterialService.Upload(1,"iVBORw0KGgo="),"127.0.0.1");
+        assertEquals(2L,result.get("version"));assertFalse(result.containsKey("form"));assertFalse(json.valueToTree(result).toString().contains("12345678"));
+        var form=(JsonNode)onboarding.read().get("form");assertEquals("private-name",form.path("merchantName").asText());assertEquals("media-A",form.path("miniProgramPics").get(0).asText());
+        assertThrows(BizException.class,()->onboarding.save(new PartnerOnboardingService.Draft(1,json.createObjectNode().put("merchantName","stale"))));
+        assertTrue(((JsonNode)materials.read(2).get("pictures")).isEmpty());
+        assertThrows(BizException.class,()->materials.remove(2,new PlatformPayMaterialService.Remove(0,"media-A"),"127.0.0.1"));
+        var removed=materials.remove(1,new PlatformPayMaterialService.Remove(2,"media-A"),"127.0.0.1");assertTrue(((JsonNode)removed.get("pictures")).isEmpty());
+        assertEquals("12345678",((JsonNode)onboarding.read().get("form")).path("accountNumber").asText());
+    }
+    @Test void platformScreenshotLateUploadCannotOverwriteMerchantSave(){
+        onboarding.save(new PartnerOnboardingService.Draft(0,json.createObjectNode().put("merchantName","original")));
+        var materials=platformMaterials();when(client.upload(any(),any())).thenAnswer(i->{onboarding.save(new PartnerOnboardingService.Draft(1,json.createObjectNode().put("merchantName","newer")));return "late-image";});
+        assertThrows(BizException.class,()->materials.upload(1,new PlatformPayMaterialService.Upload(1,"iVBORw0KGgo="),"127.0.0.1"));
+        assertEquals("newer",((JsonNode)onboarding.read().get("form")).path("merchantName").asText());
+        assertEquals(0,db.queryForObject("SELECT COUNT(*) FROM merchant_pay_media",Integer.class));
+    }
+    @Test void platformUploadCapAndSubmittedStateBlockBeforeExternalCall()throws Exception{
+        var form=json.createObjectNode();form.putArray("miniProgramPics").add("1").add("2").add("3").add("4").add("5");
+        onboarding.save(new PartnerOnboardingService.Draft(0,form));var materials=platformMaterials();
+        assertThrows(BizException.class,()->materials.upload(1,new PlatformPayMaterialService.Upload(1,"iVBORw0KGgo="),"127.0.0.1"));
+        db.update("UPDATE merchant_pay_onboarding SET applyment_state='APPLYMENT_STATE_AUDITING' WHERE merchant_id=1");
+        assertThrows(BizException.class,()->materials.remove(1,new PlatformPayMaterialService.Remove(1,"1"),"127.0.0.1"));verifyNoInteractions(client);
+    }
+    @Test void screenshotPolicyIsBoundToCurrentPlatformAppAndMerchant(){
+        assertEquals(true,onboarding.read().get("miniProgramPicsRequired"));
+        settings.setMiniProgramLiveEvidence(Map.of(settings.getAppid()+":1","reviewed-live-store"));
+        assertEquals(false,onboarding.read().get("miniProgramPicsRequired"));user(2);assertEquals(true,onboarding.read().get("miniProgramPicsRequired"));
+        user(1);settings.setAppid("wx1111111111111111");assertEquals(true,onboarding.read().get("miniProgramPicsRequired"));
+    }
     void user(long merchant){TenantContext.setTenantId(merchant);var u=new CurrentUser();u.setMerchantId(merchant);u.setUserId(merchant+10);u.setTokenType(TokenType.ADMIN);u.setPermissions(Set.of("home:config","pay:config"));UserContext.set(u);}
     @Test void encryptedDraftIsIsolatedAndVersionConflictsPreserveIt(){var form=json.createObjectNode().put("merchantName","private-business");var saved=onboarding.save(new PartnerOnboardingService.Draft(0,form));assertEquals(1L,saved.get("version"));byte[] stored=db.queryForObject("SELECT form_enc FROM merchant_pay_onboarding WHERE merchant_id=1",byte[].class);assertFalse(new String(stored,StandardCharsets.UTF_8).contains("private-business"));assertThrows(BizException.class,()->onboarding.save(new PartnerOnboardingService.Draft(0,form)));user(2);assertEquals(0L,onboarding.read().get("version"));assertEquals(0,onboarding.read().get("form") instanceof JsonNode j?j.size():-1);user(1);assertEquals("private-business",((JsonNode)onboarding.read().get("form")).path("merchantName").asText());}
     @Test void impersonatedMerchantCannotReadSensitiveApplication(){UserContext.get().setTokenType(TokenType.ADMIN_IMPERSONATE);assertThrows(BizException.class,()->onboarding.read());verifyNoInteractions(client);}

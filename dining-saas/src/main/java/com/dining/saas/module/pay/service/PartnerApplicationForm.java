@@ -21,13 +21,14 @@ public final class PartnerApplicationForm {
             if(Set.of("qualifications","miniProgramPics","beneficiaries").contains(field.getKey()))continue;
             if(!field.getValue().isTextual()||field.getValue().textValue().length()>512)throw invalid("申请字段格式无效："+field.getKey());
         }
+        for(String field:List.of("qualifications","miniProgramPics"))validateMediaList(form.path(field));
         if(!complete)return form.deepCopy();
         for(String field:List.of("subjectType","contactName","contactPhone","contactEmail","licenseCopy","licenseNumber","merchantName","legalPerson","idCardCopy","idCardNational","idCardName","idCardNumber","idBegin","idEnd","merchantShortname","servicePhone","bankAccountType","accountBank","bankAddressCode","accountName","accountNumber"))text(form,field);
         if(!Set.of("SUBJECT_TYPE_ENTERPRISE","SUBJECT_TYPE_INDIVIDUAL").contains(text(form,"subjectType")))throw invalid("请选择企业或个体工商户");
         if(!Set.of("BANK_ACCOUNT_TYPE_CORPORATE","BANK_ACCOUNT_TYPE_PERSONAL").contains(text(form,"bankAccountType")))throw invalid("结算账户类型无效");
         if("SUBJECT_TYPE_ENTERPRISE".equals(text(form,"subjectType"))){text(form,"idCardAddress");if(!"BANK_ACCOUNT_TYPE_CORPORATE".equals(text(form,"bankAccountType")))throw invalid("企业需使用对公结算账户");}
         if(!text(form,"contactPhone").matches("1[0-9]{10}")||!text(form,"idCardNumber").matches("[0-9]{17}[0-9Xx]")||!text(form,"accountNumber").matches("[0-9]{8,32}"))throw invalid("请核对联系电话、身份证号和银行账号");
-        for(String field:List.of("qualifications","miniProgramPics")){var list=form.path(field);if(!list.isArray()||list.isEmpty()||list.size()>5)throw invalid("请上传行业资质和小程序经营页面材料");for(var id:list)if(!id.isTextual()||id.asText().isBlank()||id.asText().length()>256)throw invalid("材料标识无效");}
+        if(form.path("qualifications").isMissingNode()||form.path("qualifications").isEmpty())throw invalid("请上传餐饮经营资质");
         if(!text(form,"contactName").equals(text(form,"legalPerson"))||!text(form,"idCardName").equals(text(form,"legalPerson")))throw invalid("本入口需由法定代表人担任管理员并提供本人证件");
         var ubos=form.path("beneficiaries");
         if("SUBJECT_TYPE_ENTERPRISE".equals(text(form,"subjectType"))&&!form.path("owner").asBoolean(false)&&(!ubos.isArray()||ubos.isEmpty()))throw invalid("请填写受益所有人或确认法人为唯一受益所有人");if(!ubos.isMissingNode()&&(!ubos.isArray()||ubos.size()>4))throw invalid("受益人资料最多4人");
@@ -38,6 +39,17 @@ public final class PartnerApplicationForm {
         Set<String> ids=new HashSet<>();for(String key:List.of("licenseCopy","idCardCopy","idCardNational"))ids.add(text(form,key));
         for(String key:List.of("qualifications","miniProgramPics"))for(var id:form.path(key))ids.add(id.asText());
         for(var b:form.path("beneficiaries")){ids.add(text(b,"copy"));ids.add(text(b,"national"));}return ids;
+    }
+    public static void validateMediaList(JsonNode list){
+        if(list.isMissingNode())return;
+        if(!list.isArray()||list.size()>5)throw invalid("每类材料最多5张图片");
+        var seen=new HashSet<String>();
+        for(var id:list)if(!id.isTextual()||id.asText().isBlank()||id.asText().length()>256||!seen.add(id.asText()))throw invalid("材料标识无效或重复");
+    }
+    public static void requireMiniProgramPics(JsonNode form,boolean required){
+        validateMediaList(form.path("miniProgramPics"));
+        if(required&&(form.path("miniProgramPics").isMissingNode()||form.path("miniProgramPics").isEmpty()))
+            throw invalid("微信审核所需的店铺页面截图尚未准备，请联系平台处理；你也可以补充本店截图");
     }
     public static ObjectNode build(ObjectMapper json,JsonNode f,String businessCode,ServiceProviderSettings settings,MerchantPayConfig credentials){
         validate(f,true);if(settings.getSettlementId().isBlank()||settings.getQualificationType().isBlank())throw new BizException(3013,"平台需先配置适用的餐饮结算规则");
@@ -54,7 +66,9 @@ public final class PartnerApplicationForm {
             var array=subject.putArray("ubo_info_list");for(var b:f.path("beneficiaries"))array.addObject().put("ubo_id_doc_type","IDENTIFICATION_TYPE_IDCARD").put("ubo_id_doc_copy",text(b,"copy")).put("ubo_id_doc_copy_back",text(b,"national")).put("ubo_id_doc_name",encrypt(credentials,text(b,"name"))).put("ubo_id_doc_number",encrypt(credentials,text(b,"number"))).put("ubo_id_doc_address",encrypt(credentials,text(b,"address"))).put("ubo_period_begin",text(b,"begin")).put("ubo_period_end",text(b,"end"));
         }
         var business=root.putObject("business_info").put("merchant_shortname",text(f,"merchantShortname")).put("service_phone",text(f,"servicePhone"));
-        var sales=business.putObject("sales_info");sales.putArray("sales_scenes_type").add("SALES_SCENES_MINI_PROGRAM");sales.putObject("mini_program_info").put("mini_program_appid",credentials.getAppid()).set("mini_program_pics",f.path("miniProgramPics").deepCopy());
+        var sales=business.putObject("sales_info");sales.putArray("sales_scenes_type").add("SALES_SCENES_MINI_PROGRAM");
+        var mini=sales.putObject("mini_program_info").put("mini_program_appid",credentials.getAppid());
+        if(f.path("miniProgramPics").isArray()&&!f.path("miniProgramPics").isEmpty())mini.set("mini_program_pics",f.path("miniProgramPics").deepCopy());
         root.putObject("settlement_info").put("settlement_id",settings.getSettlementId()).put("qualification_type",settings.getQualificationType()).set("qualifications",f.path("qualifications").deepCopy());
         var bank=root.putObject("bank_account_info").put("bank_account_type",text(f,"bankAccountType")).put("account_bank",text(f,"accountBank")).put("bank_address_code",text(f,"bankAddressCode")).put("account_name",encrypt(credentials,text(f,"accountName"))).put("account_number",encrypt(credentials,text(f,"accountNumber")));
         optional(bank,"bank_branch_id",f,"bankBranchId");optional(bank,"bank_name",f,"bankName");return root;

@@ -14,6 +14,7 @@ import java.util.Objects;
 @Component @RequiredArgsConstructor
 class MiniAdmissionIdentity {
     private final JdbcTemplate jdbc;
+    private final com.dining.saas.module.mini.service.PlatformMiniapp platform;
     private record Member(int status,Integer version) {}
     private record Customer(String appid,int status,Integer version,Long member) {}
     void verify(){
@@ -35,8 +36,9 @@ class MiniAdmissionIdentity {
         if(c.status()!=1 || u.getAppid()==null || !u.getAppid().equals(c.appid()) || !Objects.equals(c.version(),u.getTokenVersion())
                 || !Objects.equals(c.member(),u.getMemberId()))throw invalid();
         if(c.member()!=null && member(tenant,c.member()).status()!=1)throw invalid();
-        var apps=jdbc.query("SELECT auth_status FROM merchant_miniapp WHERE merchant_id=? AND appid=?",(r,n)->r.getObject(1,Integer.class),tenant,u.getAppid());
-        if(apps.size()!=1 || !Integer.valueOf(1).equals(apps.get(0)))throw invalid();
+        // Recheck the same platform application authority used at login, after acquiring the guard.
+        // A tenant-specific legacy application row is no longer the source of application identity.
+        platform.require(u.getAppid(),tenant);
     }
     private Member member(long tenant,long id){
         var rows=jdbc.query("SELECT status,token_version FROM member WHERE merchant_id=? AND id=?",(r,n)->new Member(r.getInt(1),r.getObject(2,Integer.class)),tenant,id);

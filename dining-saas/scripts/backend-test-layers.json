@@ -772,7 +772,11 @@
     },
     "UnifiedPlatformMysqlTest": {
       "layer": "mysql",
-      "basis": "DEV-UNIFIED-20261208 actual MySQL 3472/audit_unified_20261208 guarded before own DML. Real JDBC transactions, merchant/shop row locks, owner uniqueness race, late query/version race, VARBINARY route credentials, FOR SHARE, immutable original route, design receipt/publication/revocation. Actor/shop authority and remote channel are controlled adapters (shop adapter executes exact parent SQL); no HTTP/Spring auth acceptance, DDL, external WeChat or financial mutation."
+      "basis": "DEV-UNIFIED-20261208 actual MySQL registered 3472/audit_unified_20261208 or 3473/audit_flow_20261208 guarded before own DML. Real JDBC transactions, merchant/shop row locks, owner uniqueness race, late query/version race, VARBINARY route credentials, FOR SHARE, immutable original route, design receipt/publication/revocation. Actor/shop authority and remote channel are controlled adapters (shop adapter executes exact parent SQL); no HTTP/Spring auth acceptance, DDL, external WeChat or financial mutation."
+    },
+    "UnifiedMiniAdmissionTest": {
+      "layer": "logic",
+      "basis": "FLOW-REPAIR-20261208 actual customer/merchant/member safety SQL in private H2 with real platform app authority. No legacy merchant_miniapp table, HTTP, MySQL or provider. Covers valid A/B customers, wrong tenant/application, missing app config and revoked identity."
     }
   }
 }

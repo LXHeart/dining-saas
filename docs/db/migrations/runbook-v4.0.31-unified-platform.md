@@ -1,6 +1,6 @@
 # v4.0.31 统一平台增量升级
 
-本轮脚本：[migrate-v4.0.31-unified-platform.sql](migrate-v4.0.31-unified-platform.sql)。2026-12-08已在本次专属MySQL实例验证空库安装和模拟存量升级，工程验证阶段未操作联调或生产库；后续同日用户授权联调部署，已在111.170.6.15执行增量且原105表摘要一致，详见[部署记录](../../development/deployment-unified-20261208/README.md)。生产环境未操作。
+本轮脚本：[migrate-v4.0.31-unified-platform.sql](migrate-v4.0.31-unified-platform.sql)。2026-12-08已在本次专属MySQL实例验证空库安装和模拟存量升级，工程验证阶段未操作联调或生产库；后续同日用户授权联调部署，已在联调服务器执行增量且原105表摘要一致，详见[部署记录](../../development/deployment-unified-20261208/README.md)。生产环境未操作。
 
 新增 `shop_entry`、`merchant_pay_onboarding`、`merchant_pay_media`、`partner_pay_owner`、`partner_pay_route`、`shop_design`、`shop_design_revision`；支付单增加 `payment_mode`、`provider_route_id`、`sp_mch_id`，旧行均为NULL，按DIRECT解释。`partner_pay_owner`的服务商/子商户组合主键禁止同一收款号跨经营租户；路由凭据独立保留，原交易退款不依赖当前新支付授权。
 

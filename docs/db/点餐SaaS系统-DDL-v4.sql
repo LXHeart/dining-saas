@@ -957,7 +957,7 @@ CREATE TABLE refund_order_item (
 CREATE TABLE wxpay_notify_log (
   id               BIGINT       NOT NULL COMMENT '雪花ID',
   merchant_id      BIGINT                DEFAULT NULL COMMENT '解密成功回填；失败时为空',
-  notify_token     VARCHAR(32)           DEFAULT NULL COMMENT '回调路径里的随机串（8.4.3）',
+  notify_token     VARCHAR(64)           DEFAULT NULL COMMENT '回调路由令牌，兼容直连与服务商通道',
   notify_type      TINYINT      NOT NULL COMMENT '1支付回调 2退款回调',
   event_type       VARCHAR(64)           DEFAULT NULL COMMENT 'TRANSACTION.SUCCESS 等',
   resource_id      VARCHAR(64)           DEFAULT NULL,

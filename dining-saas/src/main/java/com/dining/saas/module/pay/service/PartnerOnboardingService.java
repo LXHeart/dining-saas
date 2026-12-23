@@ -59,6 +59,7 @@ public class PartnerOnboardingService {
             if(!Set.of("DRAFT","APPLYMENT_STATE_REJECTED","APPLYMENT_STATE_EDITTING").contains(value(r,"applyment_state")))throw invalid("原申请已提交，请查询进度");
             var credentials=settings.credentials(cipher);platform.require(credentials.getAppid(),tenant());
             var form=decode((byte[])r.get("form_enc"));PartnerApplicationForm.validate(form,true);
+            PartnerApplicationForm.requireMiniProgramPics(form,settings.requiresMiniProgramPics(tenant()));
             for(String media:PartnerApplicationForm.media(form))if(db.queryForObject("SELECT COUNT(*) FROM merchant_pay_media WHERE merchant_id=? AND media_id=?",Long.class,tenant(),media)!=1)throw invalid("申请材料不属于当前商户，请重新上传");
             String code=value(r,"business_code");var body=PartnerApplicationForm.build(json,form,code,settings,credentials);
             db.update("UPDATE merchant_pay_onboarding SET applyment_state='SUBMITTING',version=version+1,credential_enc=?,last_error=NULL,updated_at=? WHERE merchant_id=?",encrypt(credentials),now(),tenant());
@@ -121,6 +122,7 @@ public class PartnerOnboardingService {
     private Map<String,Object> row(boolean lock){var rows=db.queryForList("SELECT * FROM merchant_pay_onboarding WHERE merchant_id=?"+(lock?" FOR UPDATE":""),tenant());return rows.isEmpty()?null:rows.get(0);}
     private Map<String,Object> view(Map<String,Object> r){
         var out=new LinkedHashMap<String,Object>();out.put("configured",settings.ready());out.put("version",r==null?0:number(r,"version"));out.put("state",r==null?"DRAFT":value(r,"applyment_state"));
+        out.put("miniProgramPicsRequired",settings.requiresMiniProgramPics(tenant()));
         out.put("form",r==null?json.createObjectNode():decode((byte[])r.get("form_enc")));out.put("businessCode",r==null?null:r.get("business_code"));out.put("signUrl",r==null?null:r.get("sign_url"));
         out.put("subMchid",r==null?null:r.get("sub_mchid"));out.put("productReady",r!=null&&number(r,"product_ready")==1&&settings.ready()&&settings.authorized(value(r,"sub_mchid")));
         out.put("feedback",r==null||r.get("feedback_json")==null?json.createArrayNode():parse(value(r,"feedback_json")));out.put("lastError",r==null?null:r.get("last_error"));return out;

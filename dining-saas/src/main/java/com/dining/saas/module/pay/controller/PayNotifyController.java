@@ -95,7 +95,8 @@ public class PayNotifyController {
                                                         String nonce, String body,
                                                         Handler handler) {
         // 先做一次廉价的格式校验，挡掉明显在扫接口的请求
-        if (notifyToken == null || !notifyToken.matches("[A-Za-z0-9]{16,64}")) {
+        if (notifyToken == null || !(notifyToken.matches("[A-Za-z0-9]{16,64}")
+                || notifyToken.matches("sp_[0-9a-f]{48}"))) {
             log.warn("invalid notify token format: {}", notifyToken);
             return ResponseEntity.badRequest().body(ack("FAIL", "notify_token 格式非法"));
         }

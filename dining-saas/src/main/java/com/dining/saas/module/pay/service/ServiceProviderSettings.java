@@ -16,6 +16,13 @@ public class ServiceProviderSettings {
     private String settlementId="", qualificationType="";
     /** Sub merchant -> operator evidence reference for verified JSAPI permission and this AppID binding. */
     private java.util.Map<String,String> productAuthorizations = new java.util.LinkedHashMap<>();
+    /** Verified live, complete store scene evidence, keyed by current AppID:merchantId.
+     * Without evidence the platform prepares screenshots, including for unpublished stores. */
+    private java.util.Map<String,String> miniProgramLiveEvidence = new java.util.LinkedHashMap<>();
+    public boolean requiresMiniProgramPics(long merchantId){
+        String evidence=miniProgramLiveEvidence==null?null:miniProgramLiveEvidence.get(appid+":"+merchantId);
+        return evidence==null||evidence.isBlank();
+    }
     public boolean authorized(String sub){return sub!=null && productAuthorizations!=null && productAuthorizations.get(sub)!=null && !productAuthorizations.get(sub).isBlank();}
     public boolean ready(){return enabled && java.util.stream.Stream.of(mchId,appid,apiV3Key,privateKey,certificateSerial,wechatPublicKey,wechatSerial).allMatch(java.util.Objects::nonNull) && mchId.matches("[0-9]{5,32}") && appid.matches("wx[0-9a-fA-F]{16}")
         && apiV3Key.length()==32 && !privateKey.isBlank() && !certificateSerial.isBlank()

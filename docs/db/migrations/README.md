@@ -1,5 +1,7 @@
 # 数据库安装与增量迁移
 
+后续候选新增 [v4.0.32 服务商回调令牌扩列](migrate-v4.0.32-partner-notify-token.sql)，须在部署相应后端前执行，详见[操作说明](runbook-v4.0.32-partner-notify-token.md)。本次只在私有测试库 3473 执行，联调服务器未升级。
+
 [完整 DDL](../点餐SaaS系统-DDL-v4.sql)用于新空库；存量升级必须先识别当前结构和已执行迁移，再按编号增量执行。现有 SQL 脚本是仍供安装/升级使用的不可随意重写资源，因此保留原路径；历史操作报告已归档。
 
 本轮新增[v4.0.31迁移](migrate-v4.0.31-unified-platform.sql)，安装及恢复步骤见[操作说明](runbook-v4.0.31-unified-platform.md)，已完成独立MySQL样例升级。DDL 文件存在不代表联调或生产库已迁移。
@@ -37,4 +39,4 @@
 - `verify-v4.0.10-refund-plan-binding.sql`
 - `verify-v4.0.9-prepaid-cash.sql`
 
-具体4.0.30权限字典和映射工具仍见[操作说明](runbook-v4.0.30-order-settle.md)。所有原验证结论以[归档](../../history/20261208-before-unified/docs/db/migrations/README.md)记录的版本和范围为限。
+具体4.0.30权限字典和映射工具仍见[操作说明](runbook-v4.0.30-order-settle.md)。所有原验证结论以[归档](../../history/README.md)记录的版本和范围为限。

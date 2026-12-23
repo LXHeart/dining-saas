@@ -33,9 +33,11 @@ class UnifiedPlatformMysqlTest {
     AtomicLong sequence=new AtomicLong(System.currentTimeMillis()*10000L); long a,b,sa,sb; String sub;
     @BeforeEach void prepare(){
         String url=Objects.requireNonNull(System.getenv("DINING_TEST_DB_URL"));
-        assertTrue(url.startsWith("jdbc:mysql://127.0.0.1:3472/audit_unified_20261208?"));
+        // Both isolated cycles are registered and identity-checked by verify-backend.py.
+        boolean flow=url.startsWith("jdbc:mysql://127.0.0.1:3473/audit_flow_20261208?");
+        assertTrue(flow || url.startsWith("jdbc:mysql://127.0.0.1:3472/audit_unified_20261208?"));
         var ds=new DriverManagerDataSource(url,System.getenv("DINING_TEST_DB_USERNAME"),System.getenv("DINING_TEST_DB_PASSWORD"));
-        db=new JdbcTemplate(ds); assertEquals("audit_unified_20261208",db.queryForObject("SELECT DATABASE()",String.class)); assertEquals(3472,db.queryForObject("SELECT @@port",Integer.class));
+        db=new JdbcTemplate(ds); assertEquals(flow?"audit_flow_20261208":"audit_unified_20261208",db.queryForObject("SELECT DATABASE()",String.class)); assertEquals(flow?3473:3472,db.queryForObject("SELECT @@port",Integer.class));
         manager=new DataSourceTransactionManager(ds); tx=new TransactionTemplate(manager); tx.setIsolationLevel(TransactionDefinition.ISOLATION_READ_COMMITTED);
         a=sequence.incrementAndGet();b=sequence.incrementAndGet();sa=sequence.incrementAndGet();sb=sequence.incrementAndGet();sub=Long.toString(sequence.incrementAndGet());
         db.update("INSERT INTO merchant(id,merchant_no,name) VALUES(?,?,?),(?,?,?)",a,"unified-"+a,"QA A",b,"unified-"+b,"QA B");
@@ -51,6 +53,11 @@ class UnifiedPlatformMysqlTest {
         design=new ShopDesignService(db,scopes,access,new CatalogCommandStore(db,ids),mock(ShopViewService.class),json,java.time.Clock.systemUTC());user(a);
     }
     @AfterEach void clear(){TenantContext.clear();UserContext.clear();}
+    @Test void issuedPartnerCallbackTokenFitsSharedJournal(){
+        String token="sp_"+"a".repeat(48);long id=sequence.incrementAndGet();
+        db.update("INSERT INTO wxpay_notify_log(id,merchant_id,notify_token,notify_type,raw_body) VALUES(?,?,?,1,'{}')",id,a,token);
+        assertEquals(token,db.queryForObject("SELECT notify_token FROM wxpay_notify_log WHERE id=? AND merchant_id=?",String.class,id,a));
+    }
     void user(long merchant){TenantContext.setTenantId(merchant);var u=new CurrentUser();u.setMerchantId(merchant);u.setUserId(merchant);u.setTokenType(TokenType.ADMIN);u.setPermissions(Set.of("home:config","pay:config"));UserContext.set(u);}
     void submitted(long merchant)throws Exception{
         db.update("INSERT INTO merchant_pay_onboarding(merchant_id,business_code,version,form_enc,applyment_state,credential_enc,updated_at) VALUES(?,?,1,?,'QUERY_REQUIRED',?,CURRENT_TIMESTAMP)",merchant,"unified-"+merchant,cipher.encryptString("{}"),cipher.encryptString(json.writeValueAsString(settings.credentials(cipher))));

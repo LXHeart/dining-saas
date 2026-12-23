@@ -73,6 +73,22 @@
       "serverUuid": "9e4bd3b0-f2d3-11f1-a60d-71d5dac13ade",
       "pid": 37291,
       "ownerUid": 502
+    },
+    "FLOW-REPAIR-20261208": {
+      "state": "stopped-retained",
+      "metadata": ".e2e/fixes/flow-repair-20261208/mysql-environment.json",
+      "port": 3473,
+      "schema": "audit_flow_20261208",
+      "rootPrefix": "y2-audit-flow-20261208-",
+      "authorization": "User 2026-12-08 authorized both fixes, platform-prepared store screenshots, and extended workflow testing; concurrency 1. Fresh private local synthetic data only; no production/public writes or real channel transactions.",
+      "metadataSha256": "233311b663d726b3d1df58f89b11da6b90f804dfb2672b9a648a1fcfbab0719e",
+      "root": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-flow-20261208-73s9xsqp",
+      "data": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-flow-20261208-73s9xsqp/data",
+      "serverUuid": "d7d549a8-f2e3-11f1-94eb-c1172c9a80b3",
+      "pid": 21306,
+      "ownerUid": 502,
+      "stoppedAt": "2026-12-08T17:50:27.580283+08:00",
+      "closeout": ".e2e/flow-repair-20261208/cleanup.json"
     }
   }
 }
