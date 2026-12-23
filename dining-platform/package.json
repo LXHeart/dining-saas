@@ -1,0 +1,28 @@
+{
+  "name": "dining-platform",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "餐饮点餐 SaaS · 平台运营后台（独立前端工程，后端由 dining-saas 一套服务承载，Vue 3 + Tailwind 纯 JS）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4174",
+    "test:reliability": "node --test scripts/test-operation-reliability.mjs",
+    "test": "npm run test:logic",
+    "test:logic": "node --test scripts/test-*.mjs"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^0.460.0",
+    "pinia": "^2.2.6",
+    "vue": "^3.5.13",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^5.4.11"
+  }
+}

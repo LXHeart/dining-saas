@@ -1,0 +1,92 @@
+
+> dining-platform@0.1.0 test:logic
+> node --test scripts/test-*.mjs
+
+TAP version 13
+# Subtest: R06 late A success cannot overwrite B or change the edit target
+ok 1 - R06 late A success cannot overwrite B or change the edit target
+  ---
+  duration_ms: 4.232083
+  type: 'test'
+  ...
+# Subtest: R06 late A rejection cannot fail a successful B page
+ok 2 - R06 late A rejection cannot fail a successful B page
+  ---
+  duration_ms: 0.798208
+  type: 'test'
+  ...
+# Subtest: R06 navigation cancels edit and pending disable confirmation before any write
+ok 3 - R06 navigation cancels edit and pending disable confirmation before any write
+  ---
+  duration_ms: 0.87175
+  type: 'test'
+  ...
+# Subtest: R06 identity switch and unmount invalidate pending enable confirmation
+ok 4 - R06 identity switch and unmount invalidate pending enable confirmation
+  ---
+  duration_ms: 1.199791
+  type: 'test'
+  ...
+# Subtest: R06 old impersonation response cannot expose or store credentials after navigation
+ok 5 - R06 old impersonation response cannot expose or store credentials after navigation
+  ---
+  duration_ms: 0.693667
+  type: 'test'
+  ...
+# Subtest: R11 restores share only in-flight work and retry after network failure
+ok 6 - R11 restores share only in-flight work and retry after network failure
+  ---
+  duration_ms: 1.541125
+  type: 'test'
+  ...
+# Subtest: R11 confirmed zero permissions, forbidden response and expired session remain distinct
+ok 7 - R11 confirmed zero permissions, forbidden response and expired session remain distinct
+  ---
+  duration_ms: 1.562333
+  type: 'test'
+  ...
+# Subtest: R11 logout/new login rejects old me and old login results
+ok 8 - R11 logout/new login rejects old me and old login results
+  ---
+  duration_ms: 0.466625
+  type: 'test'
+  ...
+# Subtest: R11 HTTP response from an older token cannot clear the new session on 401
+ok 9 - R11 HTTP response from an older token cannot clear the new session on 401
+  ---
+  duration_ms: 1.216875
+  type: 'test'
+  ...
+# Subtest: A05 onboarding adapter sends the requested page and step
+ok 10 - A05 onboarding adapter sends the requested page and step
+  ---
+  duration_ms: 1.123834
+  type: 'test'
+  ...
+# Subtest: R06 current impersonation can open the frozen merchant after reactive result wrapping
+ok 11 - R06 current impersonation can open the frozen merchant after reactive result wrapping
+  ---
+  duration_ms: 0.769375
+  type: 'test'
+  ...
+# Subtest: A05 queue page filters before paging, retries the same failed page and drops late identity results
+ok 12 - A05 queue page filters before paging, retries the same failed page and drops late identity results
+  ---
+  duration_ms: 1.081417
+  type: 'test'
+  ...
+# Subtest: R11 route guard sends network failure to retry state and confirmed denial to permissions
+ok 13 - R11 route guard sends network failure to retry state and confirmed denial to permissions
+  ---
+  duration_ms: 0.482709
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 122.747916

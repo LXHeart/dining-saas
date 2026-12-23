@@ -1,0 +1,418 @@
+{
+  "version": "1.0.0",
+  "basis": "IF-A12-02/03; PRD section5 end exclusive; independent literal expectations",
+  "timezone": "Asia/Shanghai",
+  "expiryCases": [
+    {
+      "id": "noon",
+      "expireAt": "2026-12-01T23:59:59+08:00",
+      "now": "2026-12-01T12:00:00+08:00",
+      "expired": false
+    },
+    {
+      "id": "before",
+      "expireAt": "2026-12-01T23:59:59+08:00",
+      "now": "2026-12-01T23:59:58+08:00",
+      "expired": false
+    },
+    {
+      "id": "equal",
+      "expireAt": "2026-12-01T23:59:59+08:00",
+      "now": "2026-12-01T23:59:59+08:00",
+      "expired": true
+    },
+    {
+      "id": "after",
+      "expireAt": "2026-12-01T23:59:59+08:00",
+      "now": "2026-12-02T00:00:00+08:00",
+      "expired": true
+    },
+    {
+      "id": "local-equal",
+      "expireAt": "2026-12-01T23:59:59",
+      "now": "2026-12-01T15:59:59Z",
+      "expired": true
+    },
+    {
+      "id": "sql-local-before",
+      "expireAt": "2026-12-01 23:59:59",
+      "now": "2026-12-01T15:59:58Z",
+      "expired": false
+    },
+    {
+      "id": "utc-equal",
+      "expireAt": "2026-12-01T15:59:59Z",
+      "now": "2026-12-01T23:59:59+08:00",
+      "expired": true
+    },
+    {
+      "id": "unlimited",
+      "expireAt": null,
+      "now": "2026-12-01T12:00:00+08:00",
+      "expired": false
+    }
+  ],
+  "typeCases": [
+    {
+      "backendType": 1,
+      "frontendType": 2,
+      "orderEligible": true
+    },
+    {
+      "backendType": 2,
+      "frontendType": 1,
+      "orderEligible": true
+    },
+    {
+      "backendType": 3,
+      "frontendType": 3,
+      "orderEligible": false
+    }
+  ],
+  "statusCases": [
+    {
+      "backendStatus": 0,
+      "frontendStatus": 1,
+      "selectable": true
+    },
+    {
+      "backendStatus": 1,
+      "selectable": false
+    },
+    {
+      "backendStatus": 2,
+      "selectable": false
+    },
+    {
+      "backendStatus": 3,
+      "selectable": false
+    },
+    {
+      "backendStatus": 99,
+      "selectable": false
+    }
+  ],
+  "discountCases": [
+    {
+      "id": "uncapped",
+      "backendType": 1,
+      "faceValue": 80,
+      "maxDiscount": null,
+      "thresholdAmount": 0,
+      "excludeCombo": 0,
+      "scopeType": 1,
+      "scopeIds": [],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 10000,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        }
+      ],
+      "discountAmount": 2000,
+      "payAmount": 8000,
+      "usable": true
+    },
+    {
+      "id": "zero-cap-is-unlimited",
+      "backendType": 1,
+      "faceValue": 80,
+      "maxDiscount": 0,
+      "thresholdAmount": 0,
+      "excludeCombo": 0,
+      "scopeType": 1,
+      "scopeIds": [],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 10000,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        }
+      ],
+      "discountAmount": 2000,
+      "payAmount": 8000,
+      "usable": true
+    },
+    {
+      "id": "below-cap",
+      "backendType": 1,
+      "faceValue": 80,
+      "maxDiscount": 500,
+      "thresholdAmount": 0,
+      "excludeCombo": 0,
+      "scopeType": 1,
+      "scopeIds": [],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 2000,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        }
+      ],
+      "discountAmount": 400,
+      "payAmount": 1600,
+      "usable": true
+    },
+    {
+      "id": "at-cap",
+      "backendType": 1,
+      "faceValue": 80,
+      "maxDiscount": 500,
+      "thresholdAmount": 0,
+      "excludeCombo": 0,
+      "scopeType": 1,
+      "scopeIds": [],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 2500,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        }
+      ],
+      "discountAmount": 500,
+      "payAmount": 2000,
+      "usable": true
+    },
+    {
+      "id": "above-cap",
+      "backendType": 1,
+      "faceValue": 80,
+      "maxDiscount": 500,
+      "thresholdAmount": 0,
+      "excludeCombo": 0,
+      "scopeType": 1,
+      "scopeIds": [],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 10000,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        }
+      ],
+      "discountAmount": 500,
+      "payAmount": 9500,
+      "usable": true
+    },
+    {
+      "id": "member-price",
+      "backendType": 1,
+      "faceValue": 80,
+      "maxDiscount": null,
+      "thresholdAmount": 0,
+      "excludeCombo": 0,
+      "scopeType": 1,
+      "scopeIds": [],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 10000,
+          "vipPrice": 8000,
+          "qty": 1,
+          "combo": false
+        }
+      ],
+      "discountAmount": 1600,
+      "payAmount": 6400,
+      "usable": true
+    },
+    {
+      "id": "cent-floor",
+      "backendType": 1,
+      "faceValue": 85,
+      "maxDiscount": null,
+      "thresholdAmount": 0,
+      "excludeCombo": 0,
+      "scopeType": 1,
+      "scopeIds": [],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 999,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        }
+      ],
+      "discountAmount": 149,
+      "payAmount": 850,
+      "usable": true
+    },
+    {
+      "id": "zero-base",
+      "backendType": 1,
+      "faceValue": 80,
+      "maxDiscount": null,
+      "thresholdAmount": 0,
+      "excludeCombo": 0,
+      "scopeType": 1,
+      "scopeIds": [],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 0,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        }
+      ],
+      "discountAmount": 0,
+      "payAmount": 0,
+      "usable": false
+    },
+    {
+      "id": "voucher-clamped",
+      "backendType": 2,
+      "faceValue": 500,
+      "maxDiscount": null,
+      "thresholdAmount": 0,
+      "excludeCombo": 0,
+      "scopeType": 1,
+      "scopeIds": [],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 300,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        }
+      ],
+      "discountAmount": 300,
+      "payAmount": 0,
+      "usable": true
+    },
+    {
+      "id": "exchange-not-order",
+      "backendType": 3,
+      "faceValue": 500,
+      "maxDiscount": null,
+      "thresholdAmount": 0,
+      "excludeCombo": 0,
+      "scopeType": 1,
+      "scopeIds": [],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 10000,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        }
+      ],
+      "discountAmount": 0,
+      "payAmount": 10000,
+      "usable": false
+    },
+    {
+      "id": "exclude-combo",
+      "backendType": 1,
+      "faceValue": 80,
+      "maxDiscount": null,
+      "thresholdAmount": 0,
+      "excludeCombo": 1,
+      "scopeType": 1,
+      "scopeIds": [],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 2000,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        },
+        {
+          "dishId": 2,
+          "categoryId": 20,
+          "unitPrice": 8000,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": true
+        }
+      ],
+      "discountAmount": 400,
+      "payAmount": 9600,
+      "usable": true
+    },
+    {
+      "id": "limited-dish",
+      "backendType": 1,
+      "faceValue": 80,
+      "maxDiscount": null,
+      "thresholdAmount": 0,
+      "excludeCombo": 0,
+      "scopeType": 2,
+      "scopeIds": [
+        1
+      ],
+      "lines": [
+        {
+          "dishId": 1,
+          "categoryId": 10,
+          "unitPrice": 2000,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        },
+        {
+          "dishId": 2,
+          "categoryId": 20,
+          "unitPrice": 8000,
+          "vipPrice": null,
+          "qty": 1,
+          "combo": false
+        }
+      ],
+      "discountAmount": 400,
+      "payAmount": 9600,
+      "usable": true
+    }
+  ],
+  "frontendProjectionCases": [
+    {
+      "id": "missingScopeMetadata",
+      "backend": {
+        "scopeType": 2,
+        "scopeIds": [
+          1
+        ]
+      },
+      "projection": {
+        "type": 2,
+        "faceValue": 80,
+        "maxDiscount": 500
+      },
+      "finalAmountKnown": false,
+      "requiresServerQuote": true
+    },
+    {
+      "id": "invalid-nonempty-expiry",
+      "projection": {
+        "expireAt": "not-a-valid-time"
+      },
+      "expiryState": "unknown",
+      "displayText": "有效期待核对",
+      "requiresServerQuote": true
+    }
+  ]
+}

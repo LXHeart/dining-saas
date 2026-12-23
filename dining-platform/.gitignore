@@ -1,0 +1,8 @@
+node_modules/
+# 所有构建产物目录统一忽略（沿用 dining-admin 的教训：并行 dist* 目录会让 QA 读到陈旧产物）
+dist*/
+.DS_Store
+*.local
+.env.local
+.env.*.local
+.vite/

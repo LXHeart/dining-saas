@@ -1,0 +1,113 @@
+# ===== 构建产物（可重新生成）=====
+node_modules/
+target/
+dist/
+dist-check*/
+dist-final*/
+dist-verify*/
+.vite/
+
+# ===== 会话/工具残留 =====
+.playwright-mcp/
+.e2e/
+.workbuddy/
+.zcode/
+.DS_Store
+
+# ===== QA 浏览器 profile 残留（单份 ~35M，可安全重建）=====
+dining-admin/_qa/.chrome-profile*/
+
+
+# ===== 大日志 =====
+*.log
+*.stderr
+
+# ===== 数据库备份（不随仓库分发）=====
+*.sql.bak
+dining-saas-3rd-residue-backup-*.sql
+
+# ===== 本地环境文件 =====
+.env.local
+.env.*.local
+*.local
+
+# ===== 可重建缓存/编译二进制（报告和测试脚本仍保留）=====
+__pycache__/
+*.py[cod]
+*.class
+*.jar
+*.war
+*.tsbuildinfo
+
+# ===== 本地环境与私有证据；公开模板明确保留 =====
+.env
+.env.*
+!.env.example
+# 该文件只有公开生产模式开关，无凭据，构建必须保留
+!dining-admin/.env.production
+project.private.config.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+docs/**/private/
+
+# ===== 重复执行源码副本；不整体忽略 audit tests/reviews =====
+# verify-backend 的 source/ 是从当前完整源码生成的执行快照
+docs/development/**/tests/**/source/
+docs/development/**/tests/**/final-source/
+# 旧离线评审复制输入；报告、diff、manifest 和验证脚本仍可入库
+docs/development/**/reviews/**/*-offline/frozen/
+# 早期历史大目录只排副本/构建，不能据下列规则删除原件
+docs/development/**/dining-saas/
+docs/development/**/dining-admin/
+docs/development/**/dining-platform/
+docs/development/**/dining-miniapp/
+docs/development/**/tests/**/input/admin/
+docs/development/**/tests/**/input/platform/
+# 历史执行目录内再次复制的 docs 树；当前正式 docs 本体仍保留
+docs/development/**/tests/**/docs/
+docs/development/**/history/**/docs/
+
+# catalog.inputs 实际消费的历史反例 fixture：只保留声明文件
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/
+docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/*
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/
+docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/*
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/
+docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/*
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/
+docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/*
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/
+docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/*
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/
+docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/*
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/
+docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/*
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/
+docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/*
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/exception/
+docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/exception/*
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/exception/service/
+docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/exception/service/*
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/exception/service/ExceptionCaseService.java
+!docs/development/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/exception/service/ExceptionStore.java
+
+# ===== 冻结历史：已入库原件继续跟踪，未入库执行副本只保留本地 =====
+/docs/history/20261208-before-unified/
+
+# 包管理器凭据与运行身份只保留本地
+.npmrc
+.yarnrc
+.yarnrc.yml
+.netrc
+_netrc
+.pypirc
+credentials.json
+secrets.json
+storage-state.json
+
+# 本地前端运行产物
+/dining-admin/test-results/

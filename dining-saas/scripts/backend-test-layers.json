@@ -1,0 +1,778 @@
+{
+  "version": 3,
+  "cycle": "Cross-cycle owner-reviewed catalog; additions DEV-AUDIT-20261201-01",
+  "policy": "Exact reviewed class/method selectors only. logic includes private H2 and ephemeral loopback boundaries explicitly described per suite, never external MySQL. Unlisted classes and special physical/fault suites remain refused; catalog is not a PASS claim.",
+  "suites": {
+    "OpeningIntegrationLoaderTest": {
+      "layer": "logic",
+      "basis": "2026-12-08 merchant draft fix: explicit integration policy, pinned loopback URL, profile/gateway conflicts, fail-before-connect, private synthetic draft-only capability lifecycle and cross-instance denial. No actual MySQL or network; server preflight and HTTP creation are separate runtime evidence."
+    },
+    "BizAreaIdSerializationTest": {
+      "layer": "logic",
+      "basis": "DEV-BIZ-20261204-01 BIZ-CONFIG-ARCH-01 author serializer regression. Real JacksonAutoConfiguration plus production JacksonConfig, actual TableConfigController and standalone MockMvc message conversion; TableConfigService mocked at persistence boundary. Captures raw S06 JSON data for safe, 2^53+1 and max-int64 IDs and related area/table response/input fields. No server, socket, JDBC, external database, live authorization or real writer transaction; adapter/browser consumption remains independent QA."
+    },
+    "BizStockBusinessDateTest": {
+      "layer": "logic",
+      "basis": "DEV-BIZ-20261204-01 BIZ-CONFIG-ARCH-01 associated AD004 author fixed/stepping Clock regression through actual createMini/create, quotation, final SkuStockOccupationService occupation/edit/cancel/reconcile and SkuController methods. JVM UTC and Asia/Shanghai cases select the same Shanghai stock day. Real business services run with mocked authorization/persistence; controlled stock conditional-result state tests zero quota and final stale-read rejection, not actual SQL atomicity/concurrency. No JDBC, server, network, external fixtures or physical locking; actual HTTP/MySQL and lock-wait evidence remain QA."
+    },
+    "BizConfigurationRouteRepairTest": {
+      "layer": "logic",
+      "basis": "DEV-BIZ-20261204-01 BIZ-QA-OR01-01 attempt02 author regression using real locally signed JWT, AuthInterceptor, ShopScopeResolver, PermissionAspect, controller dispatch and TableConfigService via standalone MockMvc. Mockito substitutes account/permission/link/shop/table persistence, operational TableService and SkuStockService. Verifies SET configuration GET, permission separation, SET/NONE shop denial, live permission revocation, missing credentials, existing SKU route and exact-path fail-closed boundaries. No Spring Boot server, JDBC, socket, network, process or external fixtures; not actual HTTP/MySQL or independent acceptance."
+    },
+    "BizConfigurationEntryTest": {
+      "layer": "logic",
+      "basis": "DEV-BIZ-20261204-01 author configuration GET/controller and TableConfigService/SkuStockService checks. Mockito replaces mapper, resolved authorization and OpeningTableWriterTx boundaries; tests normalized input is handed to writer before mutation, safe response fields, scope rejection propagation, optimistic conflict and date semantics. Annotation checks are static only. No Spring server, JDBC, network, process or external fixture; actual writer transaction, SQL and HTTP permission enforcement require independent MySQL QA."
+    },
+    "BizKitchenSnapshotTest": {
+      "layer": "logic",
+      "basis": "DEV-BIZ-20261204-01 author service regression using actual OrderService.create, StaffOrderService.updateItems and KitchenService push/query consumers with Mockito mapper/admission/authorization boundaries. Asserts SKU and option snapshots, combo priced identity, exact legacy recovery, remark projection and rejection propagation. No Spring, database, network, process or external fixture; not SQL/HTTP/AOP or real payment proof."
+    },
+    "BizDailySettlePresentationTest": {
+      "layer": "logic",
+      "basis": "DEV-BIZ-20261204-01 author regression through actual DailySettleService.report with Mockito mapper/resolved-scope boundaries. Checks source-specific count/money/point units and ALL versus SET/NONE tenant-log reads; no Spring, database, HTTP, network, process or external fixture. Not SQL/AOP authorization proof."
+    },
+    "AuditIntegrationAccessTest": {
+      "layer": "mysql",
+      "basis": "Independent full prod Boot/HTTP/JWT on isolated MySQL; owned business DML, generated credentials, retains QA objects for later steps",
+      "productionTls": true
+    },
+    "AuditIntegrationFinanceTest": {
+      "layer": "special",
+      "basis": "Independent real prod HTTP/MySQL but method alters point_flow constraint for failure injection; requires dedicated owner fault/restoration run, ordinary mysql catalog must not silently authorize DDL",
+      "productionTls": true
+    },
+    "AuditListQueryTest": {
+      "layer": "logic",
+      "basis": "Private in-process H2/MyBatis and mapper mocks; no shared MySQL"
+    },
+    "AuditPlatformQueryTest": {
+      "layer": "logic",
+      "basis": "Private AuditPlatformDb H2/MyBatis; no shared MySQL"
+    },
+    "AuditPlatformTransactionTest": {
+      "layer": "logic",
+      "basis": "Private AuditPlatformDb H2 DDL/fault/transaction; does not touch external database"
+    },
+    "AuditSoldOutTest": {
+      "layer": "logic",
+      "basis": "MockMvc with private H2/MyBatis, writer delegate mocked; tracked/production route not proven"
+    },
+    "CatalogShopScopeTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "CouponFlowTest": {
+      "layer": "mysql",
+      "basis": "Reviewed CP1 fixture family; owned tenant DML on explicit audit MySQL; gateway controlled in test configuration; full semantic migration is incomplete"
+    },
+    "CouponIssueBatchLogicTest": {
+      "layer": "logic",
+      "basis": "Mockito-only direct CouponService P04 batch strategy checks; no Spring context, JDBC, HTTP, network, process, or external fixture. Does not validate CouponInstanceMapper SQL on MySQL"
+    },
+    "CouponIssueIdempotencyAtomicTest": {
+      "layer": "logic",
+      "basis": "H2-backed IdempotentAspect transaction and authorization replay checks; no application server, MySQL, network, or external provider"
+    },
+    "CouponScopeMapperTenantTest": {
+      "layer": "logic",
+      "basis": "H2/MyBatis production TenantLine mapper checks for coupon scope ownership and explicit NULL clearing; no MySQL or HTTP"
+    },
+    "EntitlementSnapshotCodecTest": {
+      "layer": "logic",
+      "basis": "Inspected pure calculations/DTO parsing; no Spring context, JDBC, process, network, or external fixture"
+    },
+    "FinanceNotFoundR1Test": {
+      "layer": "logic",
+      "basis": "Real RSA/ephemeral loopback HTTP plus mocked execution persistence; no provider or external database"
+    },
+    "FinanceRefreshRouteR1Test": {
+      "layer": "logic",
+      "basis": "Static route policy requests; no database"
+    },
+    "FinanceRefundHttpTest": {
+      "layer": "logic",
+      "basis": "Real RSA and ephemeral loopback HTTP server; no provider or external database"
+    },
+    "FinanceRefundObservationTest": {
+      "layer": "logic",
+      "basis": "Mockito mapper/account boundary; deterministic channel/reward/time observations; no external database"
+    },
+    "FinanceRefundTransactionTest": {
+      "layer": "logic",
+      "basis": "Private in-process H2 SQL/transaction adapter; not MySQL transaction proof"
+    },
+    "FinanceRetryScanR1Test": {
+      "layer": "logic",
+      "basis": "In-memory page/cursor/job mocks, exact expected ID sequences; no external database"
+    },
+    "FinanceRewardSnapshotTest": {
+      "layer": "logic",
+      "basis": "Mockito rules/account snapshot boundary; no external database"
+    },
+    "FinanceStoredSegmentTest": {
+      "layer": "logic",
+      "basis": "Mockito segment/account/recharge boundary; no external database"
+    },
+    "FinanceTimeSqlR1Test": {
+      "layer": "logic",
+      "basis": "Private H2 executes production mapper CAS SQL; not MySQL/tenant-lock proof"
+    },
+    "IdempotentLeaseTest": {
+      "layer": "mysql",
+      "basis": "Reviewed CP1 fixture family; owned tenant DML on explicit audit MySQL; gateway controlled in test configuration; full semantic migration is incomplete"
+    },
+    "MemberAssetAccessTest": {
+      "layer": "mysql",
+      "basis": "Reviewed CP1 fixture family; owned tenant DML on explicit audit MySQL; gateway controlled in test configuration; full semantic migration is incomplete"
+    },
+    "OpeningCapturedResourceTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningCapturedStaffTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningCapturedTableTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningCheckFlowTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningCoverageReaderTest": {
+      "layer": "special",
+      "basis": "Physical DDL/fault setup, old hard-coded endpoint or external restoration artifact; current 3467 ordinary authorization is insufficient"
+    },
+    "OpeningCreationAccessTest": {
+      "layer": "special",
+      "basis": "Physical DDL/fault setup, old hard-coded endpoint or external restoration artifact; current 3467 ordinary authorization is insufficient"
+    },
+    "OpeningLegacyMaintenanceEntryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningLegacyMaintenanceGateTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningLegacyShopCreationEntryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningLegacyShopCreationGateTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningLegacyStaffEntryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningLegacyTableEntryBoundaryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningLegacyTableEntryGateTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningLegacyTenantCreationEntryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningLegacyTenantCreationGateTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningLocalConnectionBindingTest": {
+      "layer": "special",
+      "basis": "Physical DDL/fault setup, old hard-coded endpoint or external restoration artifact; current 3467 ordinary authorization is insufficient"
+    },
+    "OpeningMaintenanceGateTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningNewShopWitnessTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningNewTenantStaffOnlyWitnessTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningNewTenantWitnessTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningProductionAuthorityTest": {
+      "layer": "logic",
+      "basis": "Synthetic capability unit fixture with rejecting datasource; not actual loader evidence"
+    },
+    "OpeningProductionLegacyTableCallbackTest": {
+      "layer": "mysql",
+      "basis": "CP3 real ProdConfigGuard/OpeningProductionLoader on same TLS JdbcTemplate, isolated context lifecycle; owned tenant DML, callback hit plus exact rejection and fresh SQL; no local issuer/lease claim",
+      "productionTls": true
+    },
+    "OpeningProductionLoaderTest": {
+      "layer": "logic",
+      "basis": "MockEnvironment startup rejection with a datasource that rejects all connections"
+    },
+    "OpeningProductionRuntimeTest": {
+      "layer": "mysql",
+      "basis": "Real Connector/J TLS and production loader; read-only target/schema/transaction checks; no business write proof",
+      "productionTls": true
+    },
+    "OpeningProductionTlsRuntimeTest": {
+      "layer": "mysql",
+      "basis": "Real Connector/J TLS and production loader; read-only target/schema/transaction checks; no business write proof",
+      "productionTls": true
+    },
+    "OpeningProductionTrackedTableCallbackTest": {
+      "layer": "mysql",
+      "basis": "CP3 real ProdConfigGuard/OpeningProductionLoader on same TLS JdbcTemplate, isolated context lifecycle; owned tenant DML, callback hit plus exact rejection and fresh SQL; no local issuer/lease claim",
+      "productionTls": true
+    },
+    "OpeningRehearsalDisabledTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningRehearsalStoreTest": {
+      "layer": "special",
+      "basis": "Physical DDL/fault setup, old hard-coded endpoint or external restoration artifact; current 3467 ordinary authorization is insufficient"
+    },
+    "OpeningShopCreationGateTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningTableEntryGateTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningTableQaHttpTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningTableQaLegacyHttpTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningTableSqlExclusionTest": {
+      "layer": "logic",
+      "basis": "Pure assertion-helper sensitivity strings; no Spring/JDBC execution"
+    },
+    "OpeningTenantCreationGateTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningTrackedMaintenanceEntryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningTrackedMaintenanceGateTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningTrackedShopCreationEntryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningTrackedShopCreationGateTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningTrackedStaffEntryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningTrackedTableEntryBoundaryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW1aTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW1bTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW1cTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2CombinationsTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2ConcurrencyTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2FactsTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2ManagementTimeTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2NoOtherTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2OwnershipTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2ProtocolTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2ResourceBoundaryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2ResourceOwnerTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2ResponseTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2StaffOnlyTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2StaffOwnerTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2TableOnlyTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2TableOwnerTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW2TimeHistoryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW3HistoryTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW3HttpTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "OpeningWriterW3ScopeTest": {
+      "layer": "mysql",
+      "basis": "Reviewed mode family; owned tenant DML; local synthetic launch currently BLOCKED on port 3467 when installed; see engineering-cp2"
+    },
+    "PaidCardFlowTest": {
+      "layer": "mysql",
+      "basis": "Reviewed CP1 fixture family; owned tenant DML on explicit audit MySQL; gateway controlled in test configuration; full semantic migration is incomplete"
+    },
+    "PlatformBillingFlowTest": {
+      "layer": "special",
+      "basis": "Physical DDL/fault setup, old hard-coded endpoint or external restoration artifact; current 3467 ordinary authorization is insufficient"
+    },
+    "PrepaidPaidCardSalesGuardTest": {
+      "layer": "mysql",
+      "basis": "Reviewed CP1 fixture family; owned tenant DML on explicit audit MySQL; gateway controlled in test configuration; full semantic migration is incomplete"
+    },
+    "PrepaidRefundPlanHttpTest": {
+      "layer": "special",
+      "basis": "Physical DDL/fault setup, old hard-coded endpoint or external restoration artifact; current 3467 ordinary authorization is insufficient"
+    },
+    "PrepaidSettlementPlanHttpTest": {
+      "layer": "special",
+      "basis": "Physical DDL/fault setup, old hard-coded endpoint or external restoration artifact; current 3467 ordinary authorization is insufficient"
+    },
+    "ProdConfigGuardTest": {
+      "layer": "logic",
+      "basis": "Configuration/environment guard unit checks, no actual datasource"
+    },
+    "RefundFlowTest": {
+      "layer": "mysql",
+      "basis": "CP3a controlled payment gateway/verified-boundary observations and owned MySQL tenant DML; APPLY pending vs trusted completion migration authored; compilation/runtime NOT-RUN at CP3a"
+    },
+    "RefundNotifyTest": {
+      "layer": "mysql",
+      "basis": "CP3a controlled payment gateway/verified-boundary observations and owned MySQL tenant DML; APPLY pending vs trusted completion migration authored; compilation/runtime NOT-RUN at CP3a"
+    },
+    "SaasCustomerSessionHttpTest": {
+      "layer": "special",
+      "basis": "Physical DDL/fault setup, old hard-coded endpoint or external restoration artifact; current 3467 ordinary authorization is insufficient"
+    },
+    "SettlementEngineTest": {
+      "layer": "logic",
+      "basis": "Inspected pure calculations/DTO parsing; no Spring context, JDBC, process, network, or external fixture"
+    },
+    "ShopArchivePreviewTest": {
+      "layer": "special",
+      "basis": "Physical DDL/fault setup, old hard-coded endpoint or external restoration artifact; current 3467 ordinary authorization is insufficient"
+    },
+    "ShopCalendarRulesTest": {
+      "layer": "logic",
+      "basis": "Inspected pure calculations/DTO parsing; no Spring context, JDBC, process, network, or external fixture"
+    },
+    "ShopResourceFlowTest": {
+      "layer": "special",
+      "basis": "Physical DDL/fault setup, old hard-coded endpoint or external restoration artifact; current 3467 ordinary authorization is insufficient"
+    },
+    "StoredValueFlowTest": {
+      "layer": "mysql",
+      "basis": "CP3a controlled payment gateway/verified-boundary observations and owned MySQL tenant DML; APPLY pending vs trusted completion migration authored; compilation/runtime NOT-RUN at CP3a"
+    },
+    "AuditDecemberBackendCoreTest": {
+      "layer": "logic",
+      "basis": "Inspected mapper Mockito services plus actual IdempotentAspect rejection; no JDBC/HTTP/process. Reads one explicit shared JSON fixture; no SQL/transaction proof.",
+      "inputs": [
+        "dining-saas/test-support/overall-audit-20261201/tests/fixtures/coupon-cases.json"
+      ]
+    },
+    "AuditDecemberDailyCheckLogicTest": {
+      "layer": "logic",
+      "basis": "Inspected detached in-memory mapper and PlatformTransactionManager mocks; fixed Clock and actual job algorithms; no JDBC/network/process or SQL locking/rollback proof."
+    },
+    "Audit12CoreIntegrationCouponTest": {
+      "layer": "mysql",
+      "basis": "Independent full prod main HTTP JWT permission and tenant aspects with actual isolated MySQL DML, TLS and production loader; controlled primary Clock only; fresh SQL business postconditions; no DDL or real external network.",
+      "productionTls": true
+    },
+    "Audit12CoreIntegrationShiftTest": {
+      "layer": "mysql",
+      "basis": "Independent full prod main HTTP JWT permission and tenant aspects; owned DML legacy receipt and fresh SQL; no DDL/network.",
+      "productionTls": true
+    },
+    "Audit12CoreIntegrationDailyTest": {
+      "layer": "mysql",
+      "basis": "Full prod main/TLS, controlled Clock, actual DailyCheckJob scheduled entry and real MySQL window/cursor/upsert/fair batches; own new fixtures and public manual report; no DDL/external network.",
+      "productionTls": true
+    },
+    "Audit12CoreIntegrationRecoveryTest": {
+      "layer": "mysql",
+      "basis": "Root approved and installed exact conditional trigger (root-failure-trigger-create.json), only merchant891201020001/date2026-11-29/type4; suite has NO DDL and owns DML. First/restart methods run in separate JVMs; root must remove trigger between selectors. Actual prod/TLS/job and SQL rollback/cursor evidence.",
+      "productionTls": true
+    },
+    "Audit12CoreIntegrationMemberQuoteTest": {
+      "layer": "mysql",
+      "basis": "Independent full prod main/TLS and actual HTTP M14/M03/M06/admin, controlled signed member identity and trusted payment/refund confirmation boundaries with actual transactional services and fresh SQL. Own DML only; no DDL/network.",
+      "productionTls": true,
+      "inputs": [
+        "dining-saas/test-support/overall-audit-20261201/tests/fixtures/coupon-cases.json"
+      ]
+    },
+    "Audit12CatalogInputTest": {
+      "layer": "logic",
+      "basis": "Strict IF09/10 DTO parsing and independent boundary expectations; no JDBC, Spring, process or network"
+    },
+    "Audit12CatalogProductionTest": {
+      "layer": "mysql",
+      "basis": "Author full prod HTTP/JWT/Opening loader TLS on registered isolated MySQL; own C12 DML retained; root-authorized exact tenant/actor/op/key receipt fault trigger via pinned metadata helper, finally precise DROP; no external sends",
+      "productionTls": true,
+      "inputs": [
+        "dining-saas/test-support/overall-audit-20261201/tests/catalog-product/catalog-fault-trigger.py"
+      ]
+    },
+    "Audit12CoreIntegrationRevocationTest": {
+      "layer": "mysql",
+      "basis": "R-S01 targeted independent actual prod main/TLS/JWT/permission and real MySQL coupon UPDATE row-lock barrier; frozen core candidate only. Own Q12R fixture authorization DML with exact tenant/actor/role and separate committed connection; no DDL or external network. Control and account/permission revoke paths; fresh SQL postconditions.",
+      "productionTls": true
+    },
+    "OpeningAcceptanceBootstrapProtocolTest": {
+      "layer": "logic",
+      "basis": "Inspected synthetic wire/codec fixed frozen local acceptance lists only; no Spring, database, lease or external IO. P01 narrow revert leaves frozen 45/59 boundary unchanged."
+    },
+    "OpeningCreationSchemaBindingTest": {
+      "layer": "logic",
+      "basis": "Inspected synthetic schema descriptor/wire evidence only; no actual issuer or database. New catalog receipt participates in tenant/shop creation-history queries."
+    },
+    "Audit12MemberProductTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Author full-main HTTP and fresh JDBC reads on runner-verified 3468; new M12 ordinary DML fixtures, no DDL/trigger/process inspection. No independent acceptance."
+    },
+    "Audit12MemberInputTest": {
+      "layer": "logic",
+      "basis": "Strict production input parser plus Mockito mapper/ObjectMapper failure propagation; no database, not SQL rollback evidence."
+    },
+    "Audit12CoreSupplementCouponTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent AD007/006 bounded prod HTTP and actual mapper SQL on registered 3468; new S12 ordinary DML only, controlled Clock and session timestamp for exact expiry; real JDBC observer, no security/domain replacement, no in-flight authorization mutation."
+    },
+    "Audit12CoreSupplementDailyTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent AD004/005 bounded real DailyCheckJob and registered MySQL transactions, S12 exact owned fixtures; root owns conditional trigger install/drop, QA DML only; observer delegates real JDBC and controls two-job interleaving. Negative control only isolated transaction-disabled source copy."
+    },
+    "Audit12ExceptionProductTest": {
+      "layer": "mysql",
+      "basis": "Author IF14/15 full production Boot HTTP/JWT and new exact E12 fixtures on runner-verified MySQL; original cash refund/asset adjustment, local synthetic signed payment callbacks, IN_APP and controlled Clock. Root alone owns fault DDL. No real external sends or independent acceptance.",
+      "productionTls": true,
+      "tests": {
+        "detailProjectsCurrentRecipientWithoutExposingRecipientIdentity": "AD030 detail projection on a new exact E12 merchant and original refund plan; directly seeds one scoped FAILED IN_APP notice, compares current recipient with another case reader, verifies no recipient ID exposure; no policy mutation, dispatch, retry, external send, or scheduler.",
+        "resolvedSourceRetryRejectsOwnedNoticeBeforeAnyWrite": "AD030 isolated E12 SOURCE_RESOLVED retry refusal through the production admin API; merchant-scoped before/after SQL snapshots; CLAIMED case owned by test actor; no shared REFUND_REVIEW policy, global dispatcher, or scheduler."
+      }
+    },
+    "Audit12MemberReviewRepairTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Author AD011-014 exact MR12 fixtures, public HTTP/fresh SQL, signed loopback refund observations and test-only actual driver counters/normal lock observation; no DDL/PROCESS, no revocation in flight, no independent acceptance."
+    },
+    "Audit12ProductSupplementMemberTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent PS12 QA AD023 actual full-main HTTP / fresh ordinary JDBC; no DDL, PROCESS, external platform, or in-flight identity changes."
+    },
+    "Audit12ProductSupplementCatalogTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent PS12 QA AD016/018/019: real writer lock observation, full-main HTTP and fresh SQL; fixed pre-request identities only; own fixture no DDL or PROCESS."
+    },
+    "Audit12ProductSupplementFaultTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent PS12 AD017/021 precise root-owned triggers, genuine SQL failure/new-connection rollback and same-request recovery only after root withdrawal receipt."
+    },
+    "Audit12ProductSupplementV01Test": {
+      "layer": "logic",
+      "basis": "AD020 delegates actual MemberLevelConfigService, controlled exact mapper audit exception; assertion outside candidate catch; not real DB transaction evidence."
+    },
+    "Audit12ProductSupplementBoundaryTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "PS12 independent AD023/024 exact money boundary/actual MySQL DECIMAL SUM, fixed source access controls and new JDBC reads; no identity mutation or DDL."
+    },
+    "Audit12ProductSupplementRefundTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent PS12 AD011 one/multiple paid-fixture actual refund service, signed local channel callbacks, source new reads; no external provider calls; own DML only."
+    },
+    "Audit12SourceEligibilityTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Original independent QA final AD013 exact SE12-FINAL1 historical GROWTH A/B fixture and four W12 public MEMBER GETs; full prod main/TLS, fresh ordinary JDBC, jobs=false. Exact methods only; no DDL, PROCESS, global dispatcher, permission mutation, or external provider."
+    },
+    "Audit12ExceptionRepairTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "AD026/028/031 author targeted prod HTTP/JDBC repair on exact XR12 objects, jobs=false; sequential JVM old/new source identity replay, no dispatch/scan/DDL or E12/W12 writes",
+      "inputs": [
+        "dining-saas/test-support/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/exception/service/ExceptionStore.java",
+        "dining-saas/test-support/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/exception/service/ExceptionCaseService.java"
+      ]
+    },
+    "Audit12ExceptionIndependentDeltaTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Original independent QA exact XD12 fixtures on owner-registered 3468. Full main public HTTP/fresh SQL, actual same-source JDBC wait, narrow controlled clock/scan observers and root-only precise SQL triggers; no global dispatch, DDL, or in-flight authority changes.",
+      "inputs": [
+        "dining-saas/test-support/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/exception/service/ExceptionStore.java",
+        "dining-saas/test-support/overall-audit-20261201/tests/exceptions-backend-review-repair/before/dining-saas/src/main/java/com/dining/saas/module/exception/service/ExceptionCaseService.java"
+      ]
+    },
+    "Cr02SkuChainTest": {
+      "layer": "logic",
+      "basis": "CR02 author: real menu/quotation/order/occupation services, controlled mapper and admission boundaries; no external DB, network or Spring server; actual SQL deferred to QA"
+    },
+    "Cr02CancellationTest": {
+      "layer": "logic",
+      "basis": "CR02 author: real cancellation and original job with mapper/service mocks, fixed clock, finite keyset bad-order cases; no network or external DB; SQL rollback deferred to QA"
+    },
+    "Cr02InventoryRecoveryTest": {
+      "layer": "logic",
+      "basis": "CR02 author: target vs actual and recovery original-date state with controlled mapper faults; no external DB; transaction rollback and competition deferred to QA"
+    },
+    "Cr02OpeningCommandTest": {
+      "layer": "logic",
+      "basis": "CR02 author: private H2 original owner transaction and durable receipts; controlled native MySQL connection authority and participants, H2 FOR SHARE->FOR UPDATE adapter; all16 writer switch combinations; no external DB or real Opening authority proof"
+    },
+    "Cr02QaCoreTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent CR02 full-main prod/TLS with owned new 3469 fixtures, real HTTP JWT/quote/order and fresh SQL; locally signed guest/member identities and synthetic entitlement/opening fixtures explicit; no external provider, old STOP selection, or GUI."
+    },
+    "Cr02QaTransactionTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent CR02 full-main prod/TLS against the registered 3469 instance; exact newly owned tenant fixtures, real HTTP cancellation/refund/prepay and OrderTimeoutJob/Spring transaction proxies, fresh SQL. One root-owned trigger is scoped to the new occupation id and is created/verified/dropped in finally. External payment is loopback-only; old STOP selectors and other tenant writes are excluded. Cancel/payment race and observed recovery lock race remain out of scope."
+    },
+    "Cr02QaUiRuntimeTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "CR02 independent full-main TLS long-lived UI fixture on registered new 3469; exact owned DML and locally signed identities/private credentials; no GUI or external provider"
+    },
+    "Cr02QaResumeTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "CR02 remaining planned controls only: new owned 3469 rows; valid foreign-owner cancellation and no-stored/repeat controls, scoped timeout/no-payment/not-due, loopback prepay repeat/expiry, multi-SKU original-date rollback/recovery and no occupation; stored-only partial refund with durable pending target, explicit producer-JVM exit and fresh-JVM scoped Job recovery without repeated financial writes. Exact own-order target-registration SQL fault during HTTP cancellation must roll back frozen principal/gift, flows and all related state before same-intent success; trigger installed/removed through registered isolated owner only. Ordinary-price M15 valid CUSTOMER/MEMBER in two tenants and cross-tenant isolation; actual platform login view-only denial, same UUID initialization/replay, live operate grant revocation with still-valid old/fresh sessions, zero-write fresh SQL and restored-role positive control. Actual HTTP/prod TLS/MySQL; no old STOP methods, GUI or external provider."
+    },
+    "Cr02QaResumeUiRuntimeTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "CR02 new long-lived Web fixtures only: INIT/OPEN-ready separate merchants, one tenant two shops/two valid staff, four main pending kitchen tickets and second-shop control; actual prod/TLS HTTP, private credentials, finish-file owner shutdown; no native or external provider."
+    },
+    "OptCouponAllocationTest": {
+      "layer": "logic",
+      "basis": "OPT01 actual CouponService evaluate and OrderService signed preview/create with detached mapper snapshots, actual refund calculation via reflection; Mockito external/dependency boundaries only; no database, Spring context, process or network."
+    },
+    "DiscountAllocatorTest": {
+      "layer": "logic",
+      "basis": "Reviewed pure DiscountAllocator arithmetic/line allocation unit tests; no external dependencies."
+    },
+    "OptAuthoritySettlementTest": {
+      "layer": "logic",
+      "basis": "OPT02 actual ShopScopeResolver, StaffOrderService settlement planning and PaymentAnomalyService with Mockito persistence; no Boot, HTTP socket, database or payment provider."
+    },
+    "OptAuthorityPlatformTest": {
+      "layer": "logic",
+      "basis": "OPT03 actual PlatformActionAccess/PermissionAspect and Spring transaction/MyBatis bill and merchant operations in private AuditPlatformDb H2. FOR SHARE is adapted to FOR UPDATE only for H2; private audit/final-check rollback, not MySQL lock-order or concurrency proof."
+    },
+    "MerchantConfigurationBoundaryTest": {
+      "layer": "logic",
+      "basis": "Reviewed mapper-double service checks and standalone MockMvc binding/aspect tests; no Boot server, network, MySQL or external providers."
+    },
+    "OptSystemRefundTest": {
+      "layer": "logic",
+      "basis": "OPT04 actual RefundService, ShopScopeResolver and SessionOrderLock; private H2 coordinates Spring READ_COMMITTED transactions only, with controlled business mappers and payment gateway, standalone MockMvc request checks. No MySQL, external network, real channel, or business SQL persistence proof."
+    },
+    "OptSystemRefundSourceTest": {
+      "layer": "logic",
+      "basis": "OPT04 actual ExceptionSourceService/ExceptionCaseService with controlled JdbcTemplate, ExceptionStore and access dependencies; SQL calls are mocked, no database, Boot, socket or provider."
+    },
+    "OptQaCoreHttpIntegrationTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent OPT actual prod Boot/TLS, HTTP/JWT and fresh SQL on registered new 3470/audit_opt_20261203. Own unique tenant/role/shop/member/order/coupon fixtures only; real signed M14/M16, stored-only ordinary refund, cash/point settlement and authority boundaries. Main payment HTTP host pinned loopback:1; selected suite has no external channel, DDL, mocks or legacy fixture replay."
+    },
+    "FinanceRefreshR2Test": {
+      "layer": "logic",
+      "basis": "Reviewed existing ordinary-owner refund refresh regression: actual Spring READ_COMMITTED transaction template on private H2 coordination, real ShopScopeResolver/SessionOrderLock, controlled business mappers and channel gateway; no external database, network or provider."
+    },
+    "OptQaPlatformHttpIntegrationTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent OPT prod/TLS and real HTTP platform login/current grants on owned 3470 fixtures. Own DML only; audit failure through oversized request IP, merchant-row lock plus bounded SHOW FULL PROCESSLIST observation of two HTTP transactions, same-intent bill audit and closed support session; actual writer-off path only. No DDL, external provider or historical fixtures."
+    },
+    "OptQaWriterOnHttpIntegrationTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent OPT actual prod/TLS boot with opening w1a/w2 enabled on registered 3470; own platform/merchant DML, real HTTP disable/enable and revoked permission controls. No DDL, mocks, external provider or old fixture replay; limited to actual modes asserted by suite."
+    },
+    "OptQaSystemRefundHttpIntegrationTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent OPT04 actual prod Boot/TLS/HTTP on registered 3470 with owned fixture DML. Actual HttpWxPayGateway targets ephemeral loopback; temporary RSA/X509 and AES-GCM signed responses/notify exercise production crypto. No mocked business beans or DDL. Real M14/M16/prepay/cancel/late notify to system recovery/refresh/exception close; scoped real RefundService.retryStuck under exact new tenant competes with original recovery and signed callback, preflight requires sole owned candidate and protects other pending rows. Global RefundRetryJob remains static wiring only. Not external WeChat or payment acceptance."
+    },
+    "OptInputBoundaryTest": {
+      "layer": "logic",
+      "basis": "OPT08 actual IdempotentAspect around method, ObjectMapper and request/user/tenant ThreadLocals with Mockito persistence, authorization and transaction boundaries. Tests final 128-character keys, rejection before writes, historical key replay binding and authorization. No Boot, database, HTTP listener or external provider."
+    },
+    "OptMiniGatewayConfigTest": {
+      "layer": "logic",
+      "basis": "OPT08 lightweight ApplicationContextRunner with actual MiniGatewayConfig/HttpWxLoginGateway conditional bean wiring, real main/test YAML via YamlPropertySourceLoader and real ProdConfigGuard environment validation. Mock SecretCipher only; gateway is constructed but never invoked. No full Boot server, datasource, database, socket or outbound request."
+    },
+    "OptQaRepair02LegacyAuthorityTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent AD004 repair-02 real writer-off prod HTTP/TLS MySQL on registered 3470, unchanged OptQaSupport/Platform fixture helpers. New owned merchant/platform-role/admin rows only. REJECT onboard positive/wrong-grant controls; uncommitted grant revocation plus merchant FOR UPDATE barrier observes entry-passed DISABLE/REJECT SQL waiting then rejects after revoke commit without state/audit/token writes. Reverse case holds owned admin_user token row while business holds authority locks; actual role-grant DELETE waits, then business commits once and next old-token request is refused. Bounded SHOW FULL PROCESSLIST observations and executor timeouts; no DDL/business-bean replacement/external gateway/global job/GUI, protected historical objects read-only."
+    },
+    "OptQaRepair02SettleReplayTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent AD005 repair-02 regression on registered 3470 using unchanged OptQaSupport prod Boot/HTTP/JWT and TLS datasource plus read-only protected-object snapshots. New owned non-super settle-only fixture performs one cash settlement, exact-key/body replay with identical response and funds SQL, then deletes its settle grant/adds refund and rejects old-token replay without funds changes. No DDL, business-bean replacement, GUI, global job or external channel; four old pending and completed UI order/payment/refund strictly read-only."
+    },
+    "OptReportingCompensationTest": {
+      "layer": "logic",
+      "basis": "OPT-REPAIR-02 reporting author regression using private UUID-named in-process H2/MySQL mode, real MyBatis PlatformStatsMapper/AdminReportMapper/DailySettleMapper annotations and ReportSql scopes. Only DATE_FORMAT label function has a local H2 alias; SQL predicates are unchanged. Private tables and DROP ALL OBJECTS stay on that memory database. No Boot, network, process, shared MySQL, external fixture or channel; not HTTP authorization or MySQL transaction proof."
+    },
+    "OptQaAdminUiRuntimeTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent OPT04 finite browser runtime on owner-registered 3470 prod/TLS HTTP, reusing OptQaSystemRefundSupport actual gateway crypto targeting QA loopback only. New unique late-payment tenant, scoped admin identities and platform observer; actual producer and HTTP/UI commands. Prior pending read-only snapshots protected. Private 0600 credentials outside repository, finite 30-minute finish controls, final SQL checks single refund POST/completion/case resolution/unchanged cancellation assets and old pending. No DDL, external WeChat, production data or global job replay."
+    },
+    "OptQaRepair02LegacyFinalVerifyTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent AD004 repair-02 actual writer-off OpeningOnboardingTx.status Spring bean and unchanged original private DISABLE/REJECT work on registered 3470 prod/TLS. HTTP login provides real JWT context; controlled same-transaction deletion of own grant after real work observes uncommitted status/audit/token effects, final Locked.verify rejects and all effects including deletion roll back. Fresh external reads plus subsequent real HTTP positive controls; injected call is transaction integration, not HTTP replay. Own DML only; no DDL, business-bean replacement, external gateway, global job or GUI. Four prior pending and completed UI financial objects read-only."
+    },
+    "OptQaRepair02ReportingTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent AD001 repair-02 real prod Boot/TLS/HTTP/JWT on registered 3470. Minimal owned persistent ledger fixtures for cancelled pure/mixed late compensation and ordinary partial/full/cross-day refund; actual platform statistics and Admin overview/trend/member consumers, ALL/SET/NONE and foreign-shop guards; unchanged DailySettleMapper channel facts. Original completed UI order/payment/refund and four pending refunds strictly read-only; only a new reporting reader is added to old UI tenant. Synthetic DML does not claim repeated payment/refund lifecycle acceptance. No DDL, business-bean replacement, GUI, global job, external provider, refund resend or historical financial mutations."
+    },
+    "BizQaTableHttpTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent DEV-BIZ-20261204-01 real prod Boot/JWT/HTTP/TLS MySQL on registered 3471 only. Unique synthetic owned DML, enabled production table writer, public configuration write and same-object fresh HTTP/SQL reads, authority and object negatives. No DDL, business/security mocks, external provider, old fixture replay or GUI."
+    },
+    "BizQaStockHttpTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Actual prod HTTP/JWT + fresh TLS MySQL on owned 3471. Owned fixture DML; stock GET/PUT, integer binding, scopes, real mini order occupation/cancel with explicitly synthetic previous-day precondition, first-set race with own SKU lock and SQL wait observation. No DDL, business/security mocks, external provider or old fixtures. Exact-owned cancelled order resume calls real reconcileOccupation consumer under its tenant; global job remains disabled. Previous first run incorrectly expected synchronous cancellation release; retained as QA method error."
+    },
+    "BizQaDailyHttpTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Actual prod HTTP/JWT + fresh TLS MySQL on owned 3471. Synthetic daily-check rows observed through real report query, ALL/SET/NONE and tenant/permission boundaries. No jobs, global reruns, external notifications or business/security mocks."
+    },
+    "BizQaKitchenHttpTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent DEV-BIZ-20261204-01 actual prod HTTP/JWT and TLS MySQL 3471. New owned mini/staff order producers, synthetic paid status plus real KitchenService transaction and isolated cash settle, new KDS HTTP/SQL reads. Synthetic legacy null/child/ambiguous/wrong-order fixtures are explicit; tests scopes, snapshots after current catalog rename and parent/child source. No external payment, DDL, business/security mapper mocks, GUI or global jobs."
+    },
+    "BizQaTableResumeHttpTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent BIZ-QA-OR01-01 attempt02 regression on prod Boot/TLS/HTTP and registered3471. Reauthenticate original owned configuration account after ephemeral fixture-password rotation only; reads original committed table/area with writer=true, six fields/ID order/new SQL unchanged. No table recreate, no cancellation replay, no business/security mocks, DDL or external provider."
+    },
+    "BizQaTableDefaultHttpTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent OR01 default writer=false actual prod Boot/TLS/HTTP/SQL on owned3471. New synthetic tenant/shops/roles only; config-only public create/edit/new read, trim/disabled duplicate/cross-shop same number/area and tenant rejection, numeric inputs, operational/refund separation, operation-only denial and current grant revocation. Owned disabled status is explicit fixture, not OR02 acceptance; no DDL/mocks/external provider/global jobs/GUI."
+    },
+    "BizQaUiRuntimeTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Finite independent UI runtime on registered3471 prod Boot/TLS/HTTP, owns new synthetic fixtures only. Real domain/auth/persistence, no mocks/DDL/external gateways. Synthetic paid mini order for KDS; generated ephemeral browser fixture passwords in private temp file deleted on finish. Loopback UI, delayed/dropped transport at owned proxy only; no old object replay/global jobs/native WeChat."
+    },
+    "BizQaArchHttpTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent BIZ-CONFIG-ARCH-01 real prod HTTP/JWT/TLS MySQL3471. Test-only Primary Clock and JVM UTC restored after test, actual consumer identity/read traces, default/explicit stock dates and real mini/staff creation/edit/cancel SQL. Owned new synthetic fixtures retained; historical area only read. Two actual business transactions reach observer-held SKU and upstream shop lock chain; registered root socket credential used only SELECT performance_schema data locks, no grants/DDL. S06 actual raw response bytes/string ID and same-area SQL. No business/security mapper mocks, external WeChat, global jobs, old mutation replay, GUI or production code edits."
+    },
+    "BizQaArchUiRuntimeTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent finite BIZ-CONFIG-ARCH-01 UI runtime on registered3471 prod/TLS. Reuse exact owned config account and historical area read-only; temporary fixture credential rotated/deleted, new UI area/table writes separately retained. Actual HTTP/auth/business/DB, no business mocks/DDL/globaljobs/external WeChat. Controlled proxy response/drop boundaries labelled; stop by private finish."
+    },
+    "BizQaArchOrderConcurrencyTest": {
+      "layer": "mysql",
+      "productionTls": true,
+      "basis": "Independent exact method twoRealOrdersCompeteForLastShanghaiUnitAtObservedLockBarrier only. Actual prod/JWT/TLS3471, fixed Primary Clock/JVM UTC, two different staff/session/idempotency intents for same last SKU/day. Observer holds own stock row; A waits production UPDATE sku_stock and B waits A merchant_entitlement_guard with real READ COMMITTED transactions before release. Actual SQL order/item/occupation/payment/receipt and other-day checks. Read-only root performance_schema observer as authorized; no grant/DDL, mocks, other DBs, GUI or production changes."
+    },
+    "UnifiedShopEntryTest": {
+      "layer": "logic",
+      "basis": "Isolated H2 exact-token JDBC and platform identity scopes; no server, external DB, process or provider. Verifies two tenants share app credentials without sharing entry authority."
+    },
+    "UnifiedPlatformProtocolTest": {
+      "layer": "logic",
+      "basis": "2026-12-08 unified platform: private ephemeral loopback HTTP peer with freshly generated RSA keys, real provider request signing and response verification; no external credentials, WeChat, MySQL or funds. Route/callback, input-schema and layout counterexamples. Not real channel acceptance."
+    },
+    "UnifiedPlatformStateTest": {
+      "layer": "logic",
+      "basis": "2026-12-08 private H2 plus real JDBC transactions and immutable route receipts. Actor/scope services and channel client are mocked. Draft encryption, version conflicts, original query identity, completion/product gate, old route recovery, A/B design publication and unavailable references. No external DB or actual HTTP auth."
+    },
+    "UnifiedPlatformMysqlTest": {
+      "layer": "mysql",
+      "basis": "DEV-UNIFIED-20261208 actual MySQL 3472/audit_unified_20261208 guarded before own DML. Real JDBC transactions, merchant/shop row locks, owner uniqueness race, late query/version race, VARBINARY route credentials, FOR SHARE, immutable original route, design receipt/publication/revocation. Actor/shop authority and remote channel are controlled adapters (shop adapter executes exact parent SQL); no HTTP/Spring auth acceptance, DDL, external WeChat or financial mutation."
+    }
+  }
+}

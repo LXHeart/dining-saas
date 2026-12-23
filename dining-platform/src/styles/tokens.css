@@ -1,0 +1,192 @@
+/* ============================================================================
+ * 平台运营后台 · 设计令牌 Design Tokens
+ *
+ * 来源与依据：
+ *  - 品牌蓝与层间区分：doc/商户端/视觉规范.md §2.6（平台蓝 #1D4ED8 / 蓝渐变 / 页面顶部
+ *    3px 品牌线 + 侧栏 logo 区色块；平台层禁橙铺地、商户层禁蓝）。
+ *  - 其余设计语言沿用商户端令牌（PRD PD1）：暖中性色、语义色、字体、圆角、阴影、
+ *    状态四件套命名、tabular-nums 数字纪律 —— 数值与 dining-admin/src/styles/tokens.css 同源。
+ *  - 桌面优先（PRD PD3）：:root 即桌面值，≤1024 只做侧栏收窄等降级。
+ *
+ * 铁律（镜像商户端）：
+ *  1. 页面/组件只消费这里的 CSS 变量或 tailwind.config.js 映射出的工具类，不写死色号；
+ *  2. 金额/数量一律 .num/.tnum（tabular-nums）；
+ *  3. 状态 = 颜色 + 文字双编码（Tag 圆点 + 文字），缺一不可。
+ * ==========================================================================*/
+
+:root {
+  /* ---------- 品牌蓝 Brand Blue（§2.6 平台层身份；阶值围绕 #1D4ED8 构建） ----------
+   * 500 = 主色（logo / 图标 / 选中态 / 图形；亦可作实心底，白字 6.72:1 ✅）
+   * 600 = 实心主按钮底（与 500 同值：#1D4ED8 白字 6.72:1，保持「按钮底=600」的组件约定）
+   * 700 = 白底蓝字 / 链接 / 幽灵按钮（白底 8.72:1 ✅）
+   * ⚠️ 400 (#60A5FA) 白字仅 2.52:1 —— 只作装饰渐变浅端，不承载文字。
+   */
+  --brand-50: #eff6ff;
+  --brand-100: #dbeafe;
+  --brand-200: #bfdbfe;
+  --brand-300: #93c5fd;
+  --brand-400: #60a5fa;
+  --brand-500: #1d4ed8; /* 品牌主色（视觉规范 §2.6 指定值） */
+  --brand-600: #1d4ed8; /* 实心主按钮底（白字 6.72:1） */
+  --brand-700: #1e40af; /* 白底文字/链接（8.72:1） */
+  --brand-800: #1e3a8a;
+  --brand-900: #172554;
+  /* 3px 品牌线 / 装饰渐变（无文字承载） */
+  --brand-gradient: linear-gradient(135deg, #60a5fa 0%, #1d4ed8 60%, #1e40af 100%);
+  /* 承载白色文字的深蓝渐变（登录品牌区 / 侧栏 logo 区）：白字全程 ≥6.72:1 */
+  --brand-gradient-deep: linear-gradient(135deg, #1d4ed8 0%, #1e40af 60%, #1e3a8a 100%);
+
+  /* ---------- 中性暖灰 Warm Neutral（沿用商户端 §2.2，数值同源） ---------- */
+  --n-0: #ffffff;
+  --n-50: #f7f4f1; /* 页面底 */
+  --n-100: #efeae5; /* 次级底 / 表头 / hover 底 */
+  --n-200: #e3dcd5; /* 默认边框 */
+  --n-300: #ddd5ce; /* 输入框边框 */
+  --n-400: #cfc6bd;
+  --n-500: #a79c92; /* 仅 placeholder。禁用文字用 --ui-disabled-text */
+  --n-600: #7c7169; /* 辅助说明（仅纯白底，见视觉规范 §2.2 灰阶降级规则） */
+  --n-700: #5c534c; /* 非白底上的辅助文字统一用它 */
+  --n-800: #423a35; /* 正文 */
+  --n-900: #2b241f; /* 标题 / Toast 底 */
+  --n-950: #1a1614;
+
+  /* ---------- 语义色 Semantic（沿用商户端 §2.3；info 仍是中性灰，平台层不借蓝色做 info） ---------- */
+  --success: #17a45b;
+  --success-text: #0b7440;
+  --success-bg: #e8f6ee;
+  --success-border: #cdebd9;
+  --warning: #e0900a;
+  --warning-text: #8a5b00;
+  --warning-bg: #fff4e0;
+  --warning-border: #ffe7bf;
+  --danger: #dc362e;
+  --danger-text: #a8231b;
+  --danger-bg: #ffe9e7;
+  --danger-border: #ffcfc9;
+  --purple: #7c5ce0;
+  --purple-text: #5b3fb0;
+  --purple-bg: #f1ecff;
+  --purple-border: #e0d6fd;
+  --info-bg: #f1ede9;
+  --info-border: #e3dcd5;
+  --info-text: #5c534c;
+
+  /* ---------- 表面 Surfaces ---------- */
+  --page-bg: #f7f4f1;
+  --card-bg: #ffffff;
+  --border: #e3dcd5;
+  --border-strong: #ddd5ce;
+  --divider: #f2ece7;
+  --mask: rgba(26, 22, 20, 0.45);
+
+  /* ---------- 形状与阴影（沿用商户端 §4） ---------- */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+  --sh-xs: 0 1px 2px rgba(26, 33, 61, 0.06);
+  --sh-sm: 0 2px 8px rgba(26, 33, 61, 0.08);
+  --sh-md: 0 4px 16px rgba(26, 33, 61, 0.1);
+  --sh-lg: 0 12px 32px rgba(26, 33, 61, 0.14);
+  --sh-brand: 0 4px 14px rgba(29, 78, 216, 0.28); /* 蓝色投影 */
+
+  /* ---------- 字体（沿用商户端 §3） ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Noto Sans CJK SC',
+    'Microsoft YaHei', system-ui, sans-serif;
+  --font-num: 'SF Pro Display', -apple-system, 'Helvetica Neue', var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 桌面基准值（平台运营为办公桌面场景，PD3） */
+  --fs-display-xl: 40px;
+  --fs-display-lg: 32px;
+  --fs-display-md: 24px;
+  --fs-display-sm: 20px;
+  --fs-title-page: 20px;
+  --fs-title-section: 16px;
+  --fs-title-card: 15px;
+  --fs-body: 14px;
+  --fs-body-sm: 13px;
+  --fs-caption: 12px;
+  --fs-label: 12px;
+  --fs-micro: 11px;
+
+  /* ---------- 控件尺寸（桌面形态） ---------- */
+  --h-btn-sm: 32px;
+  --h-btn-md: 40px;
+  --h-btn-lg: 48px;
+  --h-control: 40px; /* 输入框/选择器 */
+  --h-topbar: 56px;
+  --sidebar-w: 220px;
+  --content-max: 1440px;
+  --form-max: 880px;
+
+  /* ---------- 间距 ---------- */
+  --page-pad: 24px;
+  --card-pad: 20px;
+  --gap-card: 16px;
+  --gap-section: 24px;
+
+  /* ---------- 层级 z-index ---------- */
+  --z-topbar: 40;
+  --z-sidebar: 40;
+  --z-mask: 100;
+  --z-overlay: 101;
+  /* 危险操作二次确认层（骨架 ConfirmDialog 专用）：
+     必须恒高于通用弹窗遮罩（--z-mask）与域内 overlay（--z-overlay），
+     否则「表单弹窗之上再开二次确认」时确认层会被后挂载的表单层压住、按钮点不到
+     （E2E-BUG-PLATGUI-02）；低于 --z-toast 保持「Toast 永远在最上层」不变式。 */
+  --z-confirm: 105;
+  --z-toast: 110;
+
+  /* ---------- 动效 ---------- */
+  --dur-micro: 120ms;
+  --dur-base: 200ms;
+  --dur-panel: 280ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---------- 状态 token（沿用商户端 03 §0.3） ---------- */
+  --ui-disabled-bg: #efeae5;
+  --ui-disabled-surface: #f7f4f1;
+  --ui-disabled-border: #e3dcd5;
+  --ui-disabled-text: #8c8177;
+  --ui-focus-gap: #ffffff;
+  --ui-focus-ring: #1d4ed8; /* 平台蓝焦点环（白底 6.72:1） */
+  --ui-focus-w: 2px;
+  --ui-active-bg: #eff6ff; /* 按下反馈：淡蓝 */
+  --ui-error-halo: #ffe9e7;
+
+  /* 按钮配色一律走变量 */
+  --btn-primary-bg: var(--brand-600);
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover: var(--brand-700);
+  --btn-primary-active: var(--brand-800);
+  --btn-secondary-bg: var(--card-bg);
+  --btn-secondary-border: var(--border-strong);
+  --btn-secondary-fg: var(--n-800);
+  --btn-secondary-hover-bg: var(--brand-50);
+  --btn-secondary-hover-border: var(--brand-200);
+  --btn-secondary-hover-fg: var(--brand-700);
+  --btn-secondary-active-bg: var(--brand-100);
+  --btn-secondary-active-border: var(--brand-200);
+}
+
+/* ≤1024：侧栏收窄为图标态（PD3 只做降级，不做手机卡片流） */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-w: 64px;
+    --page-pad: 16px;
+    --card-pad: 16px;
+    --content-max: none;
+  }
+}
+
+/* 尊重系统「减少动效」设置 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-base: 0ms;
+    --dur-panel: 0ms;
+  }
+}

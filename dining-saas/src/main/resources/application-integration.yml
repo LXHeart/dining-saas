@@ -1,0 +1,11 @@
+# Opt-in is separate from the profile. Pins must come from the operator's verified database.
+dining:
+  opening:
+    authorization-mode: ${DINING_OPENING_AUTHORIZATION_MODE:none}
+    integration:
+      server-uuid: ${DINING_OPENING_INTEGRATION_SERVER_UUID:}
+      port: ${DINING_OPENING_INTEGRATION_PORT:}
+      socket: ${DINING_OPENING_INTEGRATION_SOCKET:}
+      data-directory: ${DINING_OPENING_INTEGRATION_DATA_DIRECTORY:}
+      database: ${DINING_OPENING_INTEGRATION_DATABASE:}
+      account: ${DINING_OPENING_INTEGRATION_ACCOUNT:}

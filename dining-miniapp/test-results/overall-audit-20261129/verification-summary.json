@@ -1,0 +1,30 @@
+{
+  "cycleId": "DEV-AUDIT-20261129-01",
+  "capturedAt": "2026-11-29T08:08:33.402211+08:00",
+  "node": "v22.22.3",
+  "npm": "10.9.8",
+  "compiler": "5.26 (vue3)",
+  "commands": [
+    {
+      "cwd": "/Users/LXH/claude/y-2/dining-miniapp",
+      "command": "npm test",
+      "exitCode": 0,
+      "reportedTests": 248,
+      "pass": 248,
+      "fail": 0,
+      "skipped": 0,
+      "log": "test-logic.log"
+    },
+    {
+      "cwd": "/Users/LXH/claude/y-2/dining-miniapp",
+      "command": "npm run build:mp-weixin",
+      "exitCode": 0,
+      "log": "build-mp-weixin.log"
+    }
+  ],
+  "limitations": [
+    "Synthetic HTTP transport and Node/Vue logic only",
+    "No native simulator, GUI, backend service, database, or real payment execution",
+    "Legacy scripts report 8 consent and 10 recovery checks inside two Node file-level test entries; do not sum rerun batches"
+  ]
+}

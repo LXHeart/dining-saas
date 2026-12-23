@@ -1,0 +1,72 @@
+name: Offline source checks
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m unittest discover -s docs/tools/tests -p 'test_*.py'
+      - run: python3 docs/tools/inventory.py --check
+      - run: python3 docs/tools/check_docs.py --evidence-index docs/testing/external-evidence.json
+  backend-offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      # Both commands compile every main/test source. No DB environment is supplied.
+      - run: python3 dining-saas/scripts/verify-backend.py --layer compile --run-dir .e2e/ci/compile
+      - run: python3 dining-saas/scripts/verify-backend.py --layer logic --tests SettlementEngineTest,EntitlementSnapshotCodecTest,ShopCalendarRulesTest,OptCouponAllocationTest,OptAuthoritySettlementTest,OptSystemRefundTest,OptSystemRefundSourceTest --run-dir .e2e/ci/logic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-offline-results
+          path: |
+            .e2e/ci/*/command.json
+            .e2e/ci/*/exit-code.txt
+            .e2e/ci/*/source-manifest.json
+            .e2e/ci/*/maven.log
+            .e2e/ci/*/surefire/
+  frontend-offline:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [dining-admin, dining-platform, dining-miniapp]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+      - run: npm ci
+      - run: npm run test:logic
+      - if: matrix.project == 'dining-admin'
+        run: npm run build
+        env:
+          VITE_USE_MOCK: 'false'
+          VITE_API_BASE: ''
+      - if: matrix.project == 'dining-platform'
+        run: npm run build
+      - if: matrix.project == 'dining-miniapp'
+        run: npm run build:mp-weixin
+        env:
+          VITE_USE_MOCK: 'true'

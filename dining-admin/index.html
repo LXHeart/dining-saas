@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <!-- 普通浏览器访问：地址栏染品牌橙（04 §E.3：装上 PWA 后由 manifest 的 #FFFFFF 覆盖，两者不冲突，保留不动） -->
+    <meta name="theme-color" content="#FF6B35" />
+    <meta name="description" content="餐饮点餐 SaaS · 商户管理后台" />
+
+    <!-- ===== PWA 外壳（04 §B.3 / §B.5） ===== -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <!-- iOS：主屏图标必须是 PNG（不支持 SVG）；用 any 版（圆角由系统加），不要用 maskable 版 -->
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- ★ default，不是 black-translucent：TopBar 是白底，black-translucent 会让 iOS 强制白色状态栏文字压在白顶栏上 = 完全不可见 -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="店小管" />
+
+    <title>店小管 · 商户后台</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

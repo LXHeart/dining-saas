@@ -1,0 +1,46 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DINING_TEST_DB_URL}
+    # 数据源身份必须由 verify-backend.py 核对独立实例后显式注入，不能落到历史端口。
+    # 凭据经环境变量注入（closing-b B1 L5 口令卫生）；env 未设时仅用 test-only 占位，不回退明文真值
+    username: ${DINING_TEST_DB_USERNAME:closing-b-test-only-placeholder}
+    password: ${DINING_TEST_DB_PASSWORD:closing-b-test-only-placeholder}
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+
+dining:
+  mini:
+    # 测试显式选择离线登录网关；不依赖缺配置默认值，也不触发真实微信请求。
+    gateway: stub
+  # 测试里关掉定时调度，改由测试直接调用任务方法 —— 否则任务可能在用例之间被触发
+  job:
+    enabled: false
+  pay:
+    # 商户支付密钥的落库主密钥（Base64，32 字节）。生产用环境变量 DINING_MASTER_KEY；
+    # 测试值同样经环境变量注入（closing-b B1），缺省为确定性 test-only 占位（非真实密钥）
+    master-key: ${DINING_TEST_PAY_MASTER_KEY:6MKTROqtG7KmyiJoQ722z8M23VbIhbgfyjK9UJxbW5A=}
+    # stub = 用假网关（不发真实请求）；生产不要配，走真实 HTTP 网关
+    gateway: stub
+    # 回调地址前缀，用于生成 notify_url 给商户填到微信商户平台
+    public-base-url: https://api.example.com
+  jwt:
+    # 测试签名密钥经环境变量注入（closing-b B1）；缺省为固定 test-only 占位（长度满足 HS256）
+    secret: ${DINING_JWT_SECRET:closing-b-test-only-jwt-secret-placeholder-0001}
+    expire-minutes: 60
+  snowflake:
+    worker-id: 0
+    datacenter-id: 0
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    local-cache-scope: STATEMENT
+  global-config:
+    banner: false
+
+logging:
+  level:
+    com.dining.saas: info

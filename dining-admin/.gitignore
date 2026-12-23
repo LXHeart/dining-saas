@@ -1,0 +1,10 @@
+node_modules/
+# 所有构建产物目录统一忽略（历史上有 dist-check*/dist-final*/dist-verify/
+# dist-r2b 等 10+ 个并行目录并存，导致 QA 脚本读到陈旧产物得出假结论。
+# 见 docs/03-component-states.md「判据自身失效」事故清单第 4 条）
+dist*/
+.DS_Store
+*.local
+.env.local
+.env.*.local
+.vite/

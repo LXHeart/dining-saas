@@ -1,0 +1,311 @@
+/* ============================================================================
+ * 打印（04 §C）—— 全局样式，由 tokens.css 顶部 @import 引入
+ *
+ * 三条硬结论（04 §C.2，全部实测）：
+ *  1. 所有橙色在黑白打印上落在 #77–#B0（中灰到浅灰）→ 打印态不存在橙色，全部转黑
+ *  2. #E3DCD5 边框（灰度 #DD）在热敏上基本不可见 → 打印边框必须提到 #000 / #666
+ *  3. 所有底色灰度都 ≥ #EB → 打印态一律转 #FFF，靠字重与线表达层级，不靠底色
+ *
+ * 结构（04 §C.3）：不靠「隐藏一堆元素」，用独立打印文档根 .print-root（与 #app 平级，
+ * 由 PrintSheet.vue 通过 Teleport 挂到 body），打印时只渲染它。
+ *
+ * @page 由 usePrint.js 按介质注入（同一文档只能有一个生效的 size），本文件不写 @page。
+ * ==========================================================================*/
+
+/* ---------- 屏幕态：打印文档根不可见 ---------- */
+.print-root {
+  display: none;
+}
+/* 任何漏挂到打印文档里的交互控件兜底开关 */
+.u-no-print {
+  /* 屏幕态无效果；打印态隐藏 */
+}
+
+@media print {
+  /* ================= 1. 只留打印文档 ================= */
+  #app {
+    display: none !important;
+  }
+  .print-root {
+    display: block !important;
+  }
+
+  button,
+  select,
+  input,
+  textarea,
+  .sidenav,
+  .tabbar,
+  .topbar,
+  .actionbar,
+  .ui-drawer,
+  .ui-drawer-root,
+  .ui-modal,
+  .ui-modal-root,
+  .ui-sheet-root,
+  .ps-root,
+  .ui-toast-host,
+  .ui-offline,
+  .ui-shimmer,
+  .brand-line,
+  .ui-empty__action,
+  .u-no-print {
+    display: none !important;
+  }
+  a[href]::after {
+    content: none !important; /* 禁止 Chrome 自动追加 URL */
+  }
+
+  /* ================= 2. 打印 token（04 §C.2） ================= */
+  :root {
+    /* 墨色三档：全部按普通正文 ≥4.5 判定（纸白 #FFF） */
+    --print-ink: #000000; /* on #FFF = 21.00 ✅ 正文/金额/标题 */
+    --print-ink-2: #333333; /* on #FFF = 12.63 ✅ 次要说明/标签 */
+    --print-line: #000000; /* 主分隔线 1px 实线 */
+    --print-line-2: #666666; /* on #FFF = 5.74 ✅ 次分隔线 1px 虚线 */
+    --print-rule: 2px solid #000; /* 合计行上框（双线强调） */
+    --print-bg: #ffffff;
+    /* 语义色在打印态失去色彩，改由「线型 + 字重 + 【】符号」编码 */
+    --print-danger-mark: #000000;
+  }
+
+  /* ================= 3. 全局降级：去色 / 去阴影 / 去圆角 ================= */
+  .print-root,
+  .print-root * {
+    background: #fff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-radius: 0 !important;
+    color: var(--print-ink) !important;
+    /* 配合 background:#fff 使用：先把背景强制成白，再用 exact 保证「白」真的被输出。
+       ⚠ 绝对禁止在任何非白底色元素上写 exact —— 热敏会打出一整条黑带 */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-root {
+    font-variant-numeric: tabular-nums;
+  }
+  /* 次要说明 / 标签（9pt 级） */
+  .print-root .p-ink2,
+  .print-root .p-ink2 * {
+    color: var(--print-ink-2) !important;
+  }
+  /* 金额列：右对齐 + 等宽数字（01 §3.1，打印态同样必须） */
+  .print-root .p-amount {
+    text-align: right;
+    font-weight: 700;
+  }
+  .print-root .num,
+  .print-root .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  /* 单行截断（菜名单行模式用） */
+  .p-clip {
+    max-width: 74mm;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* 分隔线：热敏只有黑白两色，分隔只能用线 */
+  .p-dashed {
+    border-top: 1px dashed var(--print-line-2);
+  }
+  .p-solid {
+    border-top: 1px solid var(--print-line);
+  }
+  /* 语义状态在黑白下的重新编码（04 §C.2）：屏幕色 Tag → 【】/（）+ 线型 */
+  .p-mark-refund {
+    font-weight: 700;
+    border-top: 1px solid var(--print-line);
+    border-bottom: 1px solid var(--print-line);
+  }
+  .p-mark-warn {
+    border-left: 2px solid var(--print-line);
+    padding-left: 2mm;
+  }
+  .p-mark-strong {
+    font-weight: 800;
+  }
+
+  /* ================= 4. 表格：跨页重复表头（浏览器真正支持的） ================= */
+  .print-root table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .print-root thead {
+    display: table-header-group;
+  } /* ✅ Chrome/Safari 每页重复表头 */
+  .print-root tfoot {
+    display: table-footer-group;
+  }
+  .print-root tr {
+    break-inside: avoid;
+  } /* 行不被切断 */
+  .print-root th {
+    font-weight: 700;
+    border-bottom: 1px solid var(--print-line);
+  }
+  .print-root td {
+    border-bottom: 1px solid var(--print-line-2);
+  }
+  /* 04 §C.6：表头禁用灰底（#EFEAE5 黑白打印 = 白，等于没有）→ 字重 + 下边框 */
+
+  /* ================= 5. 分页控制（仅 A4；热敏见下，明确重置） ================= */
+  .p-block {
+    break-inside: avoid;
+  } /* 一张单据不跨页 */
+  .p-total {
+    break-before: avoid;
+    break-after: avoid;
+  } /* 合计绝不单独掉到下一页顶 */
+  .p-keep {
+    break-after: avoid;
+  } /* 标题不留孤行 */
+  .print-root p {
+    orphans: 2;
+    widows: 2;
+  }
+
+  /* ================= 6. 页眉 / 页脚（DOM，不是 @page 边距盒） ================= */
+  .print-head {
+    text-align: center;
+    margin-bottom: 3mm;
+  }
+  .print-foot {
+    margin-top: 4mm;
+    padding-top: 2mm;
+    border-top: 1px solid var(--print-line-2);
+    font-size: 9pt;
+    color: var(--print-ink-2);
+    text-align: center;
+  }
+  /* 重打标注（04 §C.4.2）：页脚追加「第 N 次打印」 */
+  .p-seq {
+    font-size: 9pt;
+    color: var(--print-ink-2);
+  }
+
+  /* ================= 7. 介质 A：80mm 热敏小票 ================= */
+  .print-root[data-medium='thermal80'] {
+    width: 74mm; /* 80mm − 3mm×2 页边距 */
+    font-size: 12pt;
+    line-height: 1.35; /* 热敏省纸；屏幕的 1.6 会浪费 20% 纸长 */
+  }
+  .print-root[data-medium='thermal80'] .p-shop {
+    font-size: 16pt;
+    font-weight: 700;
+    text-align: center;
+  }
+  .print-root[data-medium='thermal80'] .p-meta {
+    font-size: 9pt;
+    text-align: center;
+    color: var(--print-ink-2);
+  }
+  .print-root[data-medium='thermal80'] .p-item {
+    font-size: 12pt;
+  } /* 明细菜名：74mm 一行可容 17 汉字 */
+  .print-root[data-medium='thermal80'] .p-sub {
+    font-size: 9pt;
+    color: var(--print-ink-2);
+  }
+  .print-root[data-medium='thermal80'] .p-amount {
+    font-size: 12pt;
+    font-weight: 700;
+    text-align: right;
+  }
+  .print-root[data-medium='thermal80'] .p-total-row {
+    font-size: 14pt;
+    font-weight: 700;
+    border-top: var(--print-rule);
+    padding-top: 2mm;
+  }
+  .print-root[data-medium='thermal80'] .p-qr {
+    width: 32mm;
+    height: 32mm;
+    display: block;
+    margin: 2mm auto;
+    padding: 2mm; /* 静区 ≥2mm，勿删 —— 热敏纸边缘被裁会导致扫不出 */
+  }
+  .print-root[data-medium='thermal80'] .p-qr-note {
+    font-size: 9pt;
+    text-align: center;
+  }
+  /* 热敏不分页：连续纸没有「页」的概念，break-inside:avoid 会造成大量空白走纸 */
+  .print-root[data-medium='thermal80'] .p-block,
+  .print-root[data-medium='thermal80'] .p-total {
+    break-inside: auto;
+  }
+  .print-root[data-medium='thermal80'] .p-total {
+    break-before: auto;
+    break-after: auto;
+  }
+
+  /* ================= 8. 介质 B：A4 日结单 ================= */
+  .print-root[data-medium='a4'] {
+    width: 186mm; /* 210mm − 12mm×2 */
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  .print-root[data-medium='a4'] .p-shop {
+    font-size: 16pt;
+    font-weight: 700;
+    text-align: center;
+  }
+  .print-root[data-medium='a4'] .p-meta {
+    font-size: 9pt;
+    text-align: center;
+    color: var(--print-ink-2);
+  }
+  .print-root[data-medium='a4'] .p-sec {
+    font-size: 12pt;
+    font-weight: 600;
+    border-top: 1px solid var(--print-line);
+    padding-top: 2mm;
+    margin-top: 4mm;
+  }
+  .print-root[data-medium='a4'] td,
+  .print-root[data-medium='a4'] th {
+    font-size: 9.5pt;
+    padding: 1.5mm 2mm;
+  }
+  .print-root[data-medium='a4'] .p-total-row {
+    font-size: 10.5pt;
+    font-weight: 700;
+    border-top: var(--print-rule);
+    padding-top: 2mm;
+  }
+  /* 签名区：3 行 × 10mm，虚线便于手写 */
+  .print-root[data-medium='a4'] .p-sign {
+    display: flex;
+    gap: 8mm;
+    margin-top: 6mm;
+  }
+  .print-root[data-medium='a4'] .p-sign > span {
+    flex: 1;
+    min-height: 10mm;
+    border-bottom: 1px dashed var(--print-line-2);
+    font-size: 10.5pt;
+  }
+  .print-root[data-medium='a4'] .p-qr {
+    width: 28mm;
+    height: 28mm;
+    margin: 4mm 0 2mm auto; /* A4 右下角，不居中（居中会破坏单据阅读流） */
+    padding: 2mm;
+  }
+  .print-root[data-medium='a4'] .p-qr-note {
+    font-size: 9pt;
+    text-align: right;
+  }
+
+  /* ================= 9. 打印态的图表降级（04 §A.1 / §C.6 / 05 §A.5） ================= */
+  /* 屏幕上的可见数据表（fe-charts 产出）与打印共用同一份 DOM；
+     打印时图表隐藏、数据表以 table 形态显示 */
+  .print-root .p-chart {
+    display: none !important;
+  }
+  .print-root .p-chart-table,
+  .print-root [data-print='chart-table'] {
+    display: table !important;
+  }
+}

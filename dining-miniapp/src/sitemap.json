@@ -1,0 +1,53 @@
+{
+  "desc": "关于本文件的更多信息，请参考文档 https://developers.weixin.qq.com/miniprogram/dev/framework/sitemap.html",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "pages/home/index"
+    },
+    {
+      "action": "allow",
+      "page": "pages/menu/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/cart/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/confirm/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/payok/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/order/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/order/list"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/member/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/growth/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/point/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/stored/index"
+    },
+    {
+      "action": "disallow",
+      "page": "pages/coupon/index"
+    }
+  ]
+}

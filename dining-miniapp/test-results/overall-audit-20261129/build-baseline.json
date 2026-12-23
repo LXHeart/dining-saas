@@ -1,0 +1,570 @@
+{
+  "files": [
+    {
+      "path": "dist/build/mp-weixin/api/config.js",
+      "sha256": "2de2d0ce57738bf2e461f6b3f00d3917c9bf49d69ebf45c4a7d31162b44fa018",
+      "bytes": 622
+    },
+    {
+      "path": "dist/build/mp-weixin/api/http.js",
+      "sha256": "4bfdda909b8dfae32fe87351b978538c36ea751e46e8c6c2cdda6c7cd9b6f6eb",
+      "bytes": 3369
+    },
+    {
+      "path": "dist/build/mp-weixin/api/mini.js",
+      "sha256": "6b082808ea1330befe1017612990aa43d72cbd21c9bc05b4a4e935491f5463e1",
+      "bytes": 11962
+    },
+    {
+      "path": "dist/build/mp-weixin/api/mock/data.js",
+      "sha256": "2688de3d8b1fda1e72d6694bfdf1d0b4d50d4186a470cda56d5ca716bdfa43bc",
+      "bytes": 11402
+    },
+    {
+      "path": "dist/build/mp-weixin/api/mock/index.js",
+      "sha256": "3d0eb504f4056e1408ed66f6acce805acf799d12a0053632c33cb4ec5722fb9b",
+      "bytes": 9705
+    },
+    {
+      "path": "dist/build/mp-weixin/app.js",
+      "sha256": "b18b21d5aeae467792a70d977aeb3f73d0c4520a3459b899852af7816f87651f",
+      "bytes": 369
+    },
+    {
+      "path": "dist/build/mp-weixin/app.json",
+      "sha256": "3b62d0e31384aa1fe470edf688e67822c43a64cf58e1df6a2d69d773d83faff3",
+      "bytes": 1515
+    },
+    {
+      "path": "dist/build/mp-weixin/app.wxss",
+      "sha256": "1243d3505875ffbbcc5f9ab02347958158d0c7988da16885fb0002da3d9fb3a2",
+      "bytes": 1436
+    },
+    {
+      "path": "dist/build/mp-weixin/common/addto.js",
+      "sha256": "cdb38e462bcc84355c267a56436407c489322b0de306f551296d7b8bf9d21ac4",
+      "bytes": 309
+    },
+    {
+      "path": "dist/build/mp-weixin/common/allocator.js",
+      "sha256": "073c988f9c13e75155e38c4b7c80dc1dd532f2bec379bd3cb9d718bf76e11e2f",
+      "bytes": 1033
+    },
+    {
+      "path": "dist/build/mp-weixin/common/coupon.js",
+      "sha256": "88f11854c5ee8bfcc68e0c6c64a408f0d540f3b6f75a49254a63a34258c66a91",
+      "bytes": 803
+    },
+    {
+      "path": "dist/build/mp-weixin/common/money.js",
+      "sha256": "65dc1665633fb177d86bf0fa36a39cb8291437ab538e672c0a6474ec2a3c4e6c",
+      "bytes": 156
+    },
+    {
+      "path": "dist/build/mp-weixin/common/order-checkout-recovery.js",
+      "sha256": "66aeb0f87ad14d16ae2a63d97d817cb9700230319a151e0da99fafc968c9e545",
+      "bytes": 3622
+    },
+    {
+      "path": "dist/build/mp-weixin/common/order-payment-display.js",
+      "sha256": "2a5598c83fad657acc8a4e442b1b0d3586b19535b2b5e070e2452df142b5692d",
+      "bytes": 1416
+    },
+    {
+      "path": "dist/build/mp-weixin/common/order-quote.js",
+      "sha256": "88a9eb20a0377a4077200e9a714a146606190866049a241ebb8431582a977204",
+      "bytes": 4119
+    },
+    {
+      "path": "dist/build/mp-weixin/common/pagination.js",
+      "sha256": "1ae9fc0cedbd58591892eaaf7d3c02da8c1ef684f27c157296343d225c2d2853",
+      "bytes": 1816
+    },
+    {
+      "path": "dist/build/mp-weixin/common/payment.js",
+      "sha256": "ecaed839b54de27a8b47aaadbd320f72020ee625ddb2d1ee0beb0b45cba6f234",
+      "bytes": 2373
+    },
+    {
+      "path": "dist/build/mp-weixin/common/privacy.js",
+      "sha256": "88c0a8fc41890c594cf5d0fc0b225eb451d413e433c27f59572461529e641716",
+      "bytes": 290
+    },
+    {
+      "path": "dist/build/mp-weixin/common/recharge-recovery.js",
+      "sha256": "37edeefcf1dbac8d3696332e3e71b28c78443649bffd9a00703d7c3f6f1a4d22",
+      "bytes": 3163
+    },
+    {
+      "path": "dist/build/mp-weixin/common/service-status-page.js",
+      "sha256": "2b5f4725cca2c0537a3b3c4a4f917ec28ac88c0e8de60e3b6055772a57374597",
+      "bytes": 6646
+    },
+    {
+      "path": "dist/build/mp-weixin/common/settlement.js",
+      "sha256": "c6486bff02ff39338742d31c98c4e353c95e08f0ac5d28a17e5cdd4f76f09ede",
+      "bytes": 1665
+    },
+    {
+      "path": "dist/build/mp-weixin/common/shop-sales.js",
+      "sha256": "11092fc0698e4d78908a160efd1c1d80958e575a856add5659ae9020dbbb2004",
+      "bytes": 3613
+    },
+    {
+      "path": "dist/build/mp-weixin/common/vendor.js",
+      "sha256": "96be93082af52a90db99e2f6314374f1431056cc25f738b872f5d729a3f0d984",
+      "bytes": 73605
+    },
+    {
+      "path": "dist/build/mp-weixin/components/cart-bar.js",
+      "sha256": "7ec347381da5b3104a14e3dd7d641585b89c917129decc1d59103685876e0acd",
+      "bytes": 1076
+    },
+    {
+      "path": "dist/build/mp-weixin/components/cart-bar.json",
+      "sha256": "6e72dadc3680e796aee6cd518838aed27738a42c14bf6b1e9a9067044115c815",
+      "bytes": 48
+    },
+    {
+      "path": "dist/build/mp-weixin/components/cart-bar.wxml",
+      "sha256": "c1bdc770ffe2641720191a4bfc9ccaa6e5cecc6df6c5f1f6c362ec24b6dac0e6",
+      "bytes": 531
+    },
+    {
+      "path": "dist/build/mp-weixin/components/cart-bar.wxss",
+      "sha256": "09b24a9c94bbc27716184ac289008fe974cea5193efe691b0db00c9e62fa4d97",
+      "bytes": 976
+    },
+    {
+      "path": "dist/build/mp-weixin/components/dish-thumb.js",
+      "sha256": "9146922018c8fbae9f923785d252256e1e02888db2860d0d366ea93f4ee6149e",
+      "bytes": 623
+    },
+    {
+      "path": "dist/build/mp-weixin/components/dish-thumb.json",
+      "sha256": "6e72dadc3680e796aee6cd518838aed27738a42c14bf6b1e9a9067044115c815",
+      "bytes": 48
+    },
+    {
+      "path": "dist/build/mp-weixin/components/dish-thumb.wxml",
+      "sha256": "8d4070da13bee06e10654e6be08b8f81adb668e3050db86df6d9cd75df13da37",
+      "bytes": 217
+    },
+    {
+      "path": "dist/build/mp-weixin/components/dish-thumb.wxss",
+      "sha256": "6756be5086a95f544089398ca5cf100d60c4a71e817bc8f7b4b8c7b36cf1e7b4",
+      "bytes": 391
+    },
+    {
+      "path": "dist/build/mp-weixin/components/qty-stepper.js",
+      "sha256": "1efa1846bdd58b5af25367fa0119885ffdd6875bc04c714d1710469e7e34d04d",
+      "bytes": 521
+    },
+    {
+      "path": "dist/build/mp-weixin/components/qty-stepper.json",
+      "sha256": "6e72dadc3680e796aee6cd518838aed27738a42c14bf6b1e9a9067044115c815",
+      "bytes": 48
+    },
+    {
+      "path": "dist/build/mp-weixin/components/qty-stepper.wxml",
+      "sha256": "26f4d55eebdc0c60d4de84071214c4d889f37fce042f2dc6b81bbf97aa2a39cb",
+      "bytes": 280
+    },
+    {
+      "path": "dist/build/mp-weixin/components/qty-stepper.wxss",
+      "sha256": "defee2473b1ee6b087f52375575174b7143a432ea372fe2e6cf5601a2a765797",
+      "bytes": 467
+    },
+    {
+      "path": "dist/build/mp-weixin/components/service-notice.js",
+      "sha256": "8717b879bc80606cdf60fba99b220eeccf8c395d2b015e4355f3e310525bada7",
+      "bytes": 599
+    },
+    {
+      "path": "dist/build/mp-weixin/components/service-notice.json",
+      "sha256": "6e72dadc3680e796aee6cd518838aed27738a42c14bf6b1e9a9067044115c815",
+      "bytes": 48
+    },
+    {
+      "path": "dist/build/mp-weixin/components/service-notice.wxml",
+      "sha256": "93611cc151c38a124f8e05c562790c6eb07a0f1a67892254f1cc16a72e91c434",
+      "bytes": 450
+    },
+    {
+      "path": "dist/build/mp-weixin/components/service-notice.wxss",
+      "sha256": "9e1b803d8042985baa734f0179cd22065dc62f222a691958062165e107165c8f",
+      "bytes": 575
+    },
+    {
+      "path": "dist/build/mp-weixin/config/features.js",
+      "sha256": "a1fd5146109764becd3e1a3912067261998c2440451eed15a4bfa4badbb25baf",
+      "bytes": 392
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/agreement/index.js",
+      "sha256": "1f025960381755c4791b6226922dbddffe12b164f32c9a806665fa26e5e2093e",
+      "bytes": 3534
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/agreement/index.json",
+      "sha256": "54f394c080b8293e153e85d288435051a91a69a28f036b106c91abae83f4ad3a",
+      "bytes": 153
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/agreement/index.wxml",
+      "sha256": "738745942223994f77536f6a35e087f5df247975743925478c3b3cff3ef23a6e",
+      "bytes": 527
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/agreement/index.wxss",
+      "sha256": "262cb4ffcca035cb773d625d264f7d104b024bfa3d20284be0661d69bcd8c57a",
+      "bytes": 622
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/blocked/index.js",
+      "sha256": "04a035072f4ad0eddeb6df5afe4ac48fbbb1dc8cbcfc370443cfa3d16ff43e67",
+      "bytes": 730
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/blocked/index.json",
+      "sha256": "c15183fb9eb6ca788deaf71a8189c59c5e1e658218877b51ee38ca46616f5521",
+      "bytes": 153
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/blocked/index.wxml",
+      "sha256": "2992e50d6d8228fb2d2ec2f6344e4b06bbed047241e5ebf43443d7fc0f8dc00d",
+      "bytes": 508
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/blocked/index.wxss",
+      "sha256": "f0a7d1caa0699078186d5621dded6cdbe5cd44ffcee1526ab74436104d4b0814",
+      "bytes": 874
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/cart/index.js",
+      "sha256": "349aab0c7347d5a9d0a437587df318cb02c859c394bc191f4c644e2ed5c9586d",
+      "bytes": 7601
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/cart/index.json",
+      "sha256": "06dd3e6a61918aeda6c3c27ed40f4223489afd94a1723aff2abfab05be82d704",
+      "bytes": 309
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/cart/index.wxml",
+      "sha256": "82de80aa751b7bbd18d05a36edc4497827db38ecc67e5750ad6bbab8dcbe4d90",
+      "bytes": 5670
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/cart/index.wxss",
+      "sha256": "76757a5d4838c930366476a7054fa4823c3dc79e246a5b0626c8bf62a796c11e",
+      "bytes": 2739
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/confirm/index.js",
+      "sha256": "d9e4a47d313cc7b8c26d32223c92e36be75be57c7b4d18504b01c7cb630370de",
+      "bytes": 20676
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/confirm/index.json",
+      "sha256": "b5e2c3591056534bdba4d83ed5456e5127a2358e1c01b7233d507ed96b19899a",
+      "bytes": 261
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/confirm/index.wxml",
+      "sha256": "6fc94a84b73687c92e42e22b3ee802bd6abc8f1f255081fa2cb523c2d5f8db08",
+      "bytes": 5140
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/confirm/index.wxss",
+      "sha256": "c7e34aa0e446fa6b34708c5a0995c6b1123b81dc3043ebd2a8847191e9ba9d5d",
+      "bytes": 1923
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/coupon/index.js",
+      "sha256": "d2e609b9b362e721b724d7fb7b97bb4b3f5777856958a03d7705313bc5a14290",
+      "bytes": 2729
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/coupon/index.json",
+      "sha256": "a18a5f9c7b88a42fa77b385588e4b6a653a609a6f942fe8a429be04876dbe47b",
+      "bytes": 153
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/coupon/index.wxml",
+      "sha256": "6284fc3f2405af0867dd955387bba98dde082c84002a2066054b2ec47629380b",
+      "bytes": 1530
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/coupon/index.wxss",
+      "sha256": "7594ce36e68eb0f3aed642ee6aadaa3c7e65ad8dff1a3b206e44145d54345b33",
+      "bytes": 1383
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/growth/index.js",
+      "sha256": "7e7a9c323ff21aabf1306e786fd7b38d983263fec4e367f4c9d211407ea42243",
+      "bytes": 1365
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/growth/index.json",
+      "sha256": "12f70ecbdcef7c919f710feb3dbb60d980607cfb0583620aee8d8625b01c6755",
+      "bytes": 156
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/growth/index.wxml",
+      "sha256": "1248424fadea423a0dd37d9ff31fc96a9ab3365fdab4a6bd45f2bf7102c49317",
+      "bytes": 1765
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/growth/index.wxss",
+      "sha256": "d05d32b6b6eb4b660bfbff9a6e9419e8afb95e1942a4fc8bb8d354207cb195c6",
+      "bytes": 1587
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/home/index.js",
+      "sha256": "81fd1bf257b4621c71e12df8562a99395764c0b31d0efcce4e740b07809cb1c8",
+      "bytes": 8530
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/home/index.json",
+      "sha256": "d37c73811126c1d4c313dd551d2aa066378a7d445e98fafcd81f60b16587424b",
+      "bytes": 333
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/home/index.wxml",
+      "sha256": "bfbf20cdc0863ec84e3b09a7c1d5600876abb1674cf54155d0f38294adb92225",
+      "bytes": 4949
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/home/index.wxss",
+      "sha256": "f5b3d6ec7b92127e7cbc585e6df0e31b1818c332ef819e8bdcf517e0687dbcab",
+      "bytes": 6162
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/member/index.js",
+      "sha256": "10950795c0ce9d916e783ee9de36b0528af45498c8273115505dcb24c6aac495",
+      "bytes": 6928
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/member/index.json",
+      "sha256": "a83a44c0ceefc1749b36393652019e2873437431c3eae879fe14dcdbd742c945",
+      "bytes": 147
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/member/index.wxml",
+      "sha256": "40b4ce45b7a1f434faeb21ecf87173014817ec5511093a99b642c2c038f89bb6",
+      "bytes": 4474
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/member/index.wxss",
+      "sha256": "10e909242f9ba4f818d075f2aa047c2f505017ea079b6c3ed6890ad3d9b8c37c",
+      "bytes": 2432
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/menu/index.js",
+      "sha256": "d6737480c3667cb2bef6784fd9018932ad6971f4e061a2ae7d45e51aceb4d9e5",
+      "bytes": 10614
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/menu/index.json",
+      "sha256": "0731a6a7cf245459aba5f04d4e44b7a8c2352efab58bba2cbb4f58b6d9a244ed",
+      "bytes": 351
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/menu/index.wxml",
+      "sha256": "9b819830247bbb957a325b9b9a8050327cb07fcb3ff3a6f2d6bcd5593f69f622",
+      "bytes": 5731
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/menu/index.wxss",
+      "sha256": "19ad92b2bc5b458a10455b0f9ece43e75ee7cbd6d57aabded7e1ef5c7639e5e5",
+      "bytes": 4649
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/order/index.js",
+      "sha256": "08443f2cacb86f513720a3fd35e4a2e3363a0e7703551dfce0418115fd8da8ba",
+      "bytes": 5342
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/order/index.json",
+      "sha256": "450831bb9753765529f21907220a9e4bfa1bbd1f9c6328aecd196e94b4e5b318",
+      "bytes": 261
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/order/index.wxml",
+      "sha256": "21078a335259e506db1c2dae0b82354737405656ec968d031eae32da2b68f0e6",
+      "bytes": 2866
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/order/index.wxss",
+      "sha256": "4fd98316c500546cf9480bd87aec53bbbed11843f04dcb5349b4ecda20552499",
+      "bytes": 2116
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/order/list.js",
+      "sha256": "ad625d09741f54563f40aaaf44f04078851f08f3067c748633aff375f38f481f",
+      "bytes": 4815
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/order/list.json",
+      "sha256": "0a66d9baac3a45f0451b5bd5df9bb21bf09a480afe4414be3e5b975eb0529344",
+      "bytes": 276
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/order/list.wxml",
+      "sha256": "6b248f6f88c96f9b2d3ecdadd92b321af3da29151489c00b0402ce2ba81ea04e",
+      "bytes": 2967
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/order/list.wxss",
+      "sha256": "7a8bdfba61cce5f7d1a60547a90bba3f699ad52aabe4017765af483b4008a9ca",
+      "bytes": 2531
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/payok/index.js",
+      "sha256": "523e4db1f7a51c9b43f7ff9d823a748b70c9f1f16a2543d9f11487eb6996c85d",
+      "bytes": 3358
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/payok/index.json",
+      "sha256": "75937bf6e9d45820ecfe85e8b3577d450170af114857ce77f754af073ce279f6",
+      "bytes": 153
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/payok/index.wxml",
+      "sha256": "f1aaa8c1012a7910e3b4ae5cc83fd580f0aab6688ee890628d5664fe1b5da871",
+      "bytes": 1492
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/payok/index.wxss",
+      "sha256": "8a825ec22bbafdf508017e375bd637982b99d67242bf2a2891d2ae2aaa4eaa60",
+      "bytes": 863
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/people/index.js",
+      "sha256": "50c29819a2be214df5761896d4a8623786047537e7b27082a4f49e46c86ac083",
+      "bytes": 3119
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/people/index.json",
+      "sha256": "c7c2ddcd01018f357eeb4324693f19c6bb3c7c7a726acc44a4d86e303727939a",
+      "bytes": 215
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/people/index.wxml",
+      "sha256": "09760d98a759676529c44a1ace0dee40b8588d6806700fe1ed762913b57ef2bd",
+      "bytes": 1642
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/people/index.wxss",
+      "sha256": "11f8313f7c24db16aea5cb8ad70edbdb77bccb1f826bb414d3c34b7b38c5c3ce",
+      "bytes": 1899
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/point/index.js",
+      "sha256": "4aa0c945f3df376ca33c14a6ccc2360dd59d18c71cace46e91b827fc68eb3d4d",
+      "bytes": 1227
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/point/index.json",
+      "sha256": "02e1ff71f5fe812ae86187bbd17f312d84b7322ca275e105bb64a2ffd7671250",
+      "bytes": 153
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/point/index.wxml",
+      "sha256": "68b3817390d22407b11bf0f74e1e9118f72cac881569cc62f23bb2fcfe5d2231",
+      "bytes": 1606
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/point/index.wxss",
+      "sha256": "bf772be98a4eea2105c5361dd20f4fb5f3971b0c995bc40b6ba0e95d61f1381e",
+      "bytes": 1396
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/stored/index.js",
+      "sha256": "5c5185be92f0f45e23907d5d85873a45adeaf3884089688cfbf74c88b6d1079e",
+      "bytes": 9178
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/stored/index.json",
+      "sha256": "41a6ce486db3a4607196e77307c3a798fc240c9107c11eeb2ddbd9ab44c97cdb",
+      "bytes": 153
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/stored/index.wxml",
+      "sha256": "16b5b101de0f8ae408e653e267e7f8d6150b14e4548d9fb26dbc234ebd1e4946",
+      "bytes": 4190
+    },
+    {
+      "path": "dist/build/mp-weixin/pages/stored/index.wxss",
+      "sha256": "d76e37b70e5db06c956f4ff501a1722131ff7fccb274e31be068106f9e4039f5",
+      "bytes": 2322
+    },
+    {
+      "path": "dist/build/mp-weixin/project.config.json",
+      "sha256": "c3e9850415e9260484207e592444faa5adf7a09e27253fab9193868cb28ee86f",
+      "bytes": 786
+    },
+    {
+      "path": "dist/build/mp-weixin/project.private.config.json",
+      "sha256": "6ca2c469656ca19b47df01137a6030243116709bcfc673157a8e64a4321d8cf1",
+      "bytes": 601
+    },
+    {
+      "path": "dist/build/mp-weixin/sitemap.json",
+      "sha256": "bdc6717afff7aac0dfebae818a6d026ae01147cecf5bb3f644f3871e14825d69",
+      "bytes": 1050
+    },
+    {
+      "path": "dist/build/mp-weixin/static/logo.png",
+      "sha256": "46719607502ebe256abff3ee000121c761708258187fb2bd6dac8443845ef32e",
+      "bytes": 4023
+    },
+    {
+      "path": "dist/build/mp-weixin/static/tabbar/home-on.png",
+      "sha256": "a23355ddbe2838ec17bcf30a30f9736ce96616ea3cc0c731f76389ea9a8bede9",
+      "bytes": 252
+    },
+    {
+      "path": "dist/build/mp-weixin/static/tabbar/home.png",
+      "sha256": "8db5adb357c95cada25bfd9e23318a2cf37a7c7c457abd1f239d2abefadf6709",
+      "bytes": 252
+    },
+    {
+      "path": "dist/build/mp-weixin/static/tabbar/menu-on.png",
+      "sha256": "c2eb159a2e816f1f1665f0c7c4d4d669800c83339ba594b8c565e1221b19a494",
+      "bytes": 196
+    },
+    {
+      "path": "dist/build/mp-weixin/static/tabbar/menu.png",
+      "sha256": "2a1dd89086cd43f5d527a78ce01d7e98f79fb7440cf019e81b3811885bd56908",
+      "bytes": 194
+    },
+    {
+      "path": "dist/build/mp-weixin/static/tabbar/user-on.png",
+      "sha256": "2e43625430f72de29f82e647f8ad71564c74b9ad9acfa8bce9f861deb63c516f",
+      "bytes": 318
+    },
+    {
+      "path": "dist/build/mp-weixin/static/tabbar/user.png",
+      "sha256": "7cc7fbf8c557fdc80a2fb7abb8177335ddd34f1d0c50e7f7c1bfcc4926fafb33",
+      "bytes": 321
+    },
+    {
+      "path": "dist/build/mp-weixin/store/cart.js",
+      "sha256": "d4ec7f34f822ff37866c6d39153655b22cc2f0142a7fac09c18330e1421cfcdb",
+      "bytes": 11102
+    },
+    {
+      "path": "dist/build/mp-weixin/store/member.js",
+      "sha256": "9ae1b2dca3b23f2e17a488931172c04c2804221a142e984097c1fdc612f48dea",
+      "bytes": 4745
+    },
+    {
+      "path": "dist/build/mp-weixin/store/shop.js",
+      "sha256": "87481ce0d8bd8c1df736221231a62e3e3292621856e25853b2c7930b20ba7048",
+      "bytes": 8364
+    }
+  ],
+  "totalBytes": 356031
+}

@@ -1,0 +1,43 @@
+package com.dining.saas;
+import com.dining.saas.module.merchant.service.OpeningProductionTestSupport;
+import com.dining.saas.security.*;
+import com.dining.saas.tenant.TenantContext;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext;
+import org.springframework.core.env.MapPropertySource;
+import java.security.*;
+import java.util.*;
+import java.util.concurrent.*;
+import static org.junit.jupiter.api.Assertions.*;
+import static com.dining.saas.AuditIntegrationFinanceTest.*;
+import static com.dining.saas.AuditIntegrationR2Support.*;
+class AuditIntegrationRefreshR2Test {
+ static void rejected(String path,String token,String no,String order,String label)throws Exception{var old=funds(no,order);int q=QUERY.get(),a=APPLY.get();var response=http("POST",path,token,null);ev("R2_REFRESH_REJECTION",Map.of("case",label,"response",response,"before",old,"after",funds(no,order),"queryDelta",QUERY.get()-q,"applyDelta",APPLY.get()-a));assertNotEquals(0,response.path("code").asInt());assertEquals(old,funds(no,order));assertEquals(q,QUERY.get());assertEquals(a,APPLY.get());}
+ @Test void realAllSetAuthorizationNetworkFenceAndTwoTransactionClosure()throws Exception{
+  var gen=KeyPairGenerator.getInstance("RSA");gen.initialize(2048);pair=gen.generateKeyPair();var gateway=server();var p=AuditIntegrationAccessTest.config(true);p.put("dining.pay.wxpay-host","http://127.0.0.1:"+gateway.getAddress().getPort());
+  try(var ctx=new SpringApplicationBuilder(DiningSaasApplication.class).profiles("prod").initializers(c->c.getEnvironment().getPropertySources().addFirst(new MapPropertySource("qa-r2-refresh",p))).run()){
+   app=ctx;port=((ServletWebServerApplicationContext)ctx).getWebServer().getPort();seed();var j=fresh();var o=paid(1000);String no=pending(o.getOrderNo(),"R2-AUTH").refundNo(),path="/admin/refund/"+no+"/refresh";int applies=APPLY.get();String jwt=adminToken();
+   for(String mode:List.of("ALL","SET")){j.update("UPDATE admin_user SET scope_mode=? WHERE id=?",mode,U);if(mode.equals("SET"))j.update("INSERT INTO admin_user_shop(id,merchant_id,user_id,shop_id) VALUES(?,?,?,?)",T+40,T,U,S);int q=QUERY.get();var response=http("POST",path,jwt,null);assertEquals(0,response.path("code").asInt(),response.toString());assertEquals(no,response.path("data").path("refundNo").asText());assertEquals(q+1,QUERY.get());assertEquals(applies,APPLY.get());ev("R2_ALL_SET_REACH_QUERY",Map.of("mode",mode,"plan",response.path("data"),"query",QUERY.get(),"apply",APPLY.get()));}
+   j.update("INSERT INTO admin_user(id,merchant_id,username,password_hash,is_super,status,scope_mode) VALUES(?,?,'other-r2','unused',1,1,'ALL')",T+41,T);rejected(path,token(T+41,T,0,true,Set.of("order:refund")),no,o.getOrderNo(),"other actor");
+   j.update("INSERT INTO merchant(id,merchant_no,name,status) VALUES(?,?,'R2 other tenant',1)",T+60,"IQR2OTHER"+(T+60));j.update("INSERT INTO admin_user(id,merchant_id,username,password_hash,is_super,status,scope_mode) VALUES(?,?,'other-tenant-r2','unused',1,1,'ALL')",T+61,T+60);rejected(path,token(T+61,T+60,0,true,Set.of("order:refund")),no,o.getOrderNo(),"other tenant");
+   j.update("DELETE FROM admin_user_shop WHERE id=?",T+40);rejected(path,jwt,no,o.getOrderNo(),"SET excludes original shop");j.update("INSERT INTO admin_user_shop(id,merchant_id,user_id,shop_id) VALUES(?,?,?,?)",T+40,T,U,S);
+   j.update("UPDATE admin_user SET is_super=0 WHERE id=?",U);rejected(path,jwt,no,o.getOrderNo(),"live permission removed");j.update("UPDATE admin_user SET is_super=1,token_version=1 WHERE id=?",U);rejected(path,jwt,no,o.getOrderNo(),"token version revoked");jwt=adminToken();
+   for(String mode:List.of("NOT_FOUND","SERVER_ERROR")){MODES.put(no,mode);int q=QUERY.get();var response=http("POST",path,jwt,null);assertEquals(0,response.path("code").asInt());assertEquals(no,response.path("data").path("refundNo").asText());assertEquals(q+1,QUERY.get());assertEquals(applies,APPLY.get());assertEquals(0,j.queryForObject("SELECT status FROM refund_order WHERE refund_no=?",Integer.class,no));ev("R2_QUERY_ONLY_ERRORS_ZERO_APPLY",Map.of("mode",mode,"response",response,"funds",funds(no,o.getOrderNo())));}
+   MODES.put(no,"SUCCESS");entered=new CountDownLatch(1);release=new CountDownLatch(1);var pool=Executors.newFixedThreadPool(2);String tokenBefore=jwt;
+   try{var task=pool.submit(()->http("POST",path,tokenBefore,null));assertTrue(entered.await(8,TimeUnit.SECONDS));
+    // The actual HTTP gateway is paused. Fresh MySQL transaction can lock every prior guard object NOWAIT.
+    try(var c=OpeningProductionTestSupport.source().getConnection()){c.setAutoCommit(false);try(var s=c.createStatement()){s.executeQuery("SELECT id FROM admin_user WHERE id="+U+" FOR UPDATE NOWAIT").close();s.executeQuery("SELECT id FROM dining_session WHERE id="+SE+" FOR UPDATE NOWAIT").close();s.executeQuery("SELECT id FROM `order` WHERE id="+o.getId()+" FOR UPDATE NOWAIT").close();s.executeQuery("SELECT id FROM refund_order WHERE refund_no='"+no+"' FOR UPDATE NOWAIT").close();}c.rollback();}ev("R2_NETWORK_OUTSIDE_DB_LOCKS",Map.of("gatewayPaused",true,"freshNowaitLocked",List.of("actor","session","order","refund")));
+    var before=funds(no,o.getOrderNo());j.update("UPDATE admin_user SET token_version=2 WHERE id=?",U);release.countDown();var response=task.get(20,TimeUnit.SECONDS);assertNotEquals(0,response.path("code").asInt());assertEquals(before,funds(no,o.getOrderNo()));assertEquals(applies,APPLY.get());ev("R2_INFLIGHT_REVOKED_NO_WRITE",Map.of("response",response,"before",before,"after",funds(no,o.getOrderNo())));
+   }finally{release.countDown();entered=null;release=null;pool.shutdownNow();assertTrue(pool.awaitTermination(5,TimeUnit.SECONDS));}
+   // A fresh live token reaches QUERY; pause there, then place an external row lock so both closure transactions must wait.
+   String freshJwt=adminToken();entered=new CountDownLatch(1);release=new CountDownLatch(1);pool=Executors.newFixedThreadPool(2);List<Map<String,Object>> actual=List.of();
+   try{var query=pool.submit(()->http("POST",path,freshJwt,null));assertTrue(entered.await(8,TimeUnit.SECONDS));java.util.concurrent.Future<java.net.http.HttpResponse<String>> callback;
+    try(var c=OpeningProductionTestSupport.source().getConnection()){c.setAutoCommit(false);try(var s=c.createStatement()){s.executeQuery("SELECT id FROM dining_session WHERE id="+SE+" FOR UPDATE").close();}callback=pool.submit(()->AuditIntegrationFinanceTest.notify(no,"SUCCESS",100,null));release.countDown();try{long end=System.nanoTime()+TimeUnit.SECONDS.toNanos(8);while(System.nanoTime()<end){actual=waits("dining_session",Long.toString(SE));if(actual.stream().map(x->x.get("trx")).distinct().count()==2)break;Thread.sleep(40);}ev("R2_QUERY_NOTIFY_ACTUAL_LOCK_COMPETITION",actual);}finally{c.rollback();}}
+    var qr=query.get(20,TimeUnit.SECONDS);var nr=callback.get(20,TimeUnit.SECONDS);ev("R2_QUERY_NOTIFY_RESULTS",Map.of("query",qr,"notifyStatus",nr.statusCode(),"notifyBody",nr.body()));assertEquals(2,actual.stream().map(x->x.get("trx")).distinct().count());assertEquals(0,qr.path("code").asInt());assertEquals(200,nr.statusCode());assertEquals(applies,APPLY.get());
+   }finally{release.countDown();entered=null;release=null;pool.shutdownNow();assertTrue(pool.awaitTermination(5,TimeUnit.SECONDS));}
+   assertEquals(1,j.queryForObject("SELECT status FROM refund_order WHERE refund_no=?",Integer.class,no));assertEquals(100L,j.queryForObject("SELECT SUM(refunded_amount) FROM order_payment WHERE order_id=?",Long.class,o.getId()));assertEquals(1,j.queryForObject("SELECT COUNT(*) FROM point_flow WHERE merchant_id=? AND idempotent_key=?",Integer.class,T,"POINT:EARN_BACK:"+no));ev("R2_CONCURRENT_FINANCIAL_CLOSURE_SQL",funds(no,o.getOrderNo()));var done=funds(no,o.getOrderNo());assertEquals(200,AuditIntegrationFinanceTest.notify(no,"SUCCESS",100,null).statusCode());assertEquals(done,funds(no,o.getOrderNo()));
+   AuditIntegrationAccessTest.save("r2-refresh-result",Map.of("result","PASS","tenant",T,"actor",U,"order",o.getOrderNo(),"refund",no,"applies",APPLY.get(),"queries",QUERY.get(),"checks",List.of("ALL/SET real HTTP reaches QUERY only","actor/tenant/shop/live permission/token rejections no gateway/funds","signed404/signed500 queryOnly zero APPLY","network no actor/session/order/refund locks","revoke during actual query prevents financial write","post QUERY and actual signed notify two distinct waiting MySQL transactions","one financial closure duplicate unchanged")));
+  }finally{UserContext.clear();TenantContext.clear();gateway.stop(0);ev("R2_REFRESH_STOP",Map.of("retained",true));}
+ }
+}

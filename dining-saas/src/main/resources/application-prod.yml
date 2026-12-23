@@ -1,0 +1,82 @@
+# 生产 profile（R16）：只有环境变量，没有任何开发默认值。
+#
+# 缺任何一个必需变量，Spring 占位符解析在启动期直接失败 —— 这正是要的效果：
+# 「空配置启动生产」必须失败，不允许拿开发默认值静默顶上。
+#
+# 语义校验（stub 网关 / 开发密钥 / yourdomain 占位）在 ProdConfigGuard 里做，
+# 环境变量只能保证「有值」，保证不了「值是对的」。
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: dining-saas
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # ⚠️ characterEncoding 必须是 Java 字符集名 UTF-8，写 utf8mb4 驱动会拒
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT:3306}/${DB_NAME:dining_saas}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&sslMode=VERIFY_IDENTITY&allowPublicKeyRetrieval=false&fallbackToSystemTrustStore=false
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      data-source-properties:
+        sslMode: VERIFY_IDENTITY
+        allowPublicKeyRetrieval: false
+        fallbackToSystemTrustStore: false
+        trustCertificateKeyStoreUrl: ${DB_TLS_TRUSTSTORE_URL}
+        trustCertificateKeyStoreType: ${DB_TLS_TRUSTSTORE_TYPE:PKCS12}
+        trustCertificateKeyStorePassword: ${DB_TLS_TRUSTSTORE_PASSWORD}
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+
+dining:
+  order:
+    # Mini order quote proofs use this decoded HMAC key; ProdConfigGuard checks strict Base64 and >=32 bytes.
+    quote-signing-key: ${DINING_ORDER_QUOTE_SIGNING_KEY}
+  wx:
+    # HttpWxComponentGateway is mandatory in prod; component credentials remain optional until this path is configured.
+    component-gateway: ${DINING_WX_COMPONENT_GATEWAY:http}
+  opening:
+    # Explicit operator opt-in; absent authorization keeps every opening writer closed.
+    authorization-mode: ${DINING_OPENING_AUTHORIZATION_MODE:none}
+  pay:
+    # 商户支付密钥的落库主密钥：只允许环境变量，禁止任何形式的文件默认值
+    master-key: ${DINING_MASTER_KEY}
+    # 生产只允许真实网关（http）；配 stub 由 ProdConfigGuard 拒绝启动
+    gateway: ${DINING_PAY_GATEWAY:http}
+    # 回调地址前缀：公网可达域名， ProdConfigGuard 会拦 yourdomain 占位
+    public-base-url: ${DINING_PUBLIC_BASE_URL}
+  jwt:
+    # 至少 32 字节随机值；ProdConfigGuard 会拦 change-me 开发值
+    secret: ${JWT_SECRET}
+    expire-minutes: ${JWT_EXPIRE_MINUTES:1440}
+  mini:
+    # 登录网关（R11）：生产必须 http 真实网关，stub 只许测试环境
+    gateway: ${DINING_MINI_GATEWAY:http}
+    refresh-expire-minutes: ${DINING_REFRESH_EXPIRE_MINUTES:43200}
+  qrcode:
+    # 桌码物料代生成网关（IF-SF-018）：生产必须 http —— stub 产出可印刷的占位假码，
+    # ProdConfigGuard 对 stub（或缺配置）拒绝启动；独立于 dining.mini.gateway
+    gateway: ${DINING_QRCODE_GATEWAY:http}
+    # 桌码入口页路径（getwxacodeunlimit 的 page，服务端固定解析，不接受客户端指定）。
+    # ⚠️ 本键是 yml 中唯一带默认空占位的键：漏配 DINING_QRCODE_MATERIAL_PAGE 不会在
+    # 占位符解析期报错，由 ProdConfigGuard 第 7 项兜住（gateway=http 时为空 → 拒启，AD-10）
+    material-page: ${DINING_QRCODE_MATERIAL_PAGE:}
+  snowflake:
+    worker-id: ${WORKER_ID}
+    datacenter-id: ${DATACENTER_ID}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 生产不打印 SQL —— 租户行里全是真实业务数据
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+
+logging:
+  level:
+    com.dining.saas: info

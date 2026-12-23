@@ -1,0 +1,25 @@
+{
+  "name": "店小管 · 商户后台",
+  "short_name": "店小管",
+  "description": "餐饮点餐 SaaS 商户管理后台：经营概览、菜品、改价、桌台、后厨、对账",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/dashboard?utm_source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F7F4F1",
+  "theme_color": "#FFFFFF",
+  "categories": ["business", "food", "productivity"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "桌台", "short_name": "桌台", "url": "/table?utm_source=pwa_shortcut" },
+    { "name": "交接班日结", "short_name": "日结", "url": "/table/settlement?utm_source=pwa_shortcut" }
+  ]
+}

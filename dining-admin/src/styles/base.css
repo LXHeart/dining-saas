@@ -1,0 +1,205 @@
+/* ============================================================================
+ * 全局基础样式（在 Tailwind preflight 之后加载）
+ * ==========================================================================*/
+
+html {
+  -webkit-text-size-adjust: 100%;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--n-800);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ---------- 工具类：等宽数字（金额/数量/时长硬要求 §3.1） ---------- */
+.num,
+.tnum {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ---------- 页面顶部 3px 品牌渐变线（§2.6 层间物理锚点） ---------- */
+.brand-line {
+  height: 3px;
+  background: var(--brand-gradient);
+}
+
+/* ============================================================================
+ * 焦点环（03-component-states.md §2.1）
+ * 双层：内圈 2px 隔离带（box-shadow）+ 外圈真 outline（2px，KDS 3px）
+ * - 外圈必须是 outline：Tailwind ring-* / box-shadow 在 Windows 高对比度模式会被剥掉
+ * - 单层橙环压在橙色主按钮上只有 1.00:1，加白色隔离带后才在任何底色上可见
+ * - 全局禁止 outline:none，本文件是唯一的例外出口（这里立刻给了替代）
+ *
+ * ★ 为什么类名要写两遍（2026-10 修复，本轮浏览器实测后定稿）
+ *   现象：橙色主按钮聚焦时白色隔离带整条消失，橙环直接压在橙底上。
+ *   实测（_qa/ring-cascade.mjs，CDP CSS domain 列真实命中，不是读源码猜的）：
+ *     .ui-focusable:focus-visible   → (0,2,0)
+ *     .ui-btn[data-v-ebfa24d5]      → (0,2,0)   ← 同分
+ *     .ui-card[data-v-ebfa24d5]     → (0,2,0)   ← 同分
+ *   scoped 选择器天生多一个 [data-v-xxxx]（算 b 列），所以**任何**组件的 scoped
+ *   基础 box-shadow 都恰好与本规则同分，谁赢纯看源码顺序 —— 而 Vue 把 scoped CSS
+ *   抽进异步 chunk 后注入在 base.css **之后**，顺序反转，主按钮就输了。
+ *   这不是「某个组件写错了」，是**结构性必然**：下一个新组件还会重犯。
+ *
+ *   为什么不能逐组件加：漏一个就复发（我第一版就漏了 UiSelect）。
+ *   为什么不用 !important：会在 .theme-kds 主题覆写与组件内部态（:hover/:is-open）打架。
+ *   为什么不用 :where() 降特异性：降到 (0,0,1) 会输得更彻底，方向是反的。
+ *
+ *   选定方案：类名写两遍 —— `.ui-focusable.ui-focusable:focus-visible` 是 (0,3,0)，
+ *   高于**全部** scoped 基础规则的 (0,2,0)。一次改动覆盖所有组件，不引 !important，
+ *   不改任何组件源码，未聚焦态阴影原样保留。
+ *   ⚠️ 有意保留的例外：组件内特异性更高的**内部态**（如
+ *      `.ui-field.is-error .ui-input[data-v]` 是 (0,4,0)）仍能盖住本规则 ——
+ *      error 光晕让位给焦点环是组件自己的显式决定，不该被全局规则夺走。
+ *
+ * ★ 隔离带别删：它是第二重保险，不是唯一保险
+ *   outline-offset: 2px 本身就会留出 2px 空隙、露出**父级**背景，
+ *   所以多数元素即使没有隔离带也能达标（实测白底 4.50:1）。
+ *   但主按钮的 --sh-brand 是 rgba(214,67,11,.28) 橙色光晕，会**染进**这段空隙，
+ *   把内侧相邻色从纯白拉成 #FAE5DE，内侧对比从 4.50:1 掉到 3.71:1。
+ *   白色隔离带正是为了盖住这层染色 → 主按钮内侧回到 4.50:1。
+ *   像素证据：_qa/ring-report.txt「浅色 主按钮」段扫描线。
+ * ==========================================================================*/
+
+/* 隔离带 + 元素自身的品牌阴影（--btn-shadow）叠加：
+   只写 box-shadow 会整条替换掉主按钮的橙色光晕，Tab 聚焦时主按钮会「塌」一下。
+   没设 --btn-shadow 的元素走 fallback，不受影响。
+   类名写两遍是刻意的：见上方特异性说明，(0,3,0) > scoped (0,2,0)。 */
+.ui-focusable.ui-focusable:focus-visible,
+.ui-focusable-field.ui-focusable-field:focus {
+  box-shadow: 0 0 0 2px var(--ui-focus-gap), var(--btn-shadow, 0 0 0 0 transparent);
+  outline: var(--ui-focus-w) solid var(--ui-focus-ring);
+  outline-offset: 2px;
+}
+
+/* 全局兜底：没有挂 .ui-focusable 的可聚焦元素也要有环（新页面/新组件零成本生效）
+   注意：不写 border-radius —— 元素保持自己的圆角（胶囊按钮聚焦时不能被改成 8px）
+   .ui-input__el 排除在外：它的环由外层 wrapper 的 :focus-within 承担，避免画两个环
+
+   ★ 2026-10 修正第二处同源缺陷（浏览器像素实测发现，证据见 _qa/ring-report.txt）：
+     上一版写的是 `:where(button, select, textarea, [tabindex]):focus-visible`。
+     :where() 的参数**权重为 0**，所以整条规则只有 (0,1,0)（只算 :focus-visible）。
+     而任何组件的 scoped 基础规则都是 `.xxx[data-v-yyy]` = (0,2,0) —— scoped 完胜。
+     ⇒ 凡是「裸 button/a + 自带 scoped box-shadow」的组件都拿不到隔离带：
+         .dish__fab（box-shadow: var(--sh-brand) 橙晕）→ offset 空隙被染色 → 环内侧 1.05:1 ❌
+         .ac__view / .sidenav__item（同理，只是白底侥幸仍达标）
+     这与上面「类名写两遍」是同一个病根的另一面：**兜底规则本身也必须压过 scoped 基础规则**。
+     （我上一轮报告里把这条规则算成 (0,5,2) 是错的 —— 那是把整个选择器列表当成一个选择器，
+       :where() 内所有参数都是 0 权重。判据自身出错，已在 _qa/focus-gap-classes.mjs 里修正。）
+
+     修法与上面同构，仍不引 !important、不改任何组件源码：
+       button:not([hidden]):focus-visible = (0,3,1)  ← b 列 2 个属性/标签 + 1 个伪类
+       压过 .ac__view.is-active[data-v] (0,3,0) 与全部 .xxx[data-v] (0,2,0)。
+     用 :not([hidden]) 而不是重复标签名，是因为 :where() 权重为 0（重复也白重复），
+     而 :not() 的参数**保留自身权重**，能真实抬高特异性；语义上「隐藏元素不显示焦点环」也成立。
+     ⚠️ 注意 [disabled] 不能排除：disabled 按钮本来就有意不给环（见各组件 disabled 样式）。 */
+button:not([hidden]):focus-visible,
+select:not([hidden]):focus-visible,
+textarea:not([hidden]):focus-visible,
+[tabindex]:not([hidden]):focus-visible,
+a:not([hidden]):focus-visible,
+input:not([hidden]):not(.ui-input__el):focus-visible {
+  box-shadow: 0 0 0 2px var(--ui-focus-gap), var(--btn-shadow, 0 0 0 0 transparent);
+  outline: var(--ui-focus-w) solid var(--ui-focus-ring);
+  outline-offset: 2px;
+}
+/* 文本框：点击也要有反馈 → :focus（不是 :focus-visible） */
+select:not([hidden]):focus,
+textarea:not([hidden]):focus,
+input:not([hidden]):not(.ui-input__el):focus {
+  box-shadow: 0 0 0 2px var(--ui-focus-gap), var(--btn-shadow, 0 0 0 0 transparent);
+  outline: var(--ui-focus-w) solid var(--ui-focus-ring);
+  outline-offset: 2px;
+}
+/* 按钮/卡片/链接：鼠标点击不出现环 → :focus-visible
+   输入框/选择器/文本域：点击也要有反馈 → :focus（上面的 .ui-focusable-field） */
+.ui-focusable.ui-focusable:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+/* ---------- 骨架屏 shimmer (§5.11) ---------- */
+@keyframes ui-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.ui-shimmer {
+  background-image: linear-gradient(90deg, var(--n-100) 25%, var(--n-50) 37%, var(--n-100) 63%);
+  background-size: 200% 100%;
+  animation: ui-shimmer 1.2s ease-in-out infinite;
+}
+
+/* ---------- 旋转动画 ---------- */
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- KDS 超时订单呼吸描边（唯一允许的循环动画，§9） ---------- */
+@keyframes ui-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--danger);
+  }
+  50% {
+    box-shadow: 0 0 0 3px var(--danger);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-shimmer,
+  .ui-spin {
+    animation: none;
+  }
+}
+
+/* ---------- 滚动条（桌面） ---------- */
+@media (min-width: 769px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--n-300);
+    border-radius: var(--r-pill);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ---------- 手机端禁止横向滚动表格（§6 规则 7） ---------- */
+.safe-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}

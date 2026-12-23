@@ -1,0 +1,498 @@
+/* ============================================================================
+ * 设计令牌 Design Tokens
+ * 来源：docs/01-design-language.md §2.7 / §3 / §4 / §5 / §9
+ *
+ * 铁律：
+ *  1. 组件库（src/components/ui/*）只消费这里的 CSS 变量，不写死任何色值/尺寸；
+ *  2. 手机优先：:root 里是「手机 ≤768」的值，平板/桌面用 @media 覆写；
+ *  3. KDS 深色模式只靠 .theme-kds 覆写变量，组件零改动。
+ *
+ * print.css（04 §C）是全局样式，需随应用一起加载。本次改动范围不含 main.js，
+ * 故在这里以 @import 引入（Vite 会把它内联进同一个 CSS chunk）；
+ * 后续若统一入口，可移到 main.js 的 import 列表里（print.css 全部在 @media print 内，屏幕态零影响）。
+ * ==========================================================================*/
+@import './print.css';
+
+
+:root {
+  /* ---------- 品牌橙 Brand Orange (§2.1) ---------- */
+  --brand-50: #fff5f0;
+  --brand-100: #ffe8dc;
+  --brand-200: #ffd2bc;
+  --brand-300: #ffb892;
+  --brand-400: #ff9560;
+  --brand-500: #ff6b35; /* 品牌主色：图标/图形/按钮底/深色底文字；禁止作白底文字色（2.84:1） */
+  --brand-600: #d6430b; /* 实心主按钮底（白字 4.50:1） */
+  --brand-700: #b23909; /* 白底橙字/链接/幽灵按钮（6.03:1） */
+  --brand-800: #8a2c07;
+  --brand-900: #632006;
+  --brand-gradient: linear-gradient(135deg, #ff9560 0%, #ff6b35 60%, #e85520 100%);
+
+  /* ---------- 中性暖灰 Warm Neutral (§2.2) ---------- */
+  --n-0: #ffffff;
+  --n-50: #f7f4f1; /* 页面底 */
+  --n-100: #efeae5;
+  --n-200: #e3dcd5; /* 默认边框 */
+  --n-300: #ddd5ce; /* 输入框边框 */
+  --n-400: #cfc6bd;
+  --n-500: #a79c92; /* 仅 placeholder。禁用文字请用 --ui-disabled-text（#8C8177） */
+  --n-600: #7c7169; /* 辅助 */
+  --n-700: #5c534c;
+  --n-800: #423a35; /* 正文 */
+  --n-900: #2b241f; /* 标题 */
+  --n-950: #1a1614;
+
+  /* ---------- 语义色 Semantic (§2.3) ---------- */
+  --success: #17a45b;
+  --success-text: #0b7440;
+  --success-bg: #e8f6ee;
+  --success-border: #cdebd9;
+  --warning: #e0900a;
+  --warning-text: #8a5b00;
+  --warning-bg: #fff4e0;
+  --warning-border: #ffe7bf;
+  --danger: #dc362e;
+  --danger-text: #a8231b;
+  --danger-bg: #ffe9e7;
+  --danger-border: #ffcfc9;
+  --purple: #7c5ce0;
+  --purple-text: #5b3fb0;
+  --purple-bg: #f1ecff;
+  --purple-border: #e0d6fd;
+  /* info = 中性灰（商户层禁用蓝色） */
+  --info-bg: #f1ede9;
+  --info-border: #e3dcd5;
+  --info-text: #5c534c;
+
+  /* 深底上的图标色（Toast 底 #2B241F / KDS 底 #1A1614） */
+  --on-dark-success: #5fd08c;
+  --on-dark-warning: #f5c451;
+  --on-dark-danger: #ff8a80;
+  --on-dark-info: #ffffff;
+
+  /* ---------- 表面 Surfaces ---------- */
+  --page-bg: #f7f4f1;
+  --card-bg: #ffffff;
+  --border: #e3dcd5;
+  --border-strong: #ddd5ce;
+  --divider: #f2ece7;
+  --mask: rgba(26, 22, 20, 0.45);
+
+  /* ---------- 形状与阴影 Shape & Depth (§4.2 / §4.3) ---------- */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+  --sh-xs: 0 1px 2px rgba(60, 32, 16, 0.06);
+  --sh-sm: 0 2px 8px rgba(60, 32, 16, 0.08);
+  --sh-md: 0 4px 16px rgba(60, 32, 16, 0.1);
+  --sh-lg: 0 12px 32px rgba(60, 32, 16, 0.14);
+  --sh-brand: 0 4px 14px rgba(214, 67, 11, 0.28);
+  /* 注意：焦点环不是 --ring，而是 --ui-focus-*（03 §2.1）。曾存在的
+     --ring: 0 0 0 3px var(--brand-100) 指向 #FFE8DC，白底仅 1.18:1、
+     暖灰底 1.08:1，远低于 SC 1.4.11 的 3:1，已作废并删除。
+     改焦点样式请改 --ui-focus-ring / --ui-focus-gap / --ui-focus-w。 */
+
+  /* ---------- 字体 (§3.1 / §3.2) ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Noto Sans CJK SC',
+    'Microsoft YaHei', system-ui, sans-serif;
+  --font-num: 'SF Pro Display', -apple-system, 'Helvetica Neue', var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* 手机 ≤768 基准值 */
+  --fs-display-xl: 40px;
+  --fs-display-lg: 32px;
+  --fs-display-md: 24px;
+  --fs-display-sm: 20px;
+  --fs-title-page: 17px;
+  --fs-title-section: 16px;
+  --fs-title-card: 15px;
+  --fs-body: 15px;
+  --fs-body-sm: 14px;
+  --fs-caption: 13px;
+  --fs-label: 12px;
+  --fs-micro: 11px;
+
+  /* ---------- 控件尺寸 (§3.2 / §5.1 / §4.1) ---------- */
+  --tap-min: 44px;
+  --h-btn-sm: 32px;
+  --h-btn-md: 48px;
+  --h-btn-lg: 56px;
+  --h-control: 44px; /* 输入框/选择器 */
+  --h-topbar: 48px;
+  --h-tabbar: 56px;
+  --sidebar-w: 56px;
+  --switch-w: 46px;
+  --switch-h: 26px;
+  --fs-btn-sm: 13px;
+  --fs-btn-md: 16px;
+  --fs-btn-lg: 17px;
+
+  /* ---------- 间距 (§4.1) ---------- */
+  --page-pad: 16px;
+  --card-pad: 16px;
+  --gap-card: 12px;
+  --gap-section: 24px;
+
+  /* ---------- 布局 token（02-ux-spec.md §0.2） ---------- */
+  --tab-h: 56px;
+  --topbar-h: 48px;
+  --rail-w: 56px;
+  --sidebar-w: 56px;
+  --actionbar-h: 56px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --content-max: 1440px;
+  --form-max: 880px;
+  --pad-x: 16px;
+
+  /* ---------- 层级 z-index（02 §0.3，全局统一） ---------- */
+  --z-content: 1;
+  --z-sticky-sub: 30;
+  --z-sticky-top: 40;
+  --z-fab: 45;
+  --z-banner: 48;
+  --z-tabbar: 50;
+  --z-actionbar: 55;
+  --z-mask: 100;
+  --z-overlay: 101;
+  --z-toast: 110;
+  --z-blocking: 120;
+
+  /* ---------- 动效 (§9 / 03 §0.3) ---------- */
+  --dur-micro: 120ms;
+  --dur-base: 200ms;
+  --dur-panel: 280ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-out: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ui-dur-micro: var(--dur-micro);
+  --ui-dur-base: var(--dur-base);
+  --ui-dur-panel: var(--dur-panel);
+  --ui-ease: var(--ease);
+
+  /* ---------- 状态 token（03-component-states.md §0.3） ---------- */
+  /* 禁用态：文字 --ui-disabled-text 实测 ≥3:1（01 里的 #A79C92 on #EFEAE5 = 2.25 已作废） */
+  --ui-disabled-bg: #efeae5; /* 填充型：按钮、开关 track */
+  --ui-disabled-surface: #f7f4f1; /* 输入型：输入框、选择器 */
+  --ui-disabled-border: #e3dcd5;
+  --ui-disabled-text: #8c8177;
+  /* 焦点环：双层（内圈隔离带 + 外圈真 outline），03 §2.1 */
+  --ui-focus-gap: #ffffff;
+  --ui-focus-ring: #d6430b;
+  --ui-focus-w: 2px;
+  /* 按下反馈（触屏唯一的「我点到了」） */
+  --ui-active-bg: #fff5f0;
+  /* error 光晕专用：不能复用 --danger-bg —— 那个是「红底填充」，
+     深底（KDS）上被覆写成 #33211F，当光晕用对比只有 1.06，等于没有错误提示 */
+  --ui-error-halo: #ffe9e7;
+  /* 按钮配色一律走变量：KDS 只需覆写变量，组件零改动（03 §4 / P0-4） */
+  --btn-primary-bg: var(--brand-600);
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover: var(--brand-700);
+  --btn-primary-active: var(--brand-800);
+  /* secondary 不能用 --n-0：KDS 不覆写 --n-0，深色里会冒出一颗白药丸 */
+  --btn-secondary-bg: var(--card-bg);
+  --btn-secondary-border: var(--border-strong);
+  --btn-secondary-fg: var(--n-800);
+  --btn-secondary-hover-bg: var(--brand-50);
+  --btn-secondary-hover-border: var(--brand-200);
+  --btn-secondary-hover-fg: var(--brand-700);
+  --btn-secondary-active-bg: var(--brand-100);
+  --btn-secondary-active-border: var(--brand-200);
+
+  /* ---------- 状态色四件套 (§2.4)：底 / 边 / 文字 / 圆点 ---------- */
+  /* 桌台 */
+  --state-idle-bg: #ffffff;
+  --state-idle-border: #e3dcd5;
+  --state-idle-text: #5c534c;
+  --state-idle-dot: transparent;
+  --state-dining-bg: #fff5f0;
+  --state-dining-border: #ffd2bc;
+  --state-dining-text: #b23909;
+  --state-dining-dot: #ff6b35;
+  --state-clearing-bg: #fff4e0;
+  --state-clearing-border: #ffe7bf;
+  --state-clearing-text: #8a5b00;
+  --state-clearing-dot: #e0900a;
+  --state-reserved-bg: #f1ecff;
+  --state-reserved-border: #e0d6fd;
+  --state-reserved-text: #5b3fb0;
+  --state-reserved-dot: #7c5ce0;
+
+  /* 订单 */
+  --state-pending-bg: #fff5f0;
+  --state-pending-border: #ffd2bc;
+  --state-pending-text: #b23909;
+  --state-pending-dot: #ff6b35;
+  --state-cooking-bg: #fff4e0;
+  --state-cooking-border: #ffe7bf;
+  --state-cooking-text: #8a5b00;
+  --state-cooking-dot: #e0900a;
+  --state-done-bg: #e8f6ee;
+  --state-done-border: #cdebd9;
+  --state-done-text: #0b7440;
+  --state-done-dot: #17a45b;
+  --state-refunded-bg: #ffe9e7;
+  --state-refunded-border: #ffcfc9;
+  --state-refunded-text: #a8231b;
+  --state-refunded-dot: #dc362e;
+  --state-canceled-bg: #f1ede9;
+  --state-canceled-border: #e3dcd5;
+  --state-canceled-text: #5c534c;
+  --state-canceled-dot: #a79c92;
+
+  /* 菜品 */
+  --state-on_sale-bg: #e8f6ee;
+  --state-on_sale-border: #cdebd9;
+  --state-on_sale-text: #0b7440;
+  --state-on_sale-dot: #17a45b;
+  --state-sold_out-bg: #ffe9e7;
+  --state-sold_out-border: #ffcfc9;
+  --state-sold_out-text: #a8231b;
+  --state-sold_out-dot: #dc362e;
+
+  /* ---------- KDS 专用放大 (§3.3) ---------- */
+  --kds-table-no: 32px;
+  --kds-dish-name: 20px;
+  --kds-note: 17px;
+  --kds-wait: 28px;
+}
+
+/* ============================================================================
+ * 平板 769–1024：主要差异是「桌面化」的控件尺寸（触控需求下降）
+ * ==========================================================================*/
+@media (min-width: 769px) {
+  :root {
+    --fs-display-xl: 48px;
+    --fs-display-lg: 36px;
+    --fs-title-page: 20px;
+    --fs-body: 14px; /* 手机 15px / 桌面 14px */
+    --h-btn-md: 40px;
+    --h-btn-lg: 48px;
+    --h-control: 40px;
+    --h-topbar: 56px;
+    --sidebar-w: 56px;
+    --switch-w: 40px;
+    --switch-h: 22px;
+    --fs-btn-md: 15px;
+    --fs-btn-lg: 16px;
+    --page-pad: 24px;
+    --card-pad: 20px;
+    --gap-card: 16px;
+    --kds-dish-name: 19px;
+    --topbar-h: 56px;
+    --pad-x: 24px;
+  }
+}
+
+/* ============================================================================
+ * 桌面 ≥1025：侧栏展开 158px、区块间距加大
+ * ==========================================================================*/
+@media (min-width: 1025px) {
+  :root {
+    --sidebar-w: 158px;
+    --page-pad: 32px;
+    --card-pad: 20px;
+    --gap-section: 32px;
+    --pad-x: 32px;
+  }
+}
+
+/* ============================================================================
+ * KDS 深色模式（仅 /kitchen 路由挂载 .theme-kds）—— 组件库零改动
+ * ==========================================================================*/
+.theme-kds {
+  --page-bg: #1a1614;
+  --card-bg: #262019;
+  --border: #3a322b;
+  --border-strong: #4a4038;
+  --divider: #332c26;
+  --n-600: #a79c92;
+  --n-700: #c4bbb2;
+  --n-800: #e6dfd8;
+  --n-900: #f2ece7;
+  --brand-700: #ff8a4c; /* 深底上的橙文字 */
+  --success: #5fd08c;
+  --warning: #f5c451;
+  --danger: #ff8a80;
+  --purple: #a995f0;
+  --success-bg: #1f2b23;
+  --success-border: #5fd08c;
+  --success-text: #5fd08c;
+  --warning-bg: #332c1c;
+  --warning-border: #f5c451;
+  --warning-text: #f5c451;
+  --danger-bg: #33211f;
+  --danger-border: #ff8a80;
+  --danger-text: #ff8a80;
+  --purple-bg: #2a2540;
+  --purple-border: #a995f0;
+  --purple-text: #a995f0;
+  --sh-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --sh-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  /* 状态 token · KDS 深底版本（03 §0.3 / §4） */
+  --ui-disabled-bg: #2f2822;
+  --ui-disabled-surface: #221d19;
+  --ui-disabled-border: #3a322b;
+  --ui-disabled-text: #8c8177; /* 3.81 ✅ 与浅色同一个 token */
+  --ui-focus-gap: #1a1614;
+  --ui-focus-ring: #ff8a4c; /* vs #1A1614 = 7.69 */
+  --ui-focus-w: 3px; /* 油烟 + 远看，环加粗 */
+  --ui-active-bg: #3a322b; /* 深底上用「提亮」做按下反馈 */
+  --ui-error-halo: rgba(255, 138, 128, 0.28); /* 亮橙红半透明，暖黑底上才看得见 */
+  --btn-primary-bg: #ff6b35; /* 橙底 + 深字 6.34:1（橙底白字只有 2.84） */
+  --btn-primary-fg: #1a1614;
+  --btn-primary-hover: #ff8a4c; /* 深色 hover 向上提亮 */
+  --btn-primary-active: #ee5518; /* 原 #D6430B + 深字仅 3.99:1，17px/600 不算大文本 → 需 ≥4.5 */
+  /* secondary 深底抬升面：文字 #E6DFD8 on #443B33 = 8.29；边框 vs 卡片 2.67 可辨 */
+  --btn-secondary-bg: #443b33;
+  --btn-secondary-border: #6b6158;
+  --btn-secondary-fg: #e6dfd8;
+  --btn-secondary-hover-bg: #4f453c;
+  --btn-secondary-hover-border: #6b6158;
+  --btn-secondary-hover-fg: #e6dfd8;
+  --btn-secondary-active-bg: #5a4f45;
+  --btn-secondary-active-border: #6b6158;
+
+  /* 状态四件套：深底版本 */
+  --state-pending-bg: #33261e;
+  --state-pending-border: #ff6b35;
+  --state-pending-text: #ff8a4c;
+  --state-pending-dot: #ff6b35;
+  --state-cooking-bg: #332c1c;
+  --state-cooking-border: #f5c451;
+  --state-cooking-text: #f5c451;
+  --state-cooking-dot: #f5c451;
+  --state-done-bg: #1f2b23;
+  --state-done-border: #5fd08c;
+  --state-done-text: #5fd08c;
+  --state-done-dot: #5fd08c;
+  --state-refunded-bg: #33211f;
+  --state-refunded-border: #ff8a80;
+  --state-refunded-text: #ff8a80;
+  --state-refunded-dot: #ff8a80;
+  /* canceled 在深底上需要轮廓，原 #262019/#4A4038 对卡片底只有 1.00/1.60，等于没有 Tag 形状 */
+  --state-canceled-bg: #2f2822;
+  --state-canceled-border: #6b6158;
+  --state-canceled-text: #a79c92;
+  --state-canceled-dot: #a79c92;
+}
+
+/* 尊重系统「减少动效」设置 (§9) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-base: 0ms;
+    --dur-panel: 0ms;
+  }
+}
+
+/* ============================================================================
+ * 作业态顶栏渐变加深（04 §E.1 + §F-1，主理人已裁定）
+ * 原白字压 --brand-gradient 实测 2.16 / 2.84 / 3.65 全不达标，且出现在 KDS 作业态。
+ * 加深后白字 4.50 / 6.03 / 8.59，色相不变（仍 hsl 16）。
+ * 只给 TopBar variant="brand" 用，**不改 --brand-gradient**：3px 品牌线无文字承载，保持原品牌表达。
+ *
+ * §F-1 补充裁定：起点维持 #D6430B，**不再压深到 #C83D0A**。裕度改由「升入大文本类别」
+ * 解决——TopBar brand 标题 19px/700（手机）· 20px/700（≥769）跨过 WCAG 大文本门槛
+ * （≥18.66px 且 weight≥700），阈值由 4.5 降为 3:1，白字压 #D6430B 的 4.50 相对 3:1
+ * 有 50% 裕度。理由：① #D6430B 已是「实心主按钮底（白字 4.50:1）」的放行值，另造
+ * #C83D0A 会在 01 §2.1 橙色家族外多出第三种橙，破坏色阶收敛；② 4.50 相对 3:1 的裕度
+ * （+50%）远大于 5.09 相对 4.5 的裕度（+13%）。
+ * ⚠️ 副标题 11px 仍是普通文本门槛（需 4.5:1，实测 4.50 达标），**不得再叠 opacity 压低**。
+ * ==========================================================================*/
+:root {
+  --brand-gradient-deep: linear-gradient(135deg, #d6430b 0%, #b23909 60%, #8a2c07 100%);
+}
+
+/* ============================================================================
+ * 图表 Chart（04 §A.8.1）—— 纯追加，不改动上文任何既有值
+ * ==========================================================================*/
+:root {
+  /* 承载数据语义的线/柱/条/点：白底 4.50，选中底 #FFF5F0 上 4.19，渐变上 3.64 */
+  --chart-series-1: #d6430b;
+  --chart-series-2: #f0a03c; /* 次序列（订单数）：白底 2.14，仅作填充且必须有文字兜底 */
+  --chart-series-3: #17a45b; /* 第三序列（客单价）：白底 3.23 */
+  /* 面积填充：装饰性，非前景符号 */
+  --chart-fill-top: rgba(255, 107, 53, 0.2); /* 合成后 #FFE1D7 */
+  --chart-fill-bottom: rgba(255, 107, 53, 0.02); /* 合成后 #FFFCFB */
+  --chart-grid: #f2ece7; /* 网格线 */
+  --chart-aux: #ffd2bc; /* 均值/参考线（装饰，旁有文字标签） */
+  --chart-zero: #ddd5ce; /* 零值痕 2px */
+  /* ★ 04 §E.2 回写：01 §2.5 原定「轴标签 neutral-500」#A79C92 白底 2.69 ❌；
+     DashboardPage 现用的 --n-600 在选中列底 #FFF5F0 上只有 4.42 ❌（规则 E-2：按最差底判）。
+     统一回写为 --n-700：白底 7.51 / #FFF5F0 上 7.00 / #FFE1D7 上 6.08，普通正文全部 ≥4.5 ✅ */
+  --chart-axis-text: var(--n-700); /* 刻度/轴标签/图例 */
+  --chart-value-text: var(--n-900); /* 金额：白底 15.27 */
+  --chart-sel-bg: #fff5f0; /* 选中列底 */
+  --chart-track: #efeae5; /* TOP5 条底槽 */
+  --chart-tip-bg: #2b241f;
+  --chart-tip-fg: #ffffff;
+
+  /* 尺寸 */
+  --chart-h: 120px; /* 图区总高（手机） */
+  --chart-plot-h: 84px;
+  --chart-axis-h: 24px; /* X 轴标签带 */
+  --chart-pad-top: 12px; /* 气泡/峰值刻度预留 */
+  --chart-y-w: 0px; /* 手机不画 Y 轴列 */
+  --chart-stroke: 1.75px;
+  --chart-bar-max: 28px;
+  --chart-gap: 8px;
+}
+@media (min-width: 769px) {
+  :root {
+    --chart-h: 240px;
+    --chart-plot-h: 196px;
+    --chart-axis-h: 32px;
+    --chart-y-w: 44px;
+    --chart-stroke: 2px;
+    --chart-bar-max: 32px;
+    --chart-gap: 12px;
+  }
+}
+@media (min-width: 1025px) {
+  :root {
+    --chart-h: 280px;
+    --chart-plot-h: 232px;
+    --chart-axis-h: 36px;
+    --chart-bar-max: 36px;
+  }
+}
+
+/* ============================================================================
+ * PWA 外壳（04 §B.4 / §B.5 / §B.6）
+ * ==========================================================================*/
+:root {
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+/* 04 §B.4：iOS 不读 manifest 的 background_color 做 splash，取的是页面 background-color。
+   html 也铺上页面底色，冷启动不白闪 */
+html {
+  background: var(--page-bg);
+}
+/* standalone 下的安全区兜底（apple-mobile-web-app-status-bar-style=default 时 --sat ≈ 0，
+   这条主要是给 Android 全屏 WebView / 未来改 black-translucent 留的正确姿势）
+   注意：TopBar.vue 的 scoped 规则带 [data-v-*]，特异性更高，这里必须 !important 才能覆盖
+   （不改 TopBar 内部样式的前提下）。brand 变体不能被强制成白底，单独排除。 */
+@media (display-mode: standalone) {
+  .topbar {
+    padding-top: var(--sat) !important;
+    height: auto !important;
+    min-height: var(--h-topbar) !important;
+  }
+  .topbar:not(.topbar--brand) {
+    background: var(--card-bg) !important;
+  }
+  /* 04 §B.6 横屏平板：全面屏 iPad 左右圆角 + home indicator，页面左右边距兜底。
+     放在 body 上而不是 .layout（scoped 特异性问题），fixed 底部元素另行处理 */
+  body {
+    padding-left: var(--sal);
+    padding-right: var(--sar);
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "policy": "Owner-reviewed cycle registrations. Preparing a new cycle requires an explicit entry; arbitrary metadata paths are never accepted. Prepared identity and metadata hash are pinned by the producer and must be reissued by the owner after a restart.",
+  "cycles": {
+    "DEV-AUDIT-20261201-01": {
+      "state": "prepared",
+      "metadata": ".e2e/fixes/2026-12-01-overall-audit/mysql-environment.json",
+      "port": 3468,
+      "schema": "audit_20261201",
+      "rootPrefix": "y2-audit-20261201-mysql-",
+      "authorization": "docs/history/20261208-before-unified/docs/development/overall-audit-20261201/tasks/runtime-e06.md",
+      "metadataSha256": "0b358c3c89a8cb3cf9a10e32f4c6adad284b02583e6bd4c4d157ad94f04d3c72",
+      "root": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-20261201-mysql-6n6e6tc3",
+      "data": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-20261201-mysql-6n6e6tc3/data",
+      "serverUuid": "02023df6-ed41-11f1-ab79-400763da1e07",
+      "pid": 63100,
+      "ownerUid": 502
+    },
+    "DEV-CR02-20261202-01": {
+      "state": "prepared",
+      "metadata": ".e2e/fixes/2026-12-02-project-recheck/mysql-environment.json",
+      "port": 3469,
+      "schema": "audit_cr02_20261202",
+      "rootPrefix": "y2-audit-cr02-20261202-",
+      "authorization": "docs/history/20261208-before-unified/docs/development/overall-audit-20261202/tasks/qa-execution.md",
+      "metadataSha256": "7d42b5c5b85932f4ccb146a88477b392dc7f094e9321ba9d6006fabc8c6282f9",
+      "root": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-cr02-20261202-yff2n5w3",
+      "data": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-cr02-20261202-yff2n5w3/data",
+      "serverUuid": "d5ae5770-ee54-11f1-8e08-ebb7d3fa6b2a",
+      "pid": 8974,
+      "ownerUid": 502
+    },
+    "DEV-OPT-20261203-01": {
+      "state": "prepared",
+      "metadata": ".e2e/fixes/optimization-20261203/mysql-environment.json",
+      "port": 3470,
+      "schema": "audit_opt_20261203",
+      "rootPrefix": "y2-audit-opt-20261203-",
+      "authorization": "User 2026-12-03: start reviewed optimization repairs and necessary verification; N=3. Fresh local isolated objects only; no historical database or external channels.",
+      "metadataSha256": "5d0f236a98cc859cf6ef4e9df53b8a276f15b8a0357f293320c2c05ea450bec4",
+      "root": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-opt-20261203-qc15fq1t",
+      "data": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-opt-20261203-qc15fq1t/data",
+      "serverUuid": "4e31483a-eefd-11f1-a172-cc3cc734abbe",
+      "pid": 2625,
+      "ownerUid": 502
+    },
+    "DEV-BIZ-20261204-01": {
+      "state": "stopped-retained",
+      "metadata": ".e2e/fixes/business-completion-20261204/mysql-environment.json",
+      "port": 3471,
+      "schema": "audit_biz_20261204",
+      "rootPrefix": "y2-audit-biz-20261204-",
+      "authorization": "docs/history/20261208-before-unified/docs/development/business-completion-20261204/runtime-scope.md",
+      "metadataSha256": "1b295d4b77cd69c54648af8a3cd6f7df7811f35317a0c681f1715769aaed3476",
+      "root": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-biz-20261204-r9lyzdzy",
+      "data": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-biz-20261204-r9lyzdzy/data",
+      "serverUuid": "1ca3081a-ef9a-11f1-b517-7af45ae3644c",
+      "pid": 12606,
+      "ownerUid": 502,
+      "stoppedAt": "2026-12-04T15:06:55.524582+08:00",
+      "closeout": ".e2e/fixes/business-completion-20261204/runtime/closeout-01/resource-closeout.json"
+    },
+    "DEV-UNIFIED-20261208": {
+      "state": "stopped-retained",
+      "metadata": ".e2e/fixes/unified-platform-20261208/mysql-environment.json",
+      "port": 3472,
+      "schema": "audit_unified_20261208",
+      "rootPrefix": "y2-audit-unified-20261208-",
+      "authorization": "User authorized unified platform development and necessary engineering verification, continued 2026-12-08 without subagents. New private local test database only; no existing runtime or external channel changes.",
+      "metadataSha256": "0adcfadd005aac47d97ba9816cdf5de6049de8a6b8cde08a4ea65ff612346223",
+      "root": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-unified-20261208-qi14hw_v",
+      "data": "/private/var/folders/w7/xt5grzzn099dr8bk18wvfgh80000gp/T/y2-audit-unified-20261208-qi14hw_v/data",
+      "serverUuid": "9e4bd3b0-f2d3-11f1-a60d-71d5dac13ade",
+      "pid": 37291,
+      "ownerUid": 502
+    }
+  }
+}

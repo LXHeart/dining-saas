@@ -1,0 +1,1531 @@
+[
+  {
+    "path": "/mini/member/asset-flows?kind=POINT",
+    "response": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "page": 1,
+        "pageSize": 20,
+        "total": 45,
+        "snapshotMaxId": "893612015733",
+        "nextCursor": "893612015714",
+        "hasMore": true,
+        "records": [
+          {
+            "flowId": "893612015733",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015732",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015731",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015730",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015729",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015728",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015727",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015726",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015725",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015724",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015723",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015722",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015721",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015720",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015719",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015718",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015717",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015716",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015715",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015714",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          }
+        ]
+      },
+      "traceId": "84c1c65da54e4cb1",
+      "ts": 1796106411354,
+      "success": true
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows?kind=POINT&page=2&snapshotMaxId=893612015733&cursorBeforeId=893612015714",
+    "response": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "page": 2,
+        "pageSize": 20,
+        "total": 45,
+        "snapshotMaxId": "893612015733",
+        "nextCursor": "893612015694",
+        "hasMore": true,
+        "records": [
+          {
+            "flowId": "893612015713",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015712",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015711",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015710",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015709",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015708",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015707",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015706",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015705",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015704",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015703",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015702",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015701",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015700",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015699",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015698",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015697",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015696",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015695",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015694",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          }
+        ]
+      },
+      "traceId": "749309d2120b4e42",
+      "ts": 1796106411386,
+      "success": true
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows?kind=POINT&page=3&snapshotMaxId=893612015733&cursorBeforeId=893612015694",
+    "response": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "page": 3,
+        "pageSize": 20,
+        "total": 45,
+        "snapshotMaxId": "893612015733",
+        "nextCursor": "893612015689",
+        "hasMore": false,
+        "records": [
+          {
+            "flowId": "893612015693",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015692",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015691",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015690",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015689",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          }
+        ]
+      },
+      "traceId": "15bdbb93889d4853",
+      "ts": 1796106411399,
+      "success": true
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows/POINT/893612015713/source",
+    "response": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "type": "ORDER",
+        "businessNo": "M12O893612015688",
+        "canOpen": true,
+        "reason": null,
+        "orderNo": "M12O893612015688"
+      },
+      "traceId": "e81fd86128074119",
+      "ts": 1796106411414,
+      "success": true
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows/POINT/893612015693/source",
+    "response": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "type": "ORDER",
+        "businessNo": "M12O893612015688",
+        "canOpen": true,
+        "reason": null,
+        "orderNo": "M12O893612015688"
+      },
+      "traceId": "c78a12412c4542d0",
+      "ts": 1796106411423,
+      "success": true
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows?kind=POINT",
+    "response": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "page": 1,
+        "pageSize": 20,
+        "total": 46,
+        "snapshotMaxId": "893612015734",
+        "nextCursor": "893612015715",
+        "hasMore": true,
+        "records": [
+          {
+            "flowId": "893612015734",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T14:26:51.372+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015733",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015732",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015731",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015730",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015729",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015728",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015727",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015726",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015725",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015724",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015723",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015722",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015721",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015720",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015719",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015718",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015717",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015716",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          },
+          {
+            "flowId": "893612015715",
+            "kind": "POINT",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T08:00+08:00",
+            "amount": 10,
+            "beforeBalance": 0,
+            "afterBalance": 10,
+            "unit": "POINT",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          }
+        ]
+      },
+      "traceId": "b98e4f351ce04c80",
+      "ts": 1796106411437,
+      "success": true
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows/POINT/893612015689/source",
+    "response": {
+      "code": 404,
+      "msg": "流水不存在或不可访问",
+      "data": null,
+      "traceId": "22da8243c9084cab",
+      "ts": 1796106411447,
+      "success": false
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows?kind=POINT&page=2",
+    "response": {
+      "code": 1000,
+      "msg": "分页或日期范围",
+      "data": null,
+      "traceId": "b58be83302384ead",
+      "ts": 1796106411481,
+      "success": false
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows?kind=POINT&memberId=893612015680",
+    "response": {
+      "code": 1000,
+      "msg": "未知查询字段",
+      "data": null,
+      "traceId": "26922a93abd149f4",
+      "ts": 1796106411489,
+      "success": false
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows?kind=POINT&dateStart=2026-12-01",
+    "response": {
+      "code": 1000,
+      "msg": "分页或日期范围",
+      "data": null,
+      "traceId": "d793b5514e8b44b9",
+      "ts": 1796106411498,
+      "success": false
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows?kind=POINT&dateStart=2020-01-01&dateEnd=2020-01-01",
+    "response": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "page": 1,
+        "pageSize": 20,
+        "total": 0,
+        "snapshotMaxId": "893612015734",
+        "nextCursor": null,
+        "hasMore": false,
+        "records": []
+      },
+      "traceId": "71a3eaf203c74239",
+      "ts": 1796106411508,
+      "success": true
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows?kind=GROWTH",
+    "response": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "page": 1,
+        "pageSize": 20,
+        "total": 1,
+        "snapshotMaxId": "893612015736",
+        "nextCursor": "893612015736",
+        "hasMore": false,
+        "records": [
+          {
+            "flowId": "893612015736",
+            "kind": "GROWTH",
+            "bizType": 1,
+            "bizNo": "M12O893612015688",
+            "occurredAt": "2026-12-01T14:26:51.606+08:00",
+            "amount": 7,
+            "beforeBalance": 11,
+            "afterBalance": 18,
+            "unit": "GROWTH",
+            "remark": null,
+            "source": {
+              "type": "ORDER",
+              "businessNo": "M12O893612015688",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": "M12O893612015688"
+            }
+          }
+        ]
+      },
+      "traceId": "ddb5ffef31924ebe",
+      "ts": 1796106411613,
+      "success": true
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows?kind=PRINCIPAL",
+    "response": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "page": 1,
+        "pageSize": 20,
+        "total": 1,
+        "snapshotMaxId": "893612015738",
+        "nextCursor": "893612015738",
+        "hasMore": false,
+        "records": [
+          {
+            "flowId": "893612015738",
+            "kind": "PRINCIPAL",
+            "bizType": 1,
+            "bizNo": "M12RC893612015737",
+            "occurredAt": "2026-12-01T14:26:51.640+08:00",
+            "amount": 23,
+            "beforeBalance": 0,
+            "afterBalance": 23,
+            "unit": "FEN",
+            "remark": null,
+            "source": {
+              "type": "RECHARGE",
+              "businessNo": "M12RC893612015737",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": null
+            }
+          }
+        ]
+      },
+      "traceId": "80e7476f799a44e3",
+      "ts": 1796106411647,
+      "success": true
+    }
+  },
+  {
+    "path": "/mini/member/asset-flows?kind=GIFT",
+    "response": {
+      "code": 0,
+      "msg": "ok",
+      "data": {
+        "page": 1,
+        "pageSize": 20,
+        "total": 1,
+        "snapshotMaxId": "893612015739",
+        "nextCursor": "893612015739",
+        "hasMore": false,
+        "records": [
+          {
+            "flowId": "893612015739",
+            "kind": "GIFT",
+            "bizType": 1,
+            "bizNo": "M12RC893612015737",
+            "occurredAt": "2026-12-01T14:26:51.658+08:00",
+            "amount": 23,
+            "beforeBalance": 0,
+            "afterBalance": 23,
+            "unit": "FEN",
+            "remark": null,
+            "source": {
+              "type": "RECHARGE",
+              "businessNo": "M12RC893612015737",
+              "canOpen": true,
+              "reason": null,
+              "orderNo": null
+            }
+          }
+        ]
+      },
+      "traceId": "5362194728664bad",
+      "ts": 1796106411665,
+      "success": true
+    }
+  }
+]

@@ -1,0 +1,434 @@
+{
+  "cycleId": "DEV-AUDIT-20261129-01",
+  "head": "c242717a238699c0051e0eebddf9bf4dbb1c0f64",
+  "entryManifestSha256": "9c81fad075bdc44020ab595a9275af3a37724aa1b3ff94e191dba80378e00c19",
+  "files": [
+    {
+      "path": "dining-miniapp/package.json",
+      "sha256": "a441945ab58d14227ecf4e04683ac62d93343f2043c61d1c486600a1af46be79",
+      "entrySha256": "f6db5d1b584b39b91f564647332a247238aa3e952132d70ebddf4cea4912acc9",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/scripts/gen_tabbar_icons.py",
+      "sha256": "571ce29dd18069343be7c8078d1fdbcf078ccf9074c33a9050a65da4699e39b6",
+      "entrySha256": null,
+      "entryComparison": "not-listed"
+    },
+    {
+      "path": "dining-miniapp/scripts/postbuild.js",
+      "sha256": "0c68a6faa2a6b89d0b10090fb24e1a3fd9672da595831969e94c57e354d83b51",
+      "entrySha256": null,
+      "entryComparison": "not-listed"
+    },
+    {
+      "path": "dining-miniapp/scripts/test-cart-member-identity.mjs",
+      "sha256": "ea2111dc3e4fd55db40afed0b7d19e6c711717891eb66e1abfe2eca41d8ce594",
+      "entrySha256": null,
+      "entryComparison": "not-listed"
+    },
+    {
+      "path": "dining-miniapp/scripts/test-list-pagination.mjs",
+      "sha256": "18ba6528d0cfc3223155dd21603c08a687ed291923418b7c31375ca52f9a5043",
+      "entrySha256": null,
+      "entryComparison": "not-listed"
+    },
+    {
+      "path": "dining-miniapp/scripts/test-member-consent.mjs",
+      "sha256": "08a6473267344775fd68886af9e86238210472f44018e409780d6a3976dd8536",
+      "entrySha256": null,
+      "entryComparison": "not-listed"
+    },
+    {
+      "path": "dining-miniapp/scripts/test-order-payment-display.mjs",
+      "sha256": "6de5c004ff1b249de49350eff78c07f0a09d475977fe7acbf696eed6ca50ba55",
+      "entrySha256": "b9cddba54c7ebf3d9bb681ce984c280770695170589416df74edea4be9e36d2f",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/scripts/test-order-quote-recovery.mjs",
+      "sha256": "1dbbdfb28ed1c8e219818c7ae17d6666669a105e1f62ce1a3bfe31de2eb89a35",
+      "entrySha256": null,
+      "entryComparison": "not-listed"
+    },
+    {
+      "path": "dining-miniapp/scripts/test-session-recovery.mjs",
+      "sha256": "82a26d21de49f43cfe7eeff247ac22e84b33453d271bf07dd9864e82cf049ed0",
+      "entrySha256": null,
+      "entryComparison": "not-listed"
+    },
+    {
+      "path": "dining-miniapp/scripts/test-settlement-rules.mjs",
+      "sha256": "f33c03cdbcbeb1801045098729d7b023753f9be2d5552d22308f00ccd307a6b2",
+      "entrySha256": null,
+      "entryComparison": "not-listed"
+    },
+    {
+      "path": "dining-miniapp/scripts/test-shop-context-races.mjs",
+      "sha256": "8df6a192572bdff6c983b5d6be2c9b64d8e44607e6af60db3fe6d763e2ab7cc2",
+      "entrySha256": "a184ac1d329954cdce223686e52cf37e3cdcab9ae92864e4aa6395cc6ae41712",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/scripts/test-shop-lifecycle.mjs",
+      "sha256": "921613c7e4588818d6a432b4dd60c776afc7891f0effc557e715f48d63638031",
+      "entrySha256": null,
+      "entryComparison": "not-listed"
+    },
+    {
+      "path": "dining-miniapp/src/App.vue",
+      "sha256": "65b4a4f986dce43df6eb6d903e4674559931fa135fc5fb42fd6ca4126c81911b",
+      "entrySha256": "65b4a4f986dce43df6eb6d903e4674559931fa135fc5fb42fd6ca4126c81911b",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/api/config.js",
+      "sha256": "d0a86203c6ca5c1c9fb4d47b0fd114e3502f9c83bdc440f911826074411ffeb3",
+      "entrySha256": "d0a86203c6ca5c1c9fb4d47b0fd114e3502f9c83bdc440f911826074411ffeb3",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/api/http.js",
+      "sha256": "82f95cdc1ec2ae123311cbe570f7483a2ef341de174fa39a5680557b025410ec",
+      "entrySha256": "82f95cdc1ec2ae123311cbe570f7483a2ef341de174fa39a5680557b025410ec",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/api/mini.js",
+      "sha256": "5f316a123379a191977dffd0dec7f025fb1d088a5cb45c2230ffef6db6372acc",
+      "entrySha256": "bc451fc351b6914766887c519d045cbcf16f5f4f8b6ab75a3aac6ef02bc626e1",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/src/api/mock/data.js",
+      "sha256": "7bcf2db582c9b320b4160ce4a0434db2963b2cbe70a9546f3f56609dcb103f13",
+      "entrySha256": "7bcf2db582c9b320b4160ce4a0434db2963b2cbe70a9546f3f56609dcb103f13",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/api/mock/index.js",
+      "sha256": "ace9d6b44e03eb8d4bef612406a932689e2ee981aa9933a24e3a90f2c4a3e300",
+      "entrySha256": "387521bc2609855090493340369b37b1f344e735a3e529a958f9bab1901b139f",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/src/common/addto.js",
+      "sha256": "50e6d38b212f43d39bb5bace3d3f46e4db1cbb07f43930b21daae0ba468faf11",
+      "entrySha256": "50e6d38b212f43d39bb5bace3d3f46e4db1cbb07f43930b21daae0ba468faf11",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/common/allocator.js",
+      "sha256": "cf39e038cd1c7a21975bde8ce9445679d19a7e26b37d217df4ac66c64bab92df",
+      "entrySha256": "cf39e038cd1c7a21975bde8ce9445679d19a7e26b37d217df4ac66c64bab92df",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/common/coupon.js",
+      "sha256": "354dfec71b571246d0758c541dded69ab48a411023f9d04ae3fab9c45992c7b3",
+      "entrySha256": "354dfec71b571246d0758c541dded69ab48a411023f9d04ae3fab9c45992c7b3",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/common/money.js",
+      "sha256": "9962ec88a74cd11acbe11be40580b6feff08361d506cb35b8c7bbee075a7369b",
+      "entrySha256": "9962ec88a74cd11acbe11be40580b6feff08361d506cb35b8c7bbee075a7369b",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/common/order-checkout-recovery.mjs",
+      "sha256": "e26d1a8ac49f737a4dc4a3d33c5f71868e49c91364efea7324f9235eee03ed84",
+      "entrySha256": "e26d1a8ac49f737a4dc4a3d33c5f71868e49c91364efea7324f9235eee03ed84",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/common/order-payment-display.mjs",
+      "sha256": "56da221e2865f441ac4b515491a0ba127bdc63947123e201ebdd4f340f92cad8",
+      "entrySha256": "56da221e2865f441ac4b515491a0ba127bdc63947123e201ebdd4f340f92cad8",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/common/order-quote.mjs",
+      "sha256": "4629fae3753afd5cb1f60208e7c14e4b61a0ffa0d3d79400efd9a4757d2f58cb",
+      "entrySha256": "4629fae3753afd5cb1f60208e7c14e4b61a0ffa0d3d79400efd9a4757d2f58cb",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/common/pagination.mjs",
+      "sha256": "515e494a4a51f2f8cd2d32bf8ded60c371a9a00070a5c66b80253d161ddb72a3",
+      "entrySha256": null,
+      "entryComparison": "not-listed"
+    },
+    {
+      "path": "dining-miniapp/src/common/payment.js",
+      "sha256": "70a13378572da337f73e045164fbe14051a9a6d83f4b405d477fcc8c9a0cbc5b",
+      "entrySha256": "70a13378572da337f73e045164fbe14051a9a6d83f4b405d477fcc8c9a0cbc5b",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/common/privacy.js",
+      "sha256": "322ce5722a7c18e21a55b330c04728cd032eafddcdab6e6a63c1b85745875aa1",
+      "entrySha256": "322ce5722a7c18e21a55b330c04728cd032eafddcdab6e6a63c1b85745875aa1",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/common/recharge-recovery.mjs",
+      "sha256": "5620523177481415cd3fa1e24a8e37132a901b3ddc133d82ed76213f420e0ec1",
+      "entrySha256": "5620523177481415cd3fa1e24a8e37132a901b3ddc133d82ed76213f420e0ec1",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/common/service-status-page.js",
+      "sha256": "0de1f729f51a7a301fe30cc6c1ca3a305e943d536a6b7a875f6b3eb9b2a5b7f0",
+      "entrySha256": "0de1f729f51a7a301fe30cc6c1ca3a305e943d536a6b7a875f6b3eb9b2a5b7f0",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/common/settlement.js",
+      "sha256": "bdbec49ddf59821e2bd4e8c531e95baea338014673c72ba637740f20085c4ea8",
+      "entrySha256": "0a81bb277fc8706d0ff1ff01f32319880faa9007e584f8cdc19d8216b341b4a9",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/src/common/shop-sales.mjs",
+      "sha256": "4baed5a996a467e4d55ee94239fe62d18202a6b45f0066f70d1fb43475477283",
+      "entrySha256": "4baed5a996a467e4d55ee94239fe62d18202a6b45f0066f70d1fb43475477283",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/components/cart-bar.vue",
+      "sha256": "ccb9bbb613a01794aacdc58cdd99cb953b6d7a695ef4ed838dc84ef6a4bd39fa",
+      "entrySha256": "ccb9bbb613a01794aacdc58cdd99cb953b6d7a695ef4ed838dc84ef6a4bd39fa",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/components/dish-thumb.vue",
+      "sha256": "6f5832d47f9bb8121f30ece5cebb37f14bf5c2fb364e4a72a6af695905c02285",
+      "entrySha256": "6f5832d47f9bb8121f30ece5cebb37f14bf5c2fb364e4a72a6af695905c02285",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/components/qty-stepper.vue",
+      "sha256": "35263f08f91f192ee4b68648d8deb219860b914b61ca4b3ae4e1b2c208e52226",
+      "entrySha256": "35263f08f91f192ee4b68648d8deb219860b914b61ca4b3ae4e1b2c208e52226",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/components/service-notice.vue",
+      "sha256": "fcd78ef2d97bdff87e6bdf0eca975d3e5a9cff2e82703a05f160496e0372e8c5",
+      "entrySha256": "fcd78ef2d97bdff87e6bdf0eca975d3e5a9cff2e82703a05f160496e0372e8c5",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/config/features.js",
+      "sha256": "62c56aa323ee3e3773e740677602eac9a6ddc22a21bfc6da14a050a4f8628886",
+      "entrySha256": "62c56aa323ee3e3773e740677602eac9a6ddc22a21bfc6da14a050a4f8628886",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/main.js",
+      "sha256": "0e8db4d0e9db57939b13024da09c599fd1fe0d431cc9500b4031234b95f94540",
+      "entrySha256": "0e8db4d0e9db57939b13024da09c599fd1fe0d431cc9500b4031234b95f94540",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/manifest.json",
+      "sha256": "9f599756b7af9714990fb8f1fa2413ca63ced7abd20a5b01d7ab2556480ef686",
+      "entrySha256": "9f599756b7af9714990fb8f1fa2413ca63ced7abd20a5b01d7ab2556480ef686",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/pages/agreement/index.vue",
+      "sha256": "f4e5b21851ab5be60a27350ce1f122368aad0569d6f6bccaeb1d448d87806bc3",
+      "entrySha256": "f4e5b21851ab5be60a27350ce1f122368aad0569d6f6bccaeb1d448d87806bc3",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/pages/blocked/index.vue",
+      "sha256": "2ebb9a830bee8e36021cf1f7becd9fce1ef60d195a207c25ed31e14935f54e9f",
+      "entrySha256": "2ebb9a830bee8e36021cf1f7becd9fce1ef60d195a207c25ed31e14935f54e9f",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/pages/cart/index.vue",
+      "sha256": "a9a65a286350a8e5626de7f6bad18968501d8f54a7f6e6ee018b28291b9e1129",
+      "entrySha256": "64492729278647e3bab18a127c797b6a447d8799f3526418349159b085c342c5",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/src/pages/confirm/index.vue",
+      "sha256": "0805152e060e7a9aa28710d1ae0a2f1ca52629d460e8457637f2173f717b4d11",
+      "entrySha256": "0805152e060e7a9aa28710d1ae0a2f1ca52629d460e8457637f2173f717b4d11",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/pages/coupon/index.vue",
+      "sha256": "33d51e6da7a5d21280d572a8b89c44de7b77b454c5e4dc6f74801bc8a055d3ab",
+      "entrySha256": "07da0f13e32610b16d977505d6c7ddc663748d0119373032d825c4e99dc040ce",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/src/pages/growth/index.vue",
+      "sha256": "68583a79256f30bd80cce599b52767568ac0273099ddbfe90bb42d93d6758d49",
+      "entrySha256": "68583a79256f30bd80cce599b52767568ac0273099ddbfe90bb42d93d6758d49",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/pages/home/index.vue",
+      "sha256": "4865bcbbec83f71e046f0863f097f28778fb22d777544fcb070271b51406e398",
+      "entrySha256": "4865bcbbec83f71e046f0863f097f28778fb22d777544fcb070271b51406e398",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/pages/member/index.vue",
+      "sha256": "76485ec19794b7e221266dff4ec0bd92c713305fc226c22d1a5e16505a535887",
+      "entrySha256": "92a37d7291ab03edb25660d2afff832c9c116188a7585bac5e3422c9a1779191",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/src/pages/menu/index.vue",
+      "sha256": "c9469279b4c8b155a74a7ef876812969fa8f1427ed851747ccd1d44f6ee780b7",
+      "entrySha256": "c9469279b4c8b155a74a7ef876812969fa8f1427ed851747ccd1d44f6ee780b7",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/pages/order/index.vue",
+      "sha256": "14434543fc8b1d5fd4e8a7db386b2a90becea16a1a8c3ecba5e4ab08b7a71011",
+      "entrySha256": "14434543fc8b1d5fd4e8a7db386b2a90becea16a1a8c3ecba5e4ab08b7a71011",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/pages/order/list.vue",
+      "sha256": "ef360e3952a3bdf271725d02cec6fa8fd0c814bd213c647fd840a52777a03ea4",
+      "entrySha256": "872b37278fded970a49a3a67607252df02ce2108d3f60920ee2941df4b220e72",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/src/pages/payok/index.vue",
+      "sha256": "b132b53c9c05bb1d651202cb9130a4ca95903e13878dc2149ce9f6479d00758a",
+      "entrySha256": "b132b53c9c05bb1d651202cb9130a4ca95903e13878dc2149ce9f6479d00758a",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/pages/people/index.vue",
+      "sha256": "37fa8d8a6b0f3d22bea6c3730830948c3df23caefbaa8a292e0aad77cc27582a",
+      "entrySha256": "37fa8d8a6b0f3d22bea6c3730830948c3df23caefbaa8a292e0aad77cc27582a",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/pages/point/index.vue",
+      "sha256": "0833db0ad64c6d768057738a9b64867b00d1c700e91ea9be762f60cea7d04646",
+      "entrySha256": "2920e4b49ad9e711db99b428475821a2ab658c435c40933b65dc17be0a19f93b",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/src/pages/stored/index.vue",
+      "sha256": "b3ffe2295ce7ea0d30b69672f2716a6ddba7780d28f790adb06de2a12bc9495b",
+      "entrySha256": "b3ffe2295ce7ea0d30b69672f2716a6ddba7780d28f790adb06de2a12bc9495b",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/pages.json",
+      "sha256": "087a754522b21e52a04719ae7e8427019f1c424b93be088c30abeafa0f2e977c",
+      "entrySha256": "087a754522b21e52a04719ae7e8427019f1c424b93be088c30abeafa0f2e977c",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/shime-uni.d.ts",
+      "sha256": "f452c4b318a5bebc74520ef3ce92f59ef842b2d9968ba49400bd279a55a56089",
+      "entrySha256": "f452c4b318a5bebc74520ef3ce92f59ef842b2d9968ba49400bd279a55a56089",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/sitemap.json",
+      "sha256": "bdc6717afff7aac0dfebae818a6d026ae01147cecf5bb3f644f3871e14825d69",
+      "entrySha256": "bdc6717afff7aac0dfebae818a6d026ae01147cecf5bb3f644f3871e14825d69",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/static/logo.png",
+      "sha256": "46719607502ebe256abff3ee000121c761708258187fb2bd6dac8443845ef32e",
+      "entrySha256": "46719607502ebe256abff3ee000121c761708258187fb2bd6dac8443845ef32e",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/static/tabbar/home-on.png",
+      "sha256": "a23355ddbe2838ec17bcf30a30f9736ce96616ea3cc0c731f76389ea9a8bede9",
+      "entrySha256": "a23355ddbe2838ec17bcf30a30f9736ce96616ea3cc0c731f76389ea9a8bede9",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/static/tabbar/home.png",
+      "sha256": "8db5adb357c95cada25bfd9e23318a2cf37a7c7c457abd1f239d2abefadf6709",
+      "entrySha256": "8db5adb357c95cada25bfd9e23318a2cf37a7c7c457abd1f239d2abefadf6709",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/static/tabbar/menu-on.png",
+      "sha256": "c2eb159a2e816f1f1665f0c7c4d4d669800c83339ba594b8c565e1221b19a494",
+      "entrySha256": "c2eb159a2e816f1f1665f0c7c4d4d669800c83339ba594b8c565e1221b19a494",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/static/tabbar/menu.png",
+      "sha256": "2a1dd89086cd43f5d527a78ce01d7e98f79fb7440cf019e81b3811885bd56908",
+      "entrySha256": "2a1dd89086cd43f5d527a78ce01d7e98f79fb7440cf019e81b3811885bd56908",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/static/tabbar/user-on.png",
+      "sha256": "2e43625430f72de29f82e647f8ad71564c74b9ad9acfa8bce9f861deb63c516f",
+      "entrySha256": "2e43625430f72de29f82e647f8ad71564c74b9ad9acfa8bce9f861deb63c516f",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/static/tabbar/user.png",
+      "sha256": "7cc7fbf8c557fdc80a2fb7abb8177335ddd34f1d0c50e7f7c1bfcc4926fafb33",
+      "entrySha256": "7cc7fbf8c557fdc80a2fb7abb8177335ddd34f1d0c50e7f7c1bfcc4926fafb33",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/store/cart.js",
+      "sha256": "e0f86695708850a7eb72051783d42f17316b6ac1b0d5f4df49a4f77b92e69809",
+      "entrySha256": "c7440af893f19dde282c9109eb5c1a35474ad46afa8afc4f0fba64412b22423c",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/src/store/member.js",
+      "sha256": "ce27a4d98c5be855f09e944cd95875b41ce4c8a8f0c21ab406ffb2a1157ff35c",
+      "entrySha256": "4bbec42278fcb173a18cdddc29130ae4763559587e04db7ea938e4c5618de2c3",
+      "entryComparison": "changed"
+    },
+    {
+      "path": "dining-miniapp/src/store/shop.js",
+      "sha256": "3834c5e9d44761092b9cebe734489ba27f9529acd9a5107701ddb561ed9a9069",
+      "entrySha256": "3834c5e9d44761092b9cebe734489ba27f9529acd9a5107701ddb561ed9a9069",
+      "entryComparison": "same"
+    },
+    {
+      "path": "dining-miniapp/src/uni.scss",
+      "sha256": "e55f937f6f6ecfdfea81f4f7676db80d8ace35ae20b7d12004e5469ec59fe867",
+      "entrySha256": "e55f937f6f6ecfdfea81f4f7676db80d8ace35ae20b7d12004e5469ec59fe867",
+      "entryComparison": "same"
+    }
+  ],
+  "authorChangedPaths": [
+    "dining-miniapp/package.json",
+    "dining-miniapp/scripts/test-cart-member-identity.mjs",
+    "dining-miniapp/scripts/test-list-pagination.mjs",
+    "dining-miniapp/scripts/test-order-payment-display.mjs",
+    "dining-miniapp/scripts/test-settlement-rules.mjs",
+    "dining-miniapp/scripts/test-shop-context-races.mjs",
+    "dining-miniapp/src/api/mini.js",
+    "dining-miniapp/src/api/mock/index.js",
+    "dining-miniapp/src/common/pagination.mjs",
+    "dining-miniapp/src/common/settlement.js",
+    "dining-miniapp/src/pages/cart/index.vue",
+    "dining-miniapp/src/pages/coupon/index.vue",
+    "dining-miniapp/src/pages/member/index.vue",
+    "dining-miniapp/src/pages/order/list.vue",
+    "dining-miniapp/src/pages/point/index.vue",
+    "dining-miniapp/src/store/cart.js",
+    "dining-miniapp/src/store/member.js"
+  ]
+}

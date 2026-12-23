@@ -1,0 +1,74 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dining-saas
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # ⚠️ characterEncoding 必须是 Java 字符集名 UTF-8，
+    #    写成 MySQL 侧的 utf8mb4 会让驱动报 "Unsupported character encoding"
+    url: jdbc:mysql://127.0.0.1:3306/dining_saas?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+
+dining:
+  mini:
+    platform-appid: ${DINING_PLATFORM_APPID:}
+    platform-app-secret: ${DINING_PLATFORM_APP_SECRET:}
+    published-version: ${DINING_PLATFORM_PUBLISHED_VERSION:}
+    # 登录网关必须明确选择；空值不装配登录网关，避免漏配时接受假身份。
+    # 仅本地开发可显式设 DINING_MINI_GATEWAY=stub；真实登录设 http。prod 守卫拒绝 stub。
+    gateway: ${DINING_MINI_GATEWAY:}
+  pay:
+    partner:
+      enabled: ${DINING_PAY_PARTNER_ENABLED:false}
+      mch-id: ${DINING_PAY_PARTNER_MCH_ID:}
+      appid: ${DINING_PAY_PARTNER_APPID:}
+      api-v3-key: ${DINING_PAY_PARTNER_API_V3_KEY:}
+      private-key: ${DINING_PAY_PARTNER_PRIVATE_KEY:}
+      certificate-serial: ${DINING_PAY_PARTNER_CERTIFICATE_SERIAL:}
+      wechat-public-key: ${DINING_PAY_PARTNER_WECHAT_PUBLIC_KEY:}
+      wechat-serial: ${DINING_PAY_PARTNER_WECHAT_SERIAL:}
+      settlement-id: ${DINING_PAY_PARTNER_SETTLEMENT_ID:}
+      qualification-type: ${DINING_PAY_PARTNER_QUALIFICATION_TYPE:}
+      # product-authorizations is supplied by a protected server config file.
+    # ⚠️ 商户支付密钥（APIv3 / 证书私钥）的落库主密钥，Base64 编码 32 字节。
+    #    生产必须用环境变量 DINING_MASTER_KEY 覆盖，否则密钥等同明文。
+    #    生成：openssl rand -base64 32
+    #    下面是内置开发密钥，启动时会在日志里报 ERROR；上线前务必覆盖
+    master-key: ${DINING_MASTER_KEY:vhCl04PTdGaBwCcBbGTnWdT0tabWRaYrTXPBnk9QoHA=}
+    # 支付网关实现：默认走真实 HTTP；配 stub 用假网关（仅测试环境）
+    # ⚠️ 默认值必须是 http 或 stub，不能留空串：属性一旦存在（哪怕是空串），
+    #    HttpWxPayGateway 的 matchIfMissing=true 就不再生效，stub 也匹配不上，
+    #    结果两个支付网关都不装配 → 启动时缺 WxPayGateway bean 直接失败。
+    gateway: ${DINING_PAY_GATEWAY:http}
+    # ⚠️ 回调地址前缀（公网可达），用于生成 notify_url —— 配错了收不到支付结果
+    public-base-url: ${DINING_PUBLIC_BASE_URL:https://api.yourdomain.com}
+  jwt:
+    # ⚠️ 生产必须用随机值，至少 32 字节（HMAC-SHA256 硬要求）
+    secret: ${JWT_SECRET:change-me-please-32bytes-at-least-xxxxxxxx}
+    expire-minutes: 1440
+  snowflake:
+    # ⚠️ 多机部署时每台机器必须不同，否则 ID 会撞
+    worker-id: ${WORKER_ID:0}
+    datacenter-id: ${DATACENTER_ID:0}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    local-cache-scope: STATEMENT
+    # 开发期打开，能看到 SQL 里是否真的带上了 merchant_id
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+
+logging:
+  level:
+    com.dining.saas: debug

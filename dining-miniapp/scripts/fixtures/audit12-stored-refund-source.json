@@ -1,0 +1,146 @@
+{
+  "freshSegments" : [ {
+    "seq" : 1,
+    "recharge_no" : "MR12RC897118672761",
+    "amount" : 100,
+    "status" : 1,
+    "channel_status" : "SUCCESS",
+    "channel_confirmed_at" : [ 2026, 12, 1, 12, 0 ]
+  }, {
+    "seq" : 2,
+    "recharge_no" : "MR12RC897118672766",
+    "amount" : 200,
+    "status" : 2,
+    "channel_status" : "CLOSED",
+    "channel_confirmed_at" : null
+  } ],
+  "member" : 897118672744,
+  "merchant" : 897118672743,
+  "refundNo" : "SR4b4b33d3ee58a64d4153",
+  "boundary" : "Seeded paid recharge/payment fixtures; real public StoredValueService refund and signed localhost callbacks generate debit/restoration. No real channel call.",
+  "restoredSource" : {
+    "type" : "STORED_REFUND",
+    "businessNo" : "SR4b4b33d3ee58a64d4153",
+    "canOpen" : true,
+    "reason" : null,
+    "orderNo" : null,
+    "detail" : {
+      "unit" : "FEN",
+      "refundNo" : "SR4b4b33d3ee58a64d4153",
+      "refundAmount" : 300,
+      "status" : 2,
+      "createdAt" : "2026-12-01T17:51:19.183+08:00",
+      "refundedAt" : null,
+      "flow" : {
+        "flowId" : "121307154474958848",
+        "amount" : 200,
+        "beforeBalance" : 0,
+        "afterBalance" : 200,
+        "occurredAt" : "2026-12-01T17:51:19.405+08:00",
+        "effect" : "CLOSED_RESTORE",
+        "segmentSeq" : 2
+      },
+      "segments" : [ {
+        "seq" : 1,
+        "rechargeNo" : "MR12RC897118672761",
+        "amount" : 100,
+        "status" : 1,
+        "channelStatus" : "SUCCESS",
+        "channelConfirmedAt" : "2026-12-01T12:00+08:00"
+      }, {
+        "seq" : 2,
+        "rechargeNo" : "MR12RC897118672766",
+        "amount" : 200,
+        "status" : 2,
+        "channelStatus" : "CLOSED",
+        "channelConfirmedAt" : null
+      } ],
+      "integrity" : "COMPLETE"
+    }
+  },
+  "adminSource" : {
+    "type" : "STORED_REFUND",
+    "businessNo" : "SR4b4b33d3ee58a64d4153",
+    "canOpen" : true,
+    "reason" : null,
+    "orderNo" : null,
+    "detail" : {
+      "unit" : "FEN",
+      "refundNo" : "SR4b4b33d3ee58a64d4153",
+      "refundAmount" : 300,
+      "status" : 2,
+      "createdAt" : "2026-12-01T17:51:19.183+08:00",
+      "refundedAt" : null,
+      "flow" : {
+        "flowId" : "121307154474958848",
+        "amount" : 200,
+        "beforeBalance" : 0,
+        "afterBalance" : 200,
+        "occurredAt" : "2026-12-01T17:51:19.405+08:00",
+        "effect" : "CLOSED_RESTORE",
+        "segmentSeq" : 2
+      },
+      "segments" : [ {
+        "seq" : 1,
+        "rechargeNo" : "MR12RC897118672761",
+        "amount" : 100,
+        "status" : 1,
+        "channelStatus" : "SUCCESS",
+        "channelConfirmedAt" : "2026-12-01T12:00+08:00"
+      }, {
+        "seq" : 2,
+        "rechargeNo" : "MR12RC897118672766",
+        "amount" : 200,
+        "status" : 2,
+        "channelStatus" : "CLOSED",
+        "channelConfirmedAt" : null
+      } ],
+      "integrity" : "COMPLETE"
+    }
+  },
+  "freshAccount" : {
+    "balance" : 200,
+    "gift_balance" : 0,
+    "version" : 2
+  },
+  "debitSource" : {
+    "type" : "STORED_REFUND",
+    "businessNo" : "SR4b4b33d3ee58a64d4153",
+    "canOpen" : true,
+    "reason" : null,
+    "orderNo" : null,
+    "detail" : {
+      "unit" : "FEN",
+      "refundNo" : "SR4b4b33d3ee58a64d4153",
+      "refundAmount" : 300,
+      "status" : 2,
+      "createdAt" : "2026-12-01T17:51:19.183+08:00",
+      "refundedAt" : null,
+      "flow" : {
+        "flowId" : "121307153527046144",
+        "amount" : -300,
+        "beforeBalance" : 300,
+        "afterBalance" : 0,
+        "occurredAt" : "2026-12-01T17:51:19.180+08:00",
+        "effect" : "REFUND_DEBIT",
+        "segmentSeq" : null
+      },
+      "segments" : [ {
+        "seq" : 1,
+        "rechargeNo" : "MR12RC897118672761",
+        "amount" : 100,
+        "status" : 1,
+        "channelStatus" : "SUCCESS",
+        "channelConfirmedAt" : "2026-12-01T12:00+08:00"
+      }, {
+        "seq" : 2,
+        "rechargeNo" : "MR12RC897118672766",
+        "amount" : 200,
+        "status" : 2,
+        "channelStatus" : "CLOSED",
+        "channelConfirmedAt" : null
+      } ],
+      "integrity" : "COMPLETE"
+    }
+  }
+}

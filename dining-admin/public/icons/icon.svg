@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"
+     role="img" aria-label="店小管 · 商户后台">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0"   stop-color="#FF9560"/>
+      <stop offset=".6"  stop-color="#FF6B35"/>
+      <stop offset="1"   stop-color="#E85520"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 底板：rx=112（any 版）。导出 maskable 时把 rx 改成 0 -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- 热气：两条 S 曲线，18px 圆头描边（导出小尺寸版时整组删除） -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round">
+    <path d="M200 234c0-24 28-24 28-48s-28-24-28-48"/>
+    <path d="M312 234c0-24-28-24-28-48s28-24 28-48"/>
+  </g>
+
+  <!-- 碗沿：248×22 胶囊 -->
+  <rect x="132" y="254" width="248" height="22" rx="11" fill="#FFFFFF"/>
+
+  <!-- 碗身：半径 104 的下半圆（sweep-flag=0 → y 轴向下时的下半圆） -->
+  <path d="M152 278a104 104 0 0 0 208 0Z" fill="#FFFFFF"/>
+</svg>

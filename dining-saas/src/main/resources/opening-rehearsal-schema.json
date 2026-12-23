@@ -1,0 +1,423 @@
+{
+  "shop_rehearsal": {
+    "columns": {
+      "id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "trial_no": {
+        "type": "varchar(64)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "merchant_id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "shop_id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "contract_version": {
+        "type": "int",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "version": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "stage": {
+        "type": "varchar(32)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "scenario": {
+        "type": "varchar(32)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "simulation_only": {
+        "type": "tinyint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "check_run_id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "checker_version": {
+        "type": "varchar(64)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "profile_version": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "source_versions_json": {
+        "type": "json",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "item_snapshot_json": {
+        "type": "json",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "table_snapshot_json": {
+        "type": "json",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "fulfillment_mode": {
+        "type": "varchar(16)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "simulated_paid": {
+        "type": "tinyint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "simulated_refunded": {
+        "type": "tinyint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "created_by": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "created_at": {
+        "type": "datetime(3)",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "updated_at": {
+        "type": "datetime(3)",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "definition_hash": {
+        "type": "char(64)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "state_hash": {
+        "type": "char(64)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      }
+    },
+    "indexes": {
+      "PRIMARY": {
+        "nonUnique": 0,
+        "columns": [
+          "id"
+        ]
+      },
+      "uk_rehearsal_no": {
+        "nonUnique": 0,
+        "columns": [
+          "trial_no"
+        ]
+      },
+      "idx_rehearsal_shop": {
+        "nonUnique": 1,
+        "columns": [
+          "merchant_id",
+          "shop_id",
+          "created_at",
+          "id"
+        ]
+      },
+      "idx_rehearsal_stage": {
+        "nonUnique": 1,
+        "columns": [
+          "merchant_id",
+          "shop_id",
+          "stage",
+          "created_at",
+          "id"
+        ]
+      }
+    }
+  },
+  "shop_rehearsal_event": {
+    "columns": {
+      "id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "merchant_id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "shop_id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "rehearsal_id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "seq": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "contract_version": {
+        "type": "int",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "action": {
+        "type": "varchar(32)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "from_stage": {
+        "type": "varchar(32)",
+        "nullable": "YES",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "to_stage": {
+        "type": "varchar(32)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "request_id": {
+        "type": "varchar(64)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "actor_id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "outcome": {
+        "type": "varchar(32)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "created_at": {
+        "type": "datetime(3)",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "input_hash": {
+        "type": "char(64)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "result_json": {
+        "type": "json",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "result_hash": {
+        "type": "char(64)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      }
+    },
+    "indexes": {
+      "PRIMARY": {
+        "nonUnique": 0,
+        "columns": [
+          "id"
+        ]
+      },
+      "uk_rehearsal_seq": {
+        "nonUnique": 0,
+        "columns": [
+          "merchant_id",
+          "rehearsal_id",
+          "seq"
+        ]
+      },
+      "idx_rehearsal_event_shop": {
+        "nonUnique": 1,
+        "columns": [
+          "merchant_id",
+          "shop_id",
+          "rehearsal_id",
+          "id"
+        ]
+      }
+    }
+  },
+  "opening_request": {
+    "columns": {
+      "id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "merchant_id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "actor_type": {
+        "type": "varchar(16)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "actor_id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "shop_id": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "operation": {
+        "type": "varchar(32)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "request_id": {
+        "type": "varchar(64)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "payload_hash": {
+        "type": "char(64)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "contract_version": {
+        "type": "int",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "input_json": {
+        "type": "json",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "resource_id": {
+        "type": "varchar(64)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "resource_version": {
+        "type": "bigint",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "result_json": {
+        "type": "json",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      },
+      "result_hash": {
+        "type": "char(64)",
+        "nullable": "NO",
+        "charset": "ascii",
+        "collation": "ascii_bin"
+      },
+      "completed_at": {
+        "type": "datetime(3)",
+        "nullable": "NO",
+        "charset": null,
+        "collation": null
+      }
+    },
+    "indexes": {
+      "PRIMARY": {
+        "nonUnique": 0,
+        "columns": [
+          "id"
+        ]
+      },
+      "uk_opening_request": {
+        "nonUnique": 0,
+        "columns": [
+          "merchant_id",
+          "actor_type",
+          "actor_id",
+          "operation",
+          "request_id"
+        ]
+      },
+      "idx_opening_request_shop": {
+        "nonUnique": 1,
+        "columns": [
+          "merchant_id",
+          "shop_id",
+          "completed_at",
+          "id"
+        ]
+      }
+    }
+  }
+}

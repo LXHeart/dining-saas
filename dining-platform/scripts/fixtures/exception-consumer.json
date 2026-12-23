@@ -1,0 +1,445 @@
+{
+  "adminCase": {
+    "caseNo": "EC121285423056130048",
+    "merchantId": "895645503179",
+    "shopId": "895645503181",
+    "sourceType": "REFUND_PLAN",
+    "sourceId": "121285422410207232",
+    "sourceVersion": "d4a2e1d6bcdce870fbe5361b6dd5646b337e8b39b130e75bb5bb315bddc58140",
+    "type": "REFUND_REVIEW",
+    "severity": "CRITICAL",
+    "status": "CLAIMED",
+    "episode": 1,
+    "version": 2,
+    "ownerActorType": "ADMIN",
+    "ownerActorId": "895645503180",
+    "firstSeenAt": "2026-12-01T16:24:53.185",
+    "lastSeenAt": "2026-12-01T16:24:53.185",
+    "claimedAt": "2026-12-01T16:24:53.185",
+    "resolvedAt": null,
+    "source": {
+      "sourceType": "REFUND_PLAN",
+      "sourceId": "121285422410207232",
+      "sourceVersion": "d4a2e1d6bcdce870fbe5361b6dd5646b337e8b39b130e75bb5bb315bddc58140",
+      "merchantId": "895645503179",
+      "shopId": "895645503181",
+      "businessNo": "R6e58173db0c2b5afba6cf320",
+      "occurredAt": "2026-12-01T16:24:58.083",
+      "observedStatus": "REFUND_0",
+      "currentBusinessStatus": "HANDOVER_PENDING",
+      "exceptionCode": "REFUND_REVIEW_REQUIRED",
+      "knownFacts": {
+        "refundNo": "R6e58173db0c2b5afba6cf320",
+        "orderNo": "E12O895645503195",
+        "planVersion": 1,
+        "refundAmount": 500,
+        "cashAmount": 500,
+        "wxpayAmount": 0,
+        "channelStatus": null,
+        "pointRecoveryState": null,
+        "originalActorId": "895645503180",
+        "tableId": null
+      },
+      "unknownFacts": [
+        "CASH_HANDOVER_NOT_CONFIRMED",
+        "ORIGINAL_PLAN_NOT_COMPLETED"
+      ],
+      "traceId": null,
+      "caseNo": "EC121285423056130048",
+      "originalPlan": {
+        "refundNo": "R6e58173db0c2b5afba6cf320",
+        "orderNo": "E12O895645503195",
+        "tableId": null,
+        "planVersion": 1,
+        "executionPhase": "HANDOVER_PENDING",
+        "status": 0,
+        "storedGiftAmount": 0,
+        "pointAmount": 0,
+        "wxpayAmount": 0,
+        "storedPrincipalAmount": 0,
+        "cashAmount": 500,
+        "refundAmount": 500,
+        "confirmedCashAmount": null,
+        "confirmedAt": null,
+        "channelStatus": null,
+        "refundedAt": null,
+        "pointRecoveryState": null,
+        "pointEarnDue": null,
+        "pointEarnBack": 0,
+        "result": null,
+        "cashConfirmationRequired": true,
+        "allowedOperations": [
+          "GET",
+          "CONFIRM"
+        ]
+      },
+      "allowedActions": [
+        {
+          "action": "OPEN_ORIGINAL_REFUND",
+          "method": "GET",
+          "path": "/admin/refund/R6e58173db0c2b5afba6cf320",
+          "businessNo": "R6e58173db0c2b5afba6cf320",
+          "planVersion": 1,
+          "tableId": null,
+          "presentation": "INLINE_ORIGINAL_PLAN",
+          "uiPath": null
+        }
+      ]
+    },
+    "evidence": null,
+    "timeline": [
+      {
+        "actorType": "SYSTEM",
+        "actorId": "0",
+        "action": "OBSERVE",
+        "episode": 1,
+        "beforeVersion": 0,
+        "afterVersion": 1,
+        "content": {
+          "refundNo": "R6e58173db0c2b5afba6cf320",
+          "verified": false,
+          "completedAt": null,
+          "planVersion": 1,
+          "sourceVersion": "d4a2e1d6bcdce870fbe5361b6dd5646b337e8b39b130e75bb5bb315bddc58140",
+          "completionReceiptHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "createdAt": "2026-12-01T16:24:53.185"
+      },
+      {
+        "actorType": "SYSTEM",
+        "actorId": "0",
+        "action": "NOTIFY",
+        "episode": 1,
+        "beforeVersion": 1,
+        "afterVersion": 1,
+        "content": {
+          "level": 0,
+          "recipientActorId": "895645164470",
+          "recipientActorType": "PLATFORM"
+        },
+        "createdAt": "2026-12-01T16:24:53.185"
+      },
+      {
+        "actorType": "ADMIN",
+        "actorId": "895645503180",
+        "action": "CREATE",
+        "episode": 1,
+        "beforeVersion": null,
+        "afterVersion": 1,
+        "content": {
+          "sourceId": "121285422410207232",
+          "sourceType": "REFUND_PLAN"
+        },
+        "createdAt": "2026-12-01T16:24:53.185"
+      },
+      {
+        "actorType": "ADMIN",
+        "actorId": "895645503180",
+        "action": "CLAIM",
+        "episode": 1,
+        "beforeVersion": 1,
+        "afterVersion": 2,
+        "content": {
+          "command": {
+            "reason": null,
+            "requestId": "E12-shortfall-claim-0",
+            "conclusion": null,
+            "targetActorId": null,
+            "expectedVersion": 1,
+            "targetActorType": null
+          },
+          "serverEvidence": {
+            "refundNo": "R6e58173db0c2b5afba6cf320",
+            "verified": false,
+            "completedAt": null,
+            "planVersion": 1,
+            "sourceVersion": "d4a2e1d6bcdce870fbe5361b6dd5646b337e8b39b130e75bb5bb315bddc58140",
+            "completionReceiptHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+          }
+        },
+        "createdAt": "2026-12-01T16:24:53.185"
+      }
+    ],
+    "notices": [
+      {
+        "noticeNo": "EN121285423110656000",
+        "caseNo": "EC121285423056130048",
+        "episode": 1,
+        "type": "REFUND_REVIEW",
+        "severity": "CRITICAL",
+        "channel": "IN_APP",
+        "deliveryState": "QUEUED",
+        "readAt": null,
+        "createdAt": "2026-12-01T16:24:53.185",
+        "deliveredAt": null,
+        "lastErrorCode": null,
+        "level": 0,
+        "title": "REFUND_REVIEW 待核查"
+      },
+      {
+        "noticeNo": "EN121285423135821824",
+        "caseNo": "EC121285423056130048",
+        "episode": 1,
+        "type": "REFUND_REVIEW",
+        "severity": "CRITICAL",
+        "channel": "WECOM",
+        "deliveryState": "NOT_CONFIGURED",
+        "readAt": null,
+        "createdAt": "2026-12-01T16:24:53.185",
+        "deliveredAt": null,
+        "lastErrorCode": "EXTERNAL_CHANNEL_NOT_CONFIGURED",
+        "level": 0,
+        "title": "REFUND_REVIEW 待核查"
+      },
+      {
+        "noticeNo": "EN121285423140016128",
+        "caseNo": "EC121285423056130048",
+        "episode": 1,
+        "type": "REFUND_REVIEW",
+        "severity": "CRITICAL",
+        "channel": "SMS",
+        "deliveryState": "NOT_CONFIGURED",
+        "readAt": null,
+        "createdAt": "2026-12-01T16:24:53.185",
+        "deliveredAt": null,
+        "lastErrorCode": "EXTERNAL_CHANNEL_NOT_CONFIGURED",
+        "level": 0,
+        "title": "REFUND_REVIEW 待核查"
+      },
+      {
+        "noticeNo": "EN121285423144210432",
+        "caseNo": "EC121285423056130048",
+        "episode": 1,
+        "type": "REFUND_REVIEW",
+        "severity": "CRITICAL",
+        "channel": "PHONE",
+        "deliveryState": "NOT_CONFIGURED",
+        "readAt": null,
+        "createdAt": "2026-12-01T16:24:53.185",
+        "deliveredAt": null,
+        "lastErrorCode": "EXTERNAL_CHANNEL_NOT_CONFIGURED",
+        "level": 0,
+        "title": "REFUND_REVIEW 待核查"
+      }
+    ],
+    "notificationConfigGaps": [
+      "EXTERNAL_CHANNEL_NOT_CONFIGURED_WECOM",
+      "EXTERNAL_CHANNEL_NOT_CONFIGURED_SMS",
+      "EXTERNAL_CHANNEL_NOT_CONFIGURED_PHONE"
+    ],
+    "canClose": false
+  },
+  "inlineSource": {
+    "sourceType": "REFUND_PLAN",
+    "sourceId": "121285435764871168",
+    "sourceVersion": "d4a2e1d6bcdce870fbe5361b6dd5646b337e8b39b130e75bb5bb315bddc58140",
+    "merchantId": "895645503204",
+    "shopId": "895645503206",
+    "businessNo": "Rf83c7a1a6f1fddbe65604486",
+    "occurredAt": "2026-12-01T16:25:01.262",
+    "observedStatus": "REFUND_0",
+    "currentBusinessStatus": "HANDOVER_PENDING",
+    "exceptionCode": "REFUND_REVIEW_REQUIRED",
+    "knownFacts": {
+      "refundNo": "Rf83c7a1a6f1fddbe65604486",
+      "orderNo": "E12O895645503232",
+      "planVersion": 1,
+      "refundAmount": 500,
+      "cashAmount": 500,
+      "wxpayAmount": 0,
+      "channelStatus": null,
+      "pointRecoveryState": null,
+      "originalActorId": "895645503205",
+      "tableId": null
+    },
+    "unknownFacts": [
+      "CASH_HANDOVER_NOT_CONFIRMED",
+      "ORIGINAL_PLAN_NOT_COMPLETED"
+    ],
+    "traceId": null,
+    "caseNo": null,
+    "originalPlan": {
+      "refundNo": "Rf83c7a1a6f1fddbe65604486",
+      "orderNo": "E12O895645503232",
+      "tableId": null,
+      "planVersion": 1,
+      "executionPhase": "HANDOVER_PENDING",
+      "status": 0,
+      "storedGiftAmount": 0,
+      "pointAmount": 0,
+      "wxpayAmount": 0,
+      "storedPrincipalAmount": 0,
+      "cashAmount": 500,
+      "refundAmount": 500,
+      "confirmedCashAmount": null,
+      "confirmedAt": null,
+      "channelStatus": null,
+      "refundedAt": null,
+      "pointRecoveryState": null,
+      "pointEarnDue": null,
+      "pointEarnBack": 0,
+      "result": null,
+      "cashConfirmationRequired": true,
+      "allowedOperations": [
+        "GET",
+        "CONFIRM"
+      ]
+    },
+    "allowedActions": [
+      {
+        "action": "OPEN_ORIGINAL_REFUND",
+        "method": "GET",
+        "path": "/admin/refund/Rf83c7a1a6f1fddbe65604486",
+        "businessNo": "Rf83c7a1a6f1fddbe65604486",
+        "planVersion": 1,
+        "tableId": null,
+        "presentation": "INLINE_ORIGINAL_PLAN",
+        "uiPath": null
+      }
+    ]
+  },
+  "inbox": {
+    "total": 1,
+    "records": [
+      {
+        "noticeNo": "EN121285436222050304",
+        "caseNo": "EC121285436196884480",
+        "episode": 1,
+        "type": "REFUND_REVIEW",
+        "severity": "CRITICAL",
+        "channel": "IN_APP",
+        "deliveryState": "DELIVERED",
+        "readAt": null,
+        "createdAt": "2026-12-01T16:24:59.182",
+        "deliveredAt": "2026-12-01T16:24:59.182",
+        "lastErrorCode": null,
+        "level": 0,
+        "title": "REFUND_REVIEW 待核查"
+      }
+    ],
+    "pageSize": 20,
+    "page": 1
+  },
+  "platformCase": {
+    "caseNo": "EC121285436196884480",
+    "merchantId": "895645503204",
+    "shopId": "895645503206",
+    "sourceType": "REFUND_PLAN",
+    "sourceId": "121285435764871168",
+    "sourceVersion": "d4a2e1d6bcdce870fbe5361b6dd5646b337e8b39b130e75bb5bb315bddc58140",
+    "type": "REFUND_REVIEW",
+    "severity": "CRITICAL",
+    "status": "OPEN",
+    "episode": 1,
+    "version": 1,
+    "ownerActorType": null,
+    "ownerActorId": null,
+    "firstSeenAt": "2026-12-01T16:24:59.182",
+    "lastSeenAt": "2026-12-01T16:24:59.182",
+    "claimedAt": null,
+    "resolvedAt": null,
+    "source": {
+      "sourceType": "REFUND_PLAN",
+      "sourceId": "121285435764871168",
+      "sourceVersion": "d4a2e1d6bcdce870fbe5361b6dd5646b337e8b39b130e75bb5bb315bddc58140",
+      "merchantId": "895645503204",
+      "shopId": "895645503206",
+      "businessNo": "Rf83c7a1a6f1fddbe65604486",
+      "occurredAt": "2026-12-01T16:25:01.262",
+      "observedStatus": "REFUND_0",
+      "currentBusinessStatus": "HANDOVER_PENDING",
+      "exceptionCode": "REFUND_REVIEW_REQUIRED",
+      "knownFacts": {
+        "refundNo": "Rf83c7a1a6f1fddbe65604486",
+        "orderNo": "E12O895645503232",
+        "planVersion": 1,
+        "refundAmount": 500,
+        "cashAmount": 500,
+        "wxpayAmount": 0,
+        "channelStatus": null,
+        "pointRecoveryState": null,
+        "originalActorId": "895645503205",
+        "tableId": null
+      },
+      "unknownFacts": [
+        "CASH_HANDOVER_NOT_CONFIRMED",
+        "ORIGINAL_PLAN_NOT_COMPLETED"
+      ],
+      "traceId": null,
+      "caseNo": "EC121285436196884480",
+      "allowedActions": []
+    },
+    "evidence": null,
+    "timeline": [
+      {
+        "actorType": "SYSTEM",
+        "actorId": "0",
+        "action": "OBSERVE",
+        "episode": 1,
+        "beforeVersion": 0,
+        "afterVersion": 1,
+        "content": {
+          "refundNo": "Rf83c7a1a6f1fddbe65604486",
+          "verified": false,
+          "completedAt": null,
+          "planVersion": 1,
+          "sourceVersion": "d4a2e1d6bcdce870fbe5361b6dd5646b337e8b39b130e75bb5bb315bddc58140",
+          "completionReceiptHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "createdAt": "2026-12-01T16:24:59.182"
+      },
+      {
+        "actorType": "SYSTEM",
+        "actorId": "0",
+        "action": "NOTIFY",
+        "episode": 1,
+        "beforeVersion": 1,
+        "afterVersion": 1,
+        "content": {
+          "level": 0,
+          "recipientActorId": "895645503220",
+          "recipientActorType": "PLATFORM"
+        },
+        "createdAt": "2026-12-01T16:24:59.182"
+      },
+      {
+        "actorType": "ADMIN",
+        "actorId": "895645503205",
+        "action": "CREATE",
+        "episode": 1,
+        "beforeVersion": null,
+        "afterVersion": 1,
+        "content": {
+          "sourceId": "121285435764871168",
+          "sourceType": "REFUND_PLAN"
+        },
+        "createdAt": "2026-12-01T16:24:59.182"
+      }
+    ],
+    "notices": [
+      {
+        "noticeNo": "EN121285436222050304",
+        "caseNo": "EC121285436196884480",
+        "episode": 1,
+        "type": "REFUND_REVIEW",
+        "severity": "CRITICAL",
+        "channel": "IN_APP",
+        "deliveryState": "DELIVERED",
+        "readAt": "2026-12-01T16:24:59.182",
+        "createdAt": "2026-12-01T16:24:59.182",
+        "deliveredAt": "2026-12-01T16:24:59.182",
+        "lastErrorCode": null,
+        "level": 0,
+        "title": "REFUND_REVIEW 待核查"
+      }
+    ],
+    "notificationConfigGaps": [],
+    "canClose": false
+  },
+  "daily": {
+    "total": 0,
+    "records": [],
+    "pageSize": 20,
+    "page": 1
+  }
+}

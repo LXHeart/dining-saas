@@ -1,0 +1,191 @@
+/* ============================================================================
+ * 全局基础样式（在 Tailwind preflight 之后加载；镜像 dining-admin/src/styles/base.css 的骨架部分）
+ * ==========================================================================*/
+
+html {
+  -webkit-text-size-adjust: 100%;
+  box-sizing: border-box;
+  /* 冷启动不白闪：html 铺页面底色 */
+  background: var(--page-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+  color: var(--n-800);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* ---------- 工具类：等宽数字（金额/数量硬要求，PRD PD5） ---------- */
+.num,
+.tnum {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ---------- 页面顶部 3px 品牌渐变线（视觉规范 §2.6 层间物理锚点：商户橙 / 平台蓝） ---------- */
+.brand-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--brand-gradient);
+  z-index: var(--z-toast); /* 永远压在最上层，任何页面不可遮挡 */
+}
+
+/* ---------- 状态 Tag：圆点 + 文字双编码（视觉规范 §2.4「四件套」约定） ----------
+ * 用法：class="tag tag--ok"，语义修饰符与 tailwind ok/warn/bad/pur 同一套。
+ * 颜色必须 + 文字一起出现，禁止只给颜色。
+ */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+  background: var(--info-bg);
+  border-color: var(--info-border);
+  color: var(--info-text);
+  font-size: var(--fs-caption);
+  line-height: 1;
+  white-space: nowrap;
+}
+.tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor; /* 中性态圆点随文字灰 */
+  opacity: 0.7;
+}
+.tag--ok {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+.tag--ok::before {
+  background: var(--success);
+  opacity: 1;
+}
+.tag--warn {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+  color: var(--warning-text);
+}
+.tag--warn::before {
+  background: var(--warning);
+  opacity: 1;
+}
+.tag--bad {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+.tag--bad::before {
+  background: var(--danger);
+  opacity: 1;
+}
+.tag--pur {
+  background: var(--purple-bg);
+  border-color: var(--purple-border);
+  color: var(--purple-text);
+}
+.tag--pur::before {
+  background: var(--purple);
+  opacity: 1;
+}
+
+/* ---------- 焦点环：双层（内圈白色隔离带 + 外圈真 outline） ----------
+ * outline 不可被 box-shadow 替代（Windows 高对比度会剥掉 shadow）；
+ * 全局禁止 outline:none，组件请挂 .ui-focusable。
+ */
+.ui-focusable:focus-visible {
+  outline: var(--ui-focus-w) solid var(--ui-focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--ui-focus-w) + 2px) var(--ui-focus-gap);
+}
+.ui-focusable.ui-focusable:focus-visible {
+  /* 类名写两遍抬高特异性，压过 scoped 基础规则（同 dining-admin 的结构性修复） */
+  outline: var(--ui-focus-w) solid var(--ui-focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--ui-focus-w) + 2px) var(--ui-focus-gap);
+}
+
+/* ---------- 通用按钮基类（页面层可用 .btn / .btn--primary / .btn--danger 组合令牌） ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--h-btn-md);
+  padding: 0 16px;
+  border-radius: var(--r-sm);
+  border: 1px solid transparent;
+  font-size: var(--fs-body-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease),
+    color var(--dur-micro) var(--ease);
+}
+.btn:disabled {
+  background: var(--ui-disabled-bg);
+  border-color: var(--ui-disabled-border);
+  color: var(--ui-disabled-text);
+  cursor: not-allowed;
+}
+.btn--primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+.btn--primary:not(:disabled):hover {
+  background: var(--btn-primary-hover);
+}
+.btn--primary:not(:disabled):active {
+  background: var(--btn-primary-active);
+}
+.btn--secondary {
+  background: var(--btn-secondary-bg);
+  border-color: var(--btn-secondary-border);
+  color: var(--btn-secondary-fg);
+}
+.btn--secondary:not(:disabled):hover {
+  background: var(--btn-secondary-hover-bg);
+  border-color: var(--btn-secondary-hover-border);
+  color: var(--btn-secondary-hover-fg);
+}
+/* 危险实心：高危操作确认按钮专用（PD2：确认按钮=danger 实心+具体动作文案） */
+.btn--danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+.btn--danger:not(:disabled):hover {
+  background: var(--danger-text);
+}
+.btn--sm {
+  height: var(--h-btn-sm);
+  padding: 0 12px;
+  font-size: var(--fs-caption);
+}

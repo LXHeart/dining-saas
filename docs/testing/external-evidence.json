@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "scope": "Directly referenced external evidence; originals stay at source and are not included or re-executed",
+  "files": [
+    {
+      "path": "docs/history/20261208-before-unified/deploy/server-111.170.6.15/README.md",
+      "kind": "file",
+      "sha256": "477f06f4aca4cd2f420543eb75d32b3603c7bd8f45001dbd21b7d5bfb8600ec2",
+      "size": 3938,
+      "reason": "historical-archive"
+    },
+    {
+      "path": "docs/history/20261208-before-unified/docs/PROJECT-STATUS.md",
+      "kind": "file",
+      "sha256": "d0a9c6fc5d292ac1b4c4d3f00d5d242eaefc0e0cedab0aad1d2fa680516c031e",
+      "size": 23978,
+      "reason": "historical-archive"
+    },
+    {
+      "path": "docs/history/20261208-before-unified/docs/db/migrations/README.md",
+      "kind": "file",
+      "sha256": "06d5729ad064306f994be430cb56d8ea37170a04ab07a14dddd81a12b283ec9d",
+      "size": 17677,
+      "reason": "historical-archive"
+    },
+    {
+      "path": "docs/history/20261208-before-unified/docs/development/business-completion-20261204/README.md",
+      "kind": "file",
+      "sha256": "4633df4c17294963347c639ec0bf671b0c46c52b2ec02e1126960689ddc4f930",
+      "size": 8823,
+      "reason": "historical-archive"
+    },
+    {
+      "path": "docs/history/20261208-before-unified/docs/development/fix-20261208-opening-draft/README.md",
+      "kind": "file",
+      "sha256": "e6ba3986b94954603765736f7777c7d7ccc82153e51184ad1060400b5baf9fd8",
+      "size": 4289,
+      "reason": "historical-archive"
+    },
+    {
+      "path": "docs/history/20261208-before-unified/docs/requirements/history/decisions.md",
+      "kind": "file",
+      "sha256": "249b1b2d627858e2d756235a95ec569e57e088c76928df5dcaf3a222d139e6bd",
+      "size": 168408,
+      "reason": "historical-archive"
+    },
+    {
+      "path": "docs/history/20261208-before-unified/docs/requirements/saas-overview/wechatpay-service-provider-research-20261208.md",
+      "kind": "file",
+      "sha256": "3b47c918ff3e6241390a69c17bd17b5f09216d017b40ae4861c25170d642acb0",
+      "size": 7750,
+      "reason": "historical-archive"
+    }
+  ]
+}
